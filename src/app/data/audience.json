@@ -1,0 +1,6 @@
+[
+  { "title": "Szépségipar", "text": "Fodrászok, kozmetikusok, körmösök – online foglalással.", "link": "Weboldal fodrásznak", "slug": "weboldal-fodrasznak" },
+  { "title": "Edzők és stúdiók", "text": "Személyi edzők, jóga- és táncstúdiók órarenddel.", "link": "Weboldal edzőnek", "slug": "weboldal-edzonek" },
+  { "title": "Szakiparosok", "text": "Festők, villanyszerelők, burkolók – munkafotókkal.", "link": "Weboldal szakiparosnak", "slug": "weboldal-szakiparosnak" },
+  { "title": "Kézművesek", "text": "Alkotók és kis manufaktúrák bemutatkozó oldala.", "link": "Weboldal kézművesnek", "slug": "weboldal-kezmuvesnek" }
+]

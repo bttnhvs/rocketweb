@@ -1,0 +1,17 @@
+[
+  {
+    "id": "start", "name": "Start", "description": "Egyoldalas bemutatkozó oldal, ha most indulsz.",
+    "monthly": 8900, "oneTime": 79000, "delivery": "1–2 hét", "featured": false,
+    "features": ["1 oldalas, egyedi dizájn", "Mobilbarát, villámgyors (Lighthouse 95+)", "Alap SEO + Google Search Console", "Kapcsolatűrlap GDPR-hozzájárulással", "Tárhely, SSL, napi mentés*", "Havi 30 perc módosítás*"]
+  },
+  {
+    "id": "uzleti", "name": "Üzleti", "description": "Ha a weboldaladtól új ügyfeleket vársz.",
+    "monthly": 14900, "oneTime": 149000, "delivery": "2–3 hét", "featured": true,
+    "features": ["3–6 aloldal", "Szakmai aloldalak helyi SEO-val", "Google Cégprofil + Térkép beállítás", "Online időpontfoglalás", "Domain a nevedre*", "Havi 1 óra módosítás + SEO-riport*"]
+  },
+  {
+    "id": "pro", "name": "Pro", "description": "Bővülő cégeknek, több nyelven.",
+    "monthly": 24900, "oneTime": 249000, "delivery": "3–4 hét", "featured": false,
+    "features": ["Akár 15 aloldal", "Kétnyelvű oldal (magyar + angol)", "Szövegek, képek cseréje saját kezűleg", "Akár 5 egyedi funkció", "Havi 2 óra módosítás*", "Elsőbbségi hibajavítás*"]
+  }
+]

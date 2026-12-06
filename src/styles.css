@@ -1,0 +1,170 @@
+/*
+ * RocketWeb – global styles and design tokens.
+ * Colours come from CSS variables so light/dark mode is a single class switch
+ * on <html> (see ThemeService). Tailwind utilities read the same variables
+ * through `@theme inline`, e.g. `bg-surface`, `text-muted`, `border-line`.
+ */
+@import 'tailwindcss';
+
+/* `dark:` utilities follow the .dark class (set by ThemeService), not the OS. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f2f8f9;
+  --surface: #ffffff;
+  --soft: #e3f1f3;
+  --line: #d6e6e9;
+  --line-strong: #c5dadf;
+  --text: #0b2a33;
+  --muted: #3d5a63;
+  --subtle: #557078;
+  --band: #0b2a33;
+
+  --primary: #005f73;
+  --berry: #9d174d;
+  --blush: #f4b6cc;
+  --on-primary: #ffffff;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #071a20;
+  --surface: #0d262e;
+  --soft: #12333c;
+  --line: #1e3d46;
+  --line-strong: #2a4a54;
+  --text: #e6f1f3;
+  --muted: #a9c3c9;
+  --subtle: #8faab1;
+  --band: #030e12;
+
+  /* Accents are lightened on dark backgrounds to keep 4.5:1 contrast. */
+  --primary: color-mix(in srgb, #005f73 55%, #ffffff);
+  --berry: color-mix(in srgb, #9d174d 55%, #ffffff);
+  --on-primary: #04121a;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-band: var(--band);
+  --color-primary: var(--primary);
+  --color-berry: var(--berry);
+  --color-blush: var(--blush);
+  --color-on-primary: var(--on-primary);
+}
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --radius-card: 16px;
+  --container-page: 1200px;
+}
+
+/*
+ * Vertical section spacing, shared by every section. It follows the viewport
+ * HEIGHT, so short laptop screens (e.g. 1536×730 at 125% Windows scaling) get
+ * ~64px and tall desktop screens keep the design's 96px.
+ */
+@utility py-section {
+  padding-block: clamp(4rem, 9vh, 6rem);
+}
+
+/*
+ * Side padding of every page container (header, sections, footer). It grows
+ * with the viewport WIDTH: 20px on phones, ~62px at 1024px, ~114px on a
+ * 1536px laptop, capped at 144px. The "- 2.5rem" keeps phones at the 20px
+ * minimum while wider screens grow quickly. Tune 10vw to change it.
+ * Limit: the header row needs ~960px; a bigger gutter pushes its buttons
+ * onto a second line on a 1536px laptop.
+ */
+@utility px-gutter {
+  padding-inline: clamp(1.25rem, 10vw - 2.5rem, 9rem);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Leaves room for the sticky header when jumping to #anchors. */
+    scroll-padding-top: 88px;
+  }
+
+  /*
+   * Rocket cursor. The two numbers are the hotspot (the rocket's nose).
+   * The keyword after the comma is the fallback if the SVG can't load:
+   * `auto` on the page, `pointer` (hand) on clickable things.
+   * Touch screens have no cursor, so phones are unaffected.
+   */
+  html {
+    cursor: url('/cursor-rocket.svg') 6 6, auto;
+  }
+  a,
+  button,
+  summary,
+  label,
+  [role='button'] {
+    cursor: url('/cursor-rocket.svg') 6 6, pointer;
+  }
+
+  body {
+    @apply bg-bg text-text font-sans antialiased;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+  }
+}
+
+/* Scroll reveal – the RevealDirective adds .is-visible when the element enters the viewport. */
+@layer components {
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.8s ease,
+      transform 1s cubic-bezier(0.2, 0.75, 0.2, 1);
+  }
+  .reveal[data-reveal='left'] {
+    transform: translateX(-28px);
+  }
+  .reveal[data-reveal='right'] {
+    transform: translateX(28px);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+}

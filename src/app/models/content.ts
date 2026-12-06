@@ -1,0 +1,48 @@
+/** Content types for the JSON files in src/app/data. */
+
+export interface Audience {
+  title: string;
+  text: string;
+  /** Link text, e.g. "Weboldal fodrásznak" – later this becomes a sub-page. */
+  link: string;
+  slug: string;
+}
+
+export interface Package {
+  id: 'start' | 'uzleti' | 'pro';
+  name: string;
+  description: string;
+  /** Prices in HUF. */
+  monthly: number;
+  oneTime: number;
+  delivery: string;
+  featured: boolean;
+  /** Items ending with * are only included in the monthly plan. */
+  features: string[];
+}
+
+export interface Addon {
+  name: string;
+  price: string;
+}
+
+export interface Work {
+  name: string;
+  tag: string;
+  text: string;
+  /** Optional: live site URL and screenshot in /public/works. */
+  url?: string;
+  image?: string;
+}
+
+export interface Step {
+  title: string;
+  text: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export type BillingMode = 'monthly' | 'oneTime';

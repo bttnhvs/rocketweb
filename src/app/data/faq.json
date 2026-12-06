@@ -1,0 +1,8 @@
+[
+  { "question": "Mennyi idő alatt készül el az oldal?", "answer": "A Start csomag általában 1–2 hét, az Üzleti 2–3 hét, attól függően, mikor érkeznek a szövegek és képek." },
+  { "question": "Kinek a nevére kerül a domain és a tárhely?", "answer": "Mindig a tiédre. Az oldal a te tulajdonod." },
+  { "question": "Frissíthetem magam az oldalt?", "answer": "TODO: írd meg – Pro csomagban igen (tartalomkezelő), a többinél a havi módosítási keretből intézem." },
+  { "question": "Segítesz a szövegekben és a képekben?", "answer": "TODO" },
+  { "question": "Megtalálnak majd a Google-ben?", "answer": "TODO" },
+  { "question": "Mi történik az átadás után?", "answer": "TODO" }
+]

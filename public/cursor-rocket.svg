@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64">
+  <!-- The logo rocket, turned to point up-left like an arrow cursor. Hotspot: the nose (≈ 6,6 at 32px). -->
+  <g transform="translate(-4 -4) rotate(-45 32 32)" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">
+    <path d="M27 43 Q32 60 37 43 Z" fill="#F4B6CC" />
+    <path d="M24 35 L15 47 L25 43 Z M40 35 L49 47 L39 43 Z" fill="#9D174D" />
+    <path d="M32 6 C41 16 43 30 40 43 L24 43 C21 30 23 16 32 6 Z" fill="#005F73" />
+    <circle cx="32" cy="25" r="5" fill="#ffffff" stroke="none" />
+  </g>
+</svg>

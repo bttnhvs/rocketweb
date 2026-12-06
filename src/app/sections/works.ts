@@ -1,0 +1,76 @@
+import { Component } from '@angular/core';
+import { NgOptimizedImage } from '@angular/common';
+import { RevealDirective } from '../shared/reveal.directive';
+import works from '../data/works.json';
+import { Work } from '../models/content';
+
+/**
+ * "Munkáim" – references from data/works.json.
+ * Each card: a browser frame (address bar shows the live domain), the
+ * screenshot if `image` is set (1280×800, in /public/works), and a link to the
+ * live site when `url` is set.
+ */
+@Component({
+  selector: 'app-works',
+  imports: [NgOptimizedImage, RevealDirective],
+  template: `
+    <section id="munkaim" class="bg-band text-[#eaf4f5]">
+      <div class="mx-auto flex max-w-page flex-col gap-10 px-gutter py-section">
+        <h2 appReveal class="m-0 text-4xl">Munkáim<span class="text-blush">.</span></h2>
+        <div class="grid gap-8 md:grid-cols-2">
+          @for (w of works; track w.name; let i = $index) {
+            <article [appReveal]="i % 2 ? 'right' : 'left'" class="flex flex-col gap-4">
+              <!-- Browser frame -->
+              <div class="overflow-hidden rounded-card border border-[#1b5361] bg-[#12404b]">
+                <div class="flex h-[30px] items-center gap-1.5 bg-[#1b5361] px-3" aria-hidden="true">
+                  <span class="size-[9px] rounded-full bg-[#557078]"></span>
+                  <span class="size-[9px] rounded-full bg-[#557078]"></span>
+                  <span class="size-[9px] rounded-full bg-[#557078]"></span>
+                  @if (w.url) {
+                    <span class="ml-3 truncate rounded bg-[#12404b] px-2 py-0.5 text-xs text-[#c5dadf]">{{ host(w.url) }}</span>
+                  }
+                </div>
+                @if (w.image) {
+                  <img
+                    [ngSrc]="w.image"
+                    width="1280"
+                    height="800"
+                    [alt]="'A ' + w.name + ' weboldal kezdőlapja'"
+                    class="block h-[300px] w-full object-cover object-top"
+                  />
+                } @else {
+                  <div class="grid h-[300px] place-items-center text-sm text-[#8fb3bb]">[Képernyőkép: {{ w.name }}]</div>
+                }
+              </div>
+
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="m-0 text-[22px]">{{ w.name }}</h3>
+                <span class="text-sm text-blush">{{ w.tag }}</span>
+              </div>
+              <p class="m-0 text-[15px] text-[#c5dadf]">{{ w.text }}</p>
+
+              @if (w.url) {
+                <a
+                  [href]="w.url"
+                  target="_blank"
+                  rel="noopener"
+                  class="self-start font-semibold text-blush underline-offset-4 hover:underline"
+                >
+                  Megnézem az élő oldalt →<span class="sr-only"> ({{ w.name }}, új lapon nyílik)</span>
+                </a>
+              }
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+  `,
+})
+export class WorksSection {
+  protected readonly works: Work[] = works;
+
+  /** "https://e-hajmuvek.netlify.app/" → "e-hajmuvek.netlify.app" for the address bar. */
+  protected host(url: string): string {
+    return new URL(url).hostname;
+  }
+}

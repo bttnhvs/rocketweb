@@ -1,0 +1,17 @@
+# Netlify: every push to main builds and deploys the site automatically.
+[build]
+  command = "npm run build"
+  publish = "dist/rocketweb/browser"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Long cache for hashed assets, short cache for HTML.
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
