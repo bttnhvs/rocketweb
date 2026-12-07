@@ -18,12 +18,12 @@ Bettina saját bemutatkozó oldala, amellyel magyar kis- és középvállalkozá
 
 ## Meghozott döntések (2026. 12. 06.)
 - **Név:** RocketWeb (domain és védjegy ellenőrzése még hátra van: rocketweb.hu, SZTNH).
-- **Dizájn:** „Letisztult – mindenkinek” változat; világos alapértelmezett téma + sötét téma kapcsoló (OS-beállítást követi, megjegyzi a választást). Sticky fejléc.
+- **Dizájn:** „Letisztult – mindenkinek” változat; világos alapértelmezett téma + sötét téma kapcsoló (OS-beállítást követi, megjegyzi a választást). A fejléc nem sticky (görgetéskor eltűnik).
 - **Színek:** petrol `#005F73` + pinkes bordó `#9D174D`, kiemelés `#F4B6CC`, Óceán háttérárnyalatok. Sárga nincs.
 - **Betűk:** Space Grotesk (címek), Inter (szöveg).
 - **Hero:** laptop + telefon keret, a laptopon animált rakéta-jelenet, a telefonon mini mobilnézet.
 - **Rólam:** rakéta-kilövés illusztráció (később valódi fotó).
-- **Csomagok (Netsegéd-modell alapján):** Start 8 900 Ft/hó vagy 79 000 Ft · Üzleti 14 900 Ft/hó vagy 149 000 Ft · Pro 24 900 Ft/hó vagy 249 000 Ft; 0 Ft induló díj, első havidíj átadás után, min. 12 hónap, 24 hónap után az oldal az ügyfélé; egyszeri díjnál +24 000 Ft/év üzemeltetés. Kiegészítők: SEO-cikk, landing, plusz nyelv, gyorsítás, felújítás, webshop.
+- **Csomagok (Netsegéd-modell alapján):** Start 6 900 Ft/hó vagy 59 000 Ft · Üzleti 11 900 Ft/hó vagy 89 000 Ft · Pro 18 900 Ft/hó vagy 139 000 Ft; 0 Ft induló díj, első havidíj átadás után, min. 12 hónap, 24 hónap után az oldal az ügyfélé; egyszeri díjnál +19 000 Ft/év üzemeltetés. Kiegészítők: SEO-cikk, landing, plusz nyelv, gyorsítás, felújítás, webshop.
 - **Nincs Google/Facebook Ads-kezelés** (nem fejlesztői munka). Search Console minden csomagban, Google Cégprofil + Térkép az Üzletiben.
 - **Referenciák:** Endrődy Hajművek (szegedi színházi parókakészítő) + egy továbbiért helyőrző.
 - **Vélemények:** csak valódi, engedélyezett vélemény; addig a szekció rejtve.

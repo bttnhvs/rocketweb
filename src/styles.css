@@ -150,8 +150,6 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    /* Leaves room for the sticky header when jumping to #anchors. */
-    scroll-padding-top: 88px;
   }
 
   /*
@@ -175,6 +173,9 @@
     @apply bg-bg text-text font-sans antialiased;
     font-size: 17px;
     line-height: 1.6;
+    /* Sideways reveal animations start off-screen; clip (not hidden) so the
+       page can't scroll sideways (and position: sticky would still work). */
+    overflow-x: clip;
   }
 
   h1,

@@ -149,7 +149,7 @@ export class PackagesSection {
   protected readonly priceNote = computed(() =>
     this.billing() === 'monthly'
       ? '0 Ft induló díj · min. 12 hónap'
-      : '+ 24 000 Ft/év üzemeltetés (tárhely, SSL, frissítés)',
+      : '+ 19 000 Ft/év üzemeltetés (tárhely, SSL, frissítés)',
   );
 
   /** 14900 → "14 900 Ft" (see shared/format.ts). */

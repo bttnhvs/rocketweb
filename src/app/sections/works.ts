@@ -36,10 +36,10 @@ import { Work } from '../models/content';
                     width="1280"
                     height="800"
                     [alt]="'A ' + w.name + ' weboldal kezdőlapja'"
-                    class="block h-[300px] w-full object-cover object-top"
+                    class="block aspect-[16/10] h-auto w-full object-cover object-top"
                   />
                 } @else {
-                  <div class="grid h-[300px] place-items-center text-sm text-[#8fb3bb]">[Képernyőkép: {{ w.name }}]</div>
+                  <div class="grid aspect-[16/10] place-items-center text-sm text-[#8fb3bb]">[Képernyőkép: {{ w.name }}]</div>
                 }
               </div>
 

@@ -89,7 +89,7 @@ export function professionalServiceSchema(): object {
     founder: { '@type': 'Person', name: SITE.owner },
     areaServed: { '@type': 'Country', name: 'Hungary' },
     address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressCountry: 'HU' },
-    priceRange: '8 900 Ft – 249 000 Ft',
+    priceRange: '6 900 Ft – 139 000 Ft',
     knowsLanguage: ['hu', 'en'],
     description: 'Weboldal készítés kis- és középvállalkozásoknak: gyors, mobilbarát, SEO-ra optimalizált oldalak fix áron.',
   };

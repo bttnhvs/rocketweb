@@ -6,7 +6,7 @@ import { Logo } from '../shared/logo';
 import { ThemeService } from '../core/theme.service';
 
 /**
- * Sticky header.
+ * Site header (scrolls away with the page – not sticky).
  * - Wide screens (lg, ≥1024px): logo · nav · theme / language / CTA in one row.
  * - Below lg: logo · theme · hamburger. The hamburger opens a panel with the
  *   same links (aria-expanded + aria-controls, closes on link click and Esc).
@@ -18,7 +18,7 @@ import { ThemeService } from '../core/theme.service';
   imports: [Logo],
   host: { '(document:keydown.escape)': 'menuOpen.set(false)' },
   template: `
-    <header class="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur-md supports-[backdrop-filter]:bg-bg/80">
+    <header class="border-b border-line bg-bg">
       <div class="mx-auto flex max-w-page items-center justify-between gap-4 px-gutter py-4">
         <a [href]="t().home" [attr.aria-label]="t().homeLabel" class="no-underline"><app-logo /></a>
 

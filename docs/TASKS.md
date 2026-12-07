@@ -18,7 +18,7 @@ Ha elakadsz: először a fájlban lévő `TODO` tippjeit nézd meg.
 - [x] Hero jobb oldal: laptop + telefon keret, rakéta-animáció
 - [x] Kinek szól: kártyák felváltva petrol / bordó árnyalattal
 - [x] **Csomagok:** havidíjas / egyszeri kapcsoló signallal, árformázás, feltételek doboz, kiegészítők
-- [ ] Munkáim: böngészőkeret kész, élő link kész – **hiányzik a képernyőkép** (`public/works/hajmuvek.png` + `"image"` a works.json-ban)
+- [x] Munkáim: böngészőkeret + képernyőkép (`NgOptimizedImage`) – a 2. referencia még helykitöltő
 - [x] Hogyan dolgozom: számozott jelvények
 - [x] Rólam: saját fotó
 - [x] Vélemények: csak valódi, engedélyezett vélemény – addig rejtve
