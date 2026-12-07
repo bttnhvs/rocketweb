@@ -24,8 +24,8 @@ const PACKAGES = packages as Package[];
       <h1 class="m-0 max-w-[820px] text-[clamp(2.25rem,3.5vw,3.25rem)] font-bold">{{ item().h1 }}</h1>
       <p class="m-0 max-w-[680px] text-[19px] text-muted">{{ item().intro }}</p>
       <div class="flex flex-wrap gap-3">
-        <a href="#kapcsolat" class="rounded-[10px] bg-primary px-6 py-4 font-semibold text-on-primary no-underline">Foglalj konzultációt</a>
-        <a href="/arak" class="rounded-[10px] border-[1.5px] border-text px-6 py-[15px] font-semibold text-text no-underline">Csomagok és árak</a>
+        <a href="#kapcsolat" class="rounded-[10px] btn-primary px-6 py-4 font-semibold no-underline">Foglalj konzultációt</a>
+        <a href="/arak" class="rounded-[10px] btn-outline px-6 py-[15px] font-semibold no-underline">Csomagok és árak</a>
       </div>
     </section>
 
@@ -59,7 +59,7 @@ const PACKAGES = packages as Package[];
 
     <nav aria-label="További szakmák" class="mx-auto flex max-w-page flex-wrap gap-3 px-gutter pb-16">
       @for (other of others(); track other.slug) {
-        <a [href]="'/' + other.slug" class="rounded-full bg-soft px-4 py-2 text-sm font-semibold text-primary no-underline">{{ other.link }}</a>
+        <a [href]="'/' + other.slug" class="rounded-full bg-soft px-4 py-2 text-sm font-semibold text-primary no-underline transition-colors hover:bg-primary hover:text-on-primary">{{ other.link }}</a>
       }
     </nav>
 

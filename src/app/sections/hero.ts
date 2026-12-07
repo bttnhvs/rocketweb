@@ -28,8 +28,8 @@ import { RevealDirective } from '../shared/reveal.directive';
           Gyors, mobilbarát és a Google-ben is megtalálható oldalak kis- és középvállalkozásoknak. Fix ár, két hét alatt élesben.
         </p>
         <div class="flex flex-wrap gap-3">
-          <a href="#kapcsolat" class="rounded-[10px] bg-primary px-6 py-4 font-semibold text-on-primary no-underline">Foglalj konzultációt</a>
-          <a href="#csomagok" class="rounded-[10px] border-[1.5px] border-text px-6 py-[15px] font-semibold text-text no-underline">Csomagok és árak</a>
+          <a href="#kapcsolat" class="rounded-[10px] btn-primary px-6 py-4 font-semibold no-underline">Foglalj konzultációt</a>
+          <a href="#csomagok" class="rounded-[10px] btn-outline px-6 py-[15px] font-semibold no-underline">Csomagok és árak</a>
         </div>
         <p class="m-0 text-sm text-subtle">Vagy hívj: <a href="tel:+36000000000" class="font-semibold text-text">[TELEFONSZÁM]</a></p>
       </div>

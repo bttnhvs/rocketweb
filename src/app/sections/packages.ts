@@ -90,7 +90,7 @@ const TERMS: Record<BillingMode, string[]> = {
             <a
               href="#kapcsolat"
               class="rounded-lg p-3.5 text-center font-semibold no-underline"
-              [class]="p.featured ? 'bg-primary text-on-primary' : 'border-[1.5px] border-text text-text'"
+              [class]="p.featured ? 'btn-primary' : 'btn-outline'"
             >
               Ezt kérem<span class="sr-only">: {{ p.name }} csomag</span>
             </a>

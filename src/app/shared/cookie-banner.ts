@@ -22,9 +22,9 @@ import { ConsentService } from '../core/consent.service';
           </p>
           <div class="flex gap-3">
             <button type="button" (click)="consent.decline()"
-                    class="rounded-[10px] border-[1.5px] border-text px-5 py-2.5 font-semibold text-text">Elutasítom</button>
+                    class="rounded-[10px] btn-outline px-5 py-2.5 font-semibold">Elutasítom</button>
             <button type="button" (click)="consent.accept()"
-                    class="rounded-[10px] border-[1.5px] border-primary bg-primary px-5 py-2.5 font-semibold text-on-primary">Elfogadom</button>
+                    class="rounded-[10px] btn-primary border-[1.5px] border-primary px-5 py-2.5 font-semibold">Elfogadom</button>
           </div>
         </div>
       </div>

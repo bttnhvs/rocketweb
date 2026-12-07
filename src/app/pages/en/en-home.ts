@@ -25,8 +25,8 @@ import { Package } from '../../models/content';
         Hungary. Fixed price, live in two weeks, in English and Hungarian.
       </p>
       <div class="flex flex-wrap gap-3">
-        <a href="#contact" class="rounded-[10px] bg-primary px-6 py-4 font-semibold text-on-primary no-underline">Book a free call</a>
-        <a href="#packages" class="rounded-[10px] border-[1.5px] border-text px-6 py-[15px] font-semibold text-text no-underline">Packages &amp; prices</a>
+        <a href="#contact" class="rounded-[10px] btn-primary px-6 py-4 font-semibold no-underline">Book a free call</a>
+        <a href="#packages" class="rounded-[10px] btn-outline px-6 py-[15px] font-semibold no-underline">Packages &amp; prices</a>
       </div>
     </section>
 

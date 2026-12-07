@@ -34,7 +34,7 @@ import { ThemeService } from '../core/theme.service';
             (click)="theme.toggle()"
             [attr.aria-pressed]="isDark()"
             [attr.aria-label]="isDark() ? t().light : t().dark"
-            class="grid size-11 place-items-center rounded-full border border-line bg-surface text-text"
+            class="grid size-11 place-items-center rounded-full btn-icon"
           >
             @if (isDark()) {
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -49,14 +49,14 @@ import { ThemeService } from '../core/theme.service';
           </button>
           <a [href]="t().otherLang.href" [attr.hreflang]="t().otherLang.code" [attr.lang]="t().otherLang.code"
              class="hidden text-sm text-subtle no-underline hover:text-primary lg:inline">{{ t().otherLang.label }}</a>
-          <a [href]="t().cta.href" class="hidden rounded-[10px] bg-primary px-5 py-3 text-[15px] font-semibold text-on-primary no-underline sm:inline-block">
+          <a [href]="t().cta.href" class="hidden rounded-[10px] btn-primary px-5 py-3 text-[15px] font-semibold no-underline sm:inline-block">
             {{ t().cta.label }}
           </a>
 
           <!-- Hamburger: only below lg -->
           <button
             type="button"
-            class="grid size-11 place-items-center rounded-full border border-line bg-surface text-text lg:hidden"
+            class="grid size-11 place-items-center rounded-full btn-icon lg:hidden"
             [attr.aria-expanded]="menuOpen()"
             aria-controls="mobile-menu"
             [attr.aria-label]="menuOpen() ? t().closeMenu : t().openMenu"
@@ -84,7 +84,7 @@ import { ThemeService } from '../core/theme.service';
               <a [href]="t().otherLang.href" [attr.hreflang]="t().otherLang.code" [attr.lang]="t().otherLang.code"
                  class="text-subtle no-underline">{{ t().otherLang.label }}</a>
               <a [href]="t().cta.href" (click)="menuOpen.set(false)"
-                 class="rounded-[10px] bg-primary px-5 py-3 font-semibold text-on-primary no-underline">{{ t().cta.label }}</a>
+                 class="rounded-[10px] btn-primary px-5 py-3 font-semibold no-underline">{{ t().cta.label }}</a>
             </div>
           </nav>
         </div>
