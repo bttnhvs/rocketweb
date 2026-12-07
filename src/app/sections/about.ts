@@ -3,9 +3,8 @@ import { NgOptimizedImage } from '@angular/common';
 import { RevealDirective } from '../shared/reveal.directive';
 /**
  * "Szia, Bettina vagyok" – text and photo.
- * The photo sits on a soft petrol → berry backdrop so it belongs to the page in
- * both themes. Swap `public/images/bettina.jpg` for a transparent cut-out later
- * (same 4:5 ratio) and the backdrop will show around the figure.
+ * Photo: public/images/bettina.jpg (800×1000, light teal background to match
+ * the palette), with an offset petrol → berry backdrop behind it.
  */
 @Component({
   selector: 'app-about',

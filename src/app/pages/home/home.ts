@@ -1,5 +1,4 @@
 import { Component, inject } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
 import { Hero } from '../../sections/hero';
 import { AudienceSection } from '../../sections/audience';
 import { PackagesSection } from '../../sections/packages';
@@ -9,12 +8,10 @@ import { AboutSection } from '../../sections/about';
 import { TestimonialsSection } from '../../sections/testimonials';
 import { FaqSection } from '../../sections/faq';
 import { ContactSection } from '../../sections/contact';
+import { SeoService, faqPageSchema, professionalServiceSchema } from '../../core/seo.service';
+import faq from '../../data/faq.json';
 
-/**
- * Home page = the sections in design order.
- * TODO (SEO step): move title/meta into a reusable SeoService
- * (canonical, Open Graph, hreflang, ProfessionalService JSON-LD).
- */
+/** Home page = the sections in design order. */
 @Component({
   selector: 'app-home',
   imports: [
@@ -42,10 +39,13 @@ import { ContactSection } from '../../sections/contact';
 })
 export class Home {
   constructor() {
-    inject(Title).setTitle('Weboldal készítés Budapest – RocketWeb');
-    inject(Meta).updateTag({
-      name: 'description',
-      content: 'Gyors, mobilbarát weboldal kis- és középvállalkozásoknak Budapesten. Fix ár, két hét alatt élesben.',
+    inject(SeoService).set({
+      title: 'Weboldal készítés Budapest – RocketWeb',
+      description:
+        'Gyors, mobilbarát weboldal kis- és középvállalkozásoknak Budapesten. Fix ár, 0 Ft induló díj, két hét alatt élesben.',
+      path: '/',
+      alternates: { hu: '/', en: '/en' },
+      jsonLd: [professionalServiceSchema(), faqPageSchema(faq)],
     });
   }
 }

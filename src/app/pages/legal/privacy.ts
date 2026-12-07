@@ -1,0 +1,87 @@
+import { Component, inject } from '@angular/core';
+import { SeoService } from '../../core/seo.service';
+import { SITE } from '../../core/site';
+
+/**
+ * /adatkezeles – privacy notice (GDPR).
+ * DRAFT template: every [BRACKET] must be filled in, and the text should be
+ * checked by someone qualified before going live. This is not legal advice.
+ */
+@Component({
+  selector: 'app-privacy',
+  template: `
+    <article class="legal mx-auto flex max-w-[780px] flex-col gap-4 px-gutter py-section">
+      <h1 class="m-0 text-4xl font-bold">Adatkezelési tájékoztató</h1>
+      <p class="text-sm text-subtle">Hatályos: [DÁTUM]</p>
+
+      <h2>1. Az adatkezelő</h2>
+      <p>
+        {{ site.owner }} egyéni vállalkozó ({{ site.name }})<br />
+        Székhely: [SZÉKHELY CÍME]<br />
+        Nyilvántartási szám: [EV NYILVÁNTARTÁSI SZÁM] · Adószám: [ADÓSZÁM]<br />
+        E-mail: {{ site.email }} · Telefon: {{ site.phoneDisplay }}
+      </p>
+
+      <h2>2. Milyen adatokat, milyen célból kezelek?</h2>
+      <h3>Kapcsolatfelvételi űrlap</h3>
+      <ul>
+        <li><strong>Adatok:</strong> név, e-mail-cím, az üzenet tartalma.</li>
+        <li><strong>Cél:</strong> a megkeresésed megválaszolása, ajánlatadás.</li>
+        <li><strong>Jogalap:</strong> a hozzájárulásod (GDPR 6. cikk (1) a)), amit az űrlap jelölőnégyzetével adsz meg.</li>
+        <li><strong>Megőrzés:</strong> [pl. a megkeresés lezárásától számított 1 év], vagy a hozzájárulás visszavonásáig.</li>
+      </ul>
+      <h3>Időpontfoglalás (Cal.com)</h3>
+      <ul>
+        <li><strong>Adatok:</strong> név, e-mail-cím, a választott időpont, opcionálisan megjegyzés.</li>
+        <li><strong>Cél:</strong> az ingyenes konzultáció egyeztetése.</li>
+        <li><strong>Jogalap:</strong> hozzájárulás; a foglaló csak akkor töltődik be, ha engedélyezed.</li>
+      </ul>
+      <h3>Szerződéskötés, számlázás</h3>
+      <p>
+        Megrendelés esetén a szerződés teljesítéséhez szükséges adatokat (GDPR 6. cikk (1) b)), a számlázási adatokat pedig
+        a számviteli törvény alapján 8 évig őrzöm (GDPR 6. cikk (1) c)).
+      </p>
+
+      <h2>3. Adatfeldolgozók</h2>
+      <ul>
+        <li><strong>Netlify, Inc.</strong> – tárhely és az űrlapüzenetek tárolása. [CÍM – lásd netlify.com/privacy]</li>
+        <li><strong>Cal.com, Inc.</strong> – időpontfoglalás, csak hozzájárulás után. [CÍM – lásd cal.com/privacy]</li>
+        <li><strong>Google</strong> – a betűtípusok (Google Fonts) betöltése, ennek során az IP-címed a Google-höz kerül. [Lásd policies.google.com/privacy]</li>
+      </ul>
+      <p>Az USA-beli szolgáltatók esetében az adattovábbítás alapja [az EU–USA adatvédelmi keretrendszer / általános szerződési feltételek].</p>
+
+      <h2>4. Sütik</h2>
+      <p>
+        Az oldal nem használ követő vagy reklámcélú sütiket. A böngésződben csak a téma (világos/sötét) és a süti-döntésed
+        tárolódik (localStorage). A Cal.com foglaló saját sütiket használ, ezért csak hozzájárulás után töltődik be. A döntésed
+        bármikor megváltoztathatod a lábléc „Süti-beállítások” gombjával.
+      </p>
+
+      <h2>5. A jogaid</h2>
+      <ul>
+        <li>hozzáférés az adataidhoz (GDPR 15. cikk),</li>
+        <li>helyesbítés (16. cikk) és törlés (17. cikk),</li>
+        <li>az adatkezelés korlátozása (18. cikk), adathordozhatóság (20. cikk), tiltakozás (21. cikk),</li>
+        <li>a hozzájárulás bármikori visszavonása – ez nem érinti a korábbi adatkezelés jogszerűségét.</li>
+      </ul>
+      <p>Kérésedet a {{ site.email }} címre küldd; egy hónapon belül válaszolok.</p>
+
+      <h2>6. Jogorvoslat</h2>
+      <p>
+        Panaszt tehetsz a Nemzeti Adatvédelmi és Információszabadság Hatóságnál (NAIH, naih.hu), vagy bírósághoz fordulhatsz.
+        Kérlek, előbb keress meg engem, hogy rendezhessük.
+      </p>
+    </article>
+  `,
+})
+export class Privacy {
+  protected readonly site = SITE;
+
+  constructor() {
+    inject(SeoService).set({
+      title: 'Adatkezelési tájékoztató – RocketWeb',
+      description: 'Milyen adatokat kezel a RocketWeb, milyen célból és meddig, és milyen jogaid vannak.',
+      path: '/adatkezeles',
+    });
+  }
+}

@@ -1,15 +1,13 @@
-import { Directive, ElementRef, afterNextRender, inject, input } from '@angular/core';
+import { DestroyRef, Directive, ElementRef, afterNextRender, inject, input } from '@angular/core';
 
 /**
  * Scroll reveal: <div appReveal="left">…</div>
- * Styles live in styles.css (.reveal / .is-visible).
+ * Styles live in styles.css (.reveal / .is-visible). The hidden start state
+ * only applies when JavaScript runs (`html.js`), so without JS – or for a
+ * crawler – every section is simply visible.
  *
- * TODO (you): implement it! Hints:
- *  1. In afterNextRender (browser only) create an IntersectionObserver.
- *  2. When the element intersects, add the `is-visible` class and unobserve it.
- *  3. Disconnect the observer when the directive is destroyed (DestroyRef).
- *  4. If IntersectionObserver is missing, simply add `is-visible` straight away.
- * Until then the element is shown immediately, so nothing stays hidden.
+ * Why afterNextRender: the site is prerendered on the server, where there is
+ * no IntersectionObserver. This hook only runs in the browser.
  */
 @Directive({
   selector: '[appReveal]',
@@ -21,11 +19,34 @@ import { Directive, ElementRef, afterNextRender, inject, input } from '@angular/
 export class RevealDirective {
   readonly appReveal = input<'up' | 'left' | 'right' | ''>('');
   private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly destroyRef = inject(DestroyRef);
 
   constructor() {
     afterNextRender(() => {
-      // Temporary: show at once. Replace with the IntersectionObserver version.
-      this.el.nativeElement.classList.add('is-visible');
+      const element = this.el.nativeElement;
+
+      // Old browser: show at once rather than never.
+      if (!('IntersectionObserver' in window)) {
+        element.classList.add('is-visible');
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              element.classList.add('is-visible');
+              // Animate once: no need to keep watching.
+              observer.unobserve(element);
+            }
+          }
+        },
+        // Start a little before the element is fully in view.
+        { rootMargin: '0px 0px -10% 0px', threshold: 0.1 },
+      );
+      observer.observe(element);
+
+      this.destroyRef.onDestroy(() => observer.disconnect());
     });
   }
 }

@@ -1,26 +1,29 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router } from '@angular/router';
+import { filter, map } from 'rxjs';
 import { Logo } from '../shared/logo';
 import { ThemeService } from '../core/theme.service';
 
 /**
- * Sticky header – finished reference component.
- * Look at it for the patterns used everywhere: standalone, signals,
- * Tailwind tokens (bg-bg, text-muted, border-line…), accessible buttons.
- *
- * TODO (later): mobile menu (hamburger) under 768px.
+ * Sticky header.
+ * - Wide screens (lg, ≥1024px): logo · nav · theme / language / CTA in one row.
+ * - Below lg: logo · theme · hamburger. The hamburger opens a panel with the
+ *   same links (aria-expanded + aria-controls, closes on link click and Esc).
+ * - Language follows the URL: /en… shows English labels and a link back to HU.
+ * Links use "/#section" so they also work from sub-pages (/arak, /impresszum…).
  */
 @Component({
   selector: 'app-site-header',
   imports: [Logo],
+  host: { '(document:keydown.escape)': 'menuOpen.set(false)' },
   template: `
-    <header
-      class="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur-md supports-[backdrop-filter]:bg-bg/80"
-    >
-      <div class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-4 px-gutter py-4">
-        <a href="#top" aria-label="RocketWeb – főoldal" class="no-underline"><app-logo /></a>
+    <header class="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur-md supports-[backdrop-filter]:bg-bg/80">
+      <div class="mx-auto flex max-w-page items-center justify-between gap-4 px-gutter py-4">
+        <a [href]="t().home" [attr.aria-label]="t().homeLabel" class="no-underline"><app-logo /></a>
 
-        <nav aria-label="Fő navigáció" class="flex flex-wrap gap-x-5 gap-y-2 text-[15px]">
-          @for (item of nav; track item.href) {
+        <nav [attr.aria-label]="t().navLabel" class="hidden gap-x-5 text-[15px] lg:flex">
+          @for (item of t().nav; track item.href) {
             <a [href]="item.href" class="text-text no-underline hover:text-primary">{{ item.label }}</a>
           }
         </nav>
@@ -30,42 +33,118 @@ import { ThemeService } from '../core/theme.service';
             type="button"
             (click)="theme.toggle()"
             [attr.aria-pressed]="isDark()"
-            [attr.aria-label]="isDark() ? 'Világos téma' : 'Sötét téma'"
+            [attr.aria-label]="isDark() ? t().light : t().dark"
             class="grid size-11 place-items-center rounded-full border border-line bg-surface text-text"
           >
             @if (isDark()) {
-              <!-- sun -->
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="4" />
                 <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
               </svg>
             } @else {
-              <!-- moon -->
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                 <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
               </svg>
             }
           </button>
-          <a href="/en" hreflang="en" class="text-sm text-subtle no-underline">HU · EN</a>
-          <a
-            href="#kapcsolat"
-            class="rounded-[10px] bg-primary px-5 py-3 text-[15px] font-semibold text-on-primary no-underline"
-            >Ingyenes konzultáció</a
+          <a [href]="t().otherLang.href" [attr.hreflang]="t().otherLang.code" [attr.lang]="t().otherLang.code"
+             class="hidden text-sm text-subtle no-underline hover:text-primary lg:inline">{{ t().otherLang.label }}</a>
+          <a [href]="t().cta.href" class="hidden rounded-[10px] bg-primary px-5 py-3 text-[15px] font-semibold text-on-primary no-underline sm:inline-block">
+            {{ t().cta.label }}
+          </a>
+
+          <!-- Hamburger: only below lg -->
+          <button
+            type="button"
+            class="grid size-11 place-items-center rounded-full border border-line bg-surface text-text lg:hidden"
+            [attr.aria-expanded]="menuOpen()"
+            aria-controls="mobile-menu"
+            [attr.aria-label]="menuOpen() ? t().closeMenu : t().openMenu"
+            (click)="menuOpen.update((open) => !open)"
           >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              @if (menuOpen()) {
+                <path d="M6 6l12 12M18 6L6 18" />
+              } @else {
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              }
+            </svg>
+          </button>
         </div>
       </div>
+
+      @if (menuOpen()) {
+        <div id="mobile-menu" class="border-t border-line bg-bg lg:hidden">
+          <nav [attr.aria-label]="t().navLabel" class="mx-auto flex max-w-page flex-col px-gutter py-3">
+            @for (item of t().nav; track item.href) {
+              <a [href]="item.href" (click)="menuOpen.set(false)"
+                 class="border-b border-line py-3.5 text-lg text-text no-underline hover:text-primary">{{ item.label }}</a>
+            }
+            <div class="flex flex-wrap items-center justify-between gap-4 py-4">
+              <a [href]="t().otherLang.href" [attr.hreflang]="t().otherLang.code" [attr.lang]="t().otherLang.code"
+                 class="text-subtle no-underline">{{ t().otherLang.label }}</a>
+              <a [href]="t().cta.href" (click)="menuOpen.set(false)"
+                 class="rounded-[10px] bg-primary px-5 py-3 font-semibold text-on-primary no-underline">{{ t().cta.label }}</a>
+            </div>
+          </nav>
+        </div>
+      }
     </header>
   `,
 })
 export class SiteHeader {
   protected readonly theme = inject(ThemeService);
-  protected readonly isDark = () => this.theme.theme() === 'dark';
+  private readonly router = inject(Router);
 
-  protected readonly nav = [
-    { href: '#csomagok', label: 'Csomagok' },
-    { href: '#munkaim', label: 'Munkáim' },
-    { href: '#folyamat', label: 'Hogyan dolgozom' },
-    { href: '#gyik', label: 'GYIK' },
-    { href: '#kapcsolat', label: 'Kapcsolat' },
-  ];
+  protected readonly isDark = computed(() => this.theme.theme() === 'dark');
+  protected readonly menuOpen = signal(false);
+
+  private readonly url = toSignal(
+    this.router.events.pipe(
+      filter((e): e is NavigationEnd => e instanceof NavigationEnd),
+      map((e) => e.urlAfterRedirects),
+    ),
+    { initialValue: this.router.url },
+  );
+  private readonly isEn = computed(() => this.url().startsWith('/en'));
+
+  /** All header texts for the current language. */
+  protected readonly t = computed(() => (this.isEn() ? EN : HU));
 }
+
+const HU = {
+  home: '/',
+  homeLabel: 'RocketWeb – főoldal',
+  navLabel: 'Fő navigáció',
+  nav: [
+    { href: '/#csomagok', label: 'Csomagok' },
+    { href: '/#munkaim', label: 'Munkáim' },
+    { href: '/#folyamat', label: 'Hogyan dolgozom' },
+    { href: '/#gyik', label: 'GYIK' },
+    { href: '/#kapcsolat', label: 'Kapcsolat' },
+  ],
+  cta: { href: '/#kapcsolat', label: 'Ingyenes konzultáció' },
+  otherLang: { href: '/en', code: 'en', label: 'English' },
+  light: 'Világos téma',
+  dark: 'Sötét téma',
+  openMenu: 'Menü megnyitása',
+  closeMenu: 'Menü bezárása',
+};
+
+const EN: typeof HU = {
+  home: '/en',
+  homeLabel: 'RocketWeb – home',
+  navLabel: 'Main navigation',
+  nav: [
+    { href: '/en#packages', label: 'Packages' },
+    { href: '/en#work', label: 'Work' },
+    { href: '/en#process', label: 'How I work' },
+    { href: '/en#contact', label: 'Contact' },
+  ],
+  cta: { href: '/en#contact', label: 'Free consultation' },
+  otherLang: { href: '/', code: 'hu', label: 'Magyar' },
+  light: 'Light theme',
+  dark: 'Dark theme',
+  openMenu: 'Open menu',
+  closeMenu: 'Close menu',
+};

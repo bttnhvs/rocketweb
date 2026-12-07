@@ -1,23 +1,26 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { ConsentService } from '../core/consent.service';
+import { SITE } from '../core/site';
 
-/**
- * Footer with legal links. TODO: /adatkezeles and /impresszum pages.
- */
+/** Footer: owner + contact, legal pages and a button that reopens the cookie notice. */
 @Component({
   selector: 'app-site-footer',
   template: `
     <footer class="bg-band text-sm text-[#c5dadf]">
-      <div class="mx-auto flex max-w-page flex-wrap justify-between gap-4 px-gutter py-10">
-        <span>© {{ year }} [Teljes név, egyéni vállalkozó] · [E-MAIL]</span>
-        <nav aria-label="Jogi információk" class="flex flex-wrap gap-5">
+      <div class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-4 px-gutter py-10">
+        <span>© {{ year }} {{ site.owner }} · {{ site.name }} · {{ site.email }}</span>
+        <nav aria-label="Jogi információk" class="flex flex-wrap items-center gap-5">
           <a href="/adatkezeles" class="text-blush">Adatkezelési tájékoztató</a>
           <a href="/impresszum" class="text-blush">Impresszum</a>
-          <!-- TODO: cookie settings button that reopens the consent banner -->
+          <button type="button" (click)="consent.reopen()" class="text-blush underline">Süti-beállítások</button>
         </nav>
       </div>
     </footer>
   `,
 })
 export class SiteFooter {
+  protected readonly site = SITE;
+  protected readonly consent = inject(ConsentService);
+  /** Prerender time = build time; fine for a © line, the site is rebuilt on every push. */
   protected readonly year = new Date().getFullYear();
 }

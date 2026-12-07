@@ -1,6 +1,70 @@
 [
-  { "title": "Szépségipar", "text": "Fodrászok, kozmetikusok, körmösök – online foglalással.", "link": "Weboldal fodrásznak", "slug": "weboldal-fodrasznak" },
-  { "title": "Edzők és stúdiók", "text": "Személyi edzők, jóga- és táncstúdiók órarenddel.", "link": "Weboldal edzőnek", "slug": "weboldal-edzonek" },
-  { "title": "Szakiparosok", "text": "Festők, villanyszerelők, burkolók – munkafotókkal.", "link": "Weboldal szakiparosnak", "slug": "weboldal-szakiparosnak" },
-  { "title": "Kézművesek", "text": "Alkotók és kis manufaktúrák bemutatkozó oldala.", "link": "Weboldal kézművesnek", "slug": "weboldal-kezmuvesnek" }
+  {
+    "title": "Szépségipar",
+    "text": "Fodrászok, kozmetikusok, körmösök – online foglalással.",
+    "link": "Weboldal fodrásznak",
+    "slug": "weboldal-fodrasznak",
+    "h1": "Weboldal fodrásznak, kozmetikusnak és körmösnek",
+    "metaDescription": "Weboldal fodrászatnak, kozmetikának, körmösnek: online időpontfoglalás, árlista, galéria, Google Térkép. Fix ár, két hét alatt élesben.",
+    "intro": "A vendégeid telefonon keresnek rád, és azonnal időpontot szeretnének. Egy gyors, mobilbarát oldal online foglalással éjjel is dolgozik helyetted, és a Google-ben is megtalálnak a környékbeliek.",
+    "benefits": [
+      "Online időpontfoglalás a telefonálgatás helyett",
+      "Árlista, ami mindig naprakész",
+      "Galéria a munkáidról – ez győzi meg az új vendéget",
+      "Google Cégprofil és Térkép, hogy a környékbeliek rád találjanak",
+      "Gyors betöltés mobilon, mert a vendégeid onnan néznek"
+    ],
+    "packageId": "uzleti"
+  },
+  {
+    "title": "Edzők és stúdiók",
+    "text": "Személyi edzők, jóga- és táncstúdiók órarenddel.",
+    "link": "Weboldal edzőnek",
+    "slug": "weboldal-edzonek",
+    "h1": "Weboldal személyi edzőnek, jóga- és táncstúdiónak",
+    "metaDescription": "Weboldal edzőknek és stúdióknak: órarend, bérletárak, online foglalás, bemutatkozás. Mobilbarát, gyors oldal fix áron.",
+    "intro": "Az új tanítványok azt nézik meg először, ki vagy, mikor vannak órák és mennyibe kerül egy bérlet. Ha ezt egy átlátható oldalon azonnal megtalálják, nem a konkurenciánál kötnek ki.",
+    "benefits": [
+      "Órarend, amit könnyen frissíthetsz",
+      "Bérlet- és óradíjak egyértelműen",
+      "Online jelentkezés vagy időpontfoglalás",
+      "Bemutatkozás és képesítések – ebből lesz a bizalom",
+      "Helyi SEO, hogy a környékbeliek megtaláljanak"
+    ],
+    "packageId": "uzleti"
+  },
+  {
+    "title": "Szakiparosok",
+    "text": "Festők, villanyszerelők, burkolók – munkafotókkal.",
+    "link": "Weboldal szakiparosnak",
+    "slug": "weboldal-szakiparosnak",
+    "h1": "Weboldal festőnek, villanyszerelőnek, burkolónak",
+    "metaDescription": "Weboldal szakiparosoknak: munkafotók, szolgáltatási terület, ajánlatkérő űrlap, kattintható telefonszám. Gyors, mobilbarát oldal fix áron.",
+    "intro": "Aki szakembert keres, a telefonján keres, és arra hív, akinél munkafotókat lát és egy kattintással tárcsázhat. Egy egyszerű, gyors oldal bizalmat ad, és ajánlatkéréseket hoz.",
+    "benefits": [
+      "Munkafotók előtte–utána",
+      "Kattintható telefonszám minden képernyőn",
+      "Ajánlatkérő űrlap fotó-feltöltés nélküli, egyszerű kérdésekkel",
+      "Szolgáltatási terület, hogy a megfelelő megrendelők hívjanak",
+      "Google Cégprofil a helyi találatokhoz"
+    ],
+    "packageId": "start"
+  },
+  {
+    "title": "Kézművesek",
+    "text": "Alkotók és kis manufaktúrák bemutatkozó oldala.",
+    "link": "Weboldal kézművesnek",
+    "slug": "weboldal-kezmuvesnek",
+    "h1": "Weboldal kézművesnek és kis manufaktúrának",
+    "metaDescription": "Bemutatkozó weboldal kézműveseknek: termékgaléria, történet, Etsy- vagy webshop-link, workshopok. Kétnyelvű változat is.",
+    "intro": "A termékeid mögött történet van – egy saját oldalon ezt el tudod mesélni, és oda is terelheted a vásárlókat, ahol rendelni tudnak: Etsy, saját webshop vagy személyes átvétel.",
+    "benefits": [
+      "Termékgaléria nagy, éles képekkel",
+      "A műhely és az alkotó története",
+      "Etsy-, Instagram- vagy webshop-linkek egy helyen",
+      "Workshopok és vásárok időpontjai",
+      "Angol nyelvű változat külföldi vásárlóknak"
+    ],
+    "packageId": "pro"
+  }
 ]

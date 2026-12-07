@@ -5,38 +5,38 @@ Ha elakadsz: először a fájlban lévő `TODO` tippjeit nézd meg.
 
 ## 0. Indulás (első nap)
 - [x] `npm install`, `npm start` – megnyílik a http://localhost:4200
-- [ ] Git repó: `git init`, első commit, push egy **nyilvános** GitHub-repóba
+- [x] Git repó: `git init`, első commit, push egy **nyilvános** GitHub-repóba
 - [ ] Netlify: „Import from GitHub” → automatikus élesítés (a `netlify.toml` kész)
 - [ ] Nézd meg az élő linket telefonon is
 
 ## 1. Alapok
-- [ ] `RevealDirective` megírása IntersectionObserverrel (`shared/reveal.directive.ts`)
-- [ ] Fejléc mobilmenü 768px alatt (`sections/site-header.ts`)
-- [ ] Teszt a ThemeService-hez: toggle vált-e, megjegyzi-e
+- [x] `RevealDirective` megírása IntersectionObserverrel (`shared/reveal.directive.ts`)
+- [x] Fejléc mobilmenü (1024px alatt hamburger) (`sections/site-header.ts`)
+- [x] Teszt a ThemeService-hez: toggle vált-e, megjegyzi-e
 
 ## 2. Főoldal szekciói (a dizájn „Letisztult” artboardja szerint)
-- [ ] Hero jobb oldal: laptop + telefon keret, rakéta-animáció
-- [ ] Kinek szól: kártyák felváltva petrol / bordó árnyalattal
+- [x] Hero jobb oldal: laptop + telefon keret, rakéta-animáció
+- [x] Kinek szól: kártyák felváltva petrol / bordó árnyalattal
 - [x] **Csomagok:** havidíjas / egyszeri kapcsoló signallal, árformázás, feltételek doboz, kiegészítők
-- [ ] Munkáim: böngészőkeret + képernyőkép (`NgOptimizedImage`)
-- [ ] Hogyan dolgozom: számozott jelvények
-- [ ] Rólam: rakétás illusztráció (vagy saját fotó)
-- [ ] Vélemények: csak valódi, engedélyezett vélemény – addig rejtve
-- [ ] GYIK: a TODO válaszok megírása
-- [ ] Kapcsolat: Netlify Forms űrlap + hozzájárulás checkbox, Cal.com beágyazás
+- [ ] Munkáim: böngészőkeret kész, élő link kész – **hiányzik a képernyőkép** (`public/works/hajmuvek.png` + `"image"` a works.json-ban)
+- [x] Hogyan dolgozom: számozott jelvények
+- [x] Rólam: saját fotó
+- [x] Vélemények: csak valódi, engedélyezett vélemény – addig rejtve
+- [x] GYIK: válaszok megírva (vázlat – nézd át!)
+- [x] Kapcsolat: Netlify Forms űrlap + hozzájárulás checkbox, Cal.com beágyazás (a `calLink` még üres a `core/site.ts`-ben)
 
 ## 3. SEO
-- [ ] `SeoService`: title, meta description, canonical, Open Graph – oldalanként
-- [ ] JSON-LD: `ProfessionalService` (főoldal) és `FAQPage` (a faq.json-ból)
-- [ ] Aloldalak: `/arak`, `/weboldal-fodrasznak`, `/weboldal-edzonek`… (saját H1, title, leírás)
-- [ ] `sitemap.xml` a buildben, `robots.txt` domain javítása
+- [x] `SeoService`: title, meta description, canonical, Open Graph – oldalanként
+- [x] JSON-LD: `ProfessionalService` (főoldal) és `FAQPage` (a faq.json-ból)
+- [x] Aloldalak: `/arak`, `/weboldal-fodrasznak`, `/weboldal-edzonek`… (saját H1, title, leírás)
+- [x] `sitemap.xml` a buildben, `robots.txt` domain javítása
 
 ## 4. Jogi
-- [ ] `/adatkezeles` (adatkezelési tájékoztató), `/impresszum`
-- [ ] Süti-értesítés (Cal.com csak hozzájárulás után töltődjön be)
+- [x] `/adatkezeles`, `/impresszum` – sablon kész, **a [SZÖGLETES] adatokat neked kell kitölteni**
+- [x] Süti-értesítés (Cal.com csak hozzájárulás után töltődjön be)
 
 ## 5. Angol változat
-- [ ] Angular i18n vagy külön `/en` útvonalak, `hreflang` címkék
+- [x] Külön `/en` oldal, `hreflang` címkék
 
 ## 6. Átadás
 - [ ] Lighthouse 95+ mobilon (Performance, Accessibility, Best Practices, SEO)

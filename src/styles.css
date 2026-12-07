@@ -132,22 +132,46 @@
   }
 }
 
-/* Scroll reveal – the RevealDirective adds .is-visible when the element enters the viewport. */
+/* Long-form text pages (/adatkezeles, /impresszum). */
 @layer components {
-  .reveal {
+  .legal h2 {
+    @apply mt-6 mb-0 text-2xl;
+  }
+  .legal h3 {
+    @apply mt-2 mb-0 text-lg;
+  }
+  .legal p,
+  .legal ul {
+    @apply m-0 text-muted;
+  }
+  .legal ul {
+    @apply flex flex-col gap-1.5 pl-5;
+  }
+  .legal strong {
+    @apply text-text;
+  }
+}
+
+/*
+ * Scroll reveal – the RevealDirective adds .is-visible when the element enters
+ * the viewport. Hidden start state only with JS (`html.js`, set in index.html),
+ * so no-JS visitors and crawlers always see the content.
+ */
+@layer components {
+  .js .reveal {
     opacity: 0;
     transform: translateY(24px);
     transition:
       opacity 0.8s ease,
       transform 1s cubic-bezier(0.2, 0.75, 0.2, 1);
   }
-  .reveal[data-reveal='left'] {
+  .js .reveal[data-reveal='left'] {
     transform: translateX(-28px);
   }
-  .reveal[data-reveal='right'] {
+  .js .reveal[data-reveal='right'] {
     transform: translateX(28px);
   }
-  .reveal.is-visible {
+  .js .reveal.is-visible {
     opacity: 1;
     transform: none;
   }
@@ -157,7 +181,7 @@
   html {
     scroll-behavior: auto;
   }
-  .reveal {
+  .js .reveal {
     opacity: 1;
     transform: none;
     transition: none;

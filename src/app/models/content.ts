@@ -6,6 +6,20 @@ export interface Audience {
   /** Link text, e.g. "Weboldal fodrásznak" – later this becomes a sub-page. */
   link: string;
   slug: string;
+  /** Sub-page (/{slug}) content. */
+  h1: string;
+  metaDescription: string;
+  intro: string;
+  benefits: string[];
+  /** The package recommended on the sub-page. */
+  packageId: Package['id'];
+}
+
+/** Only real, approved client quotes – never invented. */
+export interface Testimonial {
+  quote: string;
+  name: string;
+  business: string;
 }
 
 export interface Package {

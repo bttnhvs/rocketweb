@@ -1,19 +1,34 @@
 import { Component } from '@angular/core';
+import { RevealDirective } from '../shared/reveal.directive';
+import testimonials from '../data/testimonials.json';
+import { Testimonial } from '../models/content';
 
 /**
- * Testimonials – only real, approved quotes.
- * Tip: add data/testimonials.json and render the section with @if (items.length).
+ * Testimonials – ONLY real, approved quotes (name + business, with permission).
+ * data/testimonials.json is empty on purpose: the whole section stays hidden
+ * until the first real quote is added there.
  */
 @Component({
   selector: 'app-testimonials',
+  imports: [RevealDirective],
   template: `
-    <section class="mx-auto flex max-w-page flex-col gap-10 px-gutter py-section">
-      <h2 class="m-0 text-4xl">Vélemények</h2>
-      <!-- TODO: only real, approved client quotes (name + business). Hide the section until you have one. -->
-      <p class="m-0 text-muted">[Valódi ügyfélvélemény helye – csak engedéllyel, valós névvel.]</p>
-    </section>
+    @if (items.length) {
+      <section class="mx-auto flex max-w-page flex-col gap-10 px-gutter py-section">
+        <h2 appReveal class="m-0 text-4xl">Vélemények</h2>
+        <div class="grid gap-6 md:grid-cols-2">
+          @for (t of items; track t.name; let i = $index) {
+            <figure appReveal class="m-0 flex flex-col gap-4 rounded-card border border-line bg-surface p-8">
+              <blockquote class="m-0 text-lg">„{{ t.quote }}”</blockquote>
+              <figcaption class="text-sm text-muted">
+                <span class="font-semibold" [class]="i % 2 ? 'text-berry' : 'text-primary'">{{ t.name }}</span> · {{ t.business }}
+              </figcaption>
+            </figure>
+          }
+        </div>
+      </section>
+    }
   `,
 })
 export class TestimonialsSection {
-
+  protected readonly items = testimonials as Testimonial[];
 }

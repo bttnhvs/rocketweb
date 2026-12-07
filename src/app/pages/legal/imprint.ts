@@ -1,0 +1,50 @@
+import { Component, inject } from '@angular/core';
+import { SeoService } from '../../core/seo.service';
+import { SITE } from '../../core/site';
+
+/**
+ * /impresszum – the details the Hungarian e-commerce act (Ekertv.) requires.
+ * Every [BRACKET] must be filled in before going live.
+ */
+@Component({
+  selector: 'app-imprint',
+  template: `
+    <article class="legal mx-auto flex max-w-[780px] flex-col gap-4 px-gutter py-section">
+      <h1 class="m-0 text-4xl font-bold">Impresszum</h1>
+
+      <h2>Szolgáltató</h2>
+      <p>
+        {{ site.owner }} egyéni vállalkozó<br />
+        Székhely: [SZÉKHELY CÍME]<br />
+        Nyilvántartási szám: [EV NYILVÁNTARTÁSI SZÁM]<br />
+        Adószám: [ADÓSZÁM]<br />
+        E-mail: {{ site.email }}<br />
+        Telefon: {{ site.phoneDisplay }}
+      </p>
+
+      <h2>Tárhelyszolgáltató</h2>
+      <p>
+        Netlify, Inc.<br />
+        Cím: [A NETLIFY HIVATALOS CÍME – lásd netlify.com]<br />
+        Web: netlify.com
+      </p>
+
+      <h2>Szerzői jog</h2>
+      <p>
+        Az oldal szövegei, dizájnja és forráskódja {{ site.owner }} szellemi tulajdona. A forráskód nyilvános a GitHubon,
+        portfólió céljából.
+      </p>
+    </article>
+  `,
+})
+export class Imprint {
+  protected readonly site = SITE;
+
+  constructor() {
+    inject(SeoService).set({
+      title: 'Impresszum – RocketWeb',
+      description: 'A RocketWeb szolgáltatói adatai és tárhelyszolgáltatója.',
+      path: '/impresszum',
+    });
+  }
+}

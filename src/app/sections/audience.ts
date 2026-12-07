@@ -2,9 +2,10 @@ import { Component } from '@angular/core';
 import { RevealDirective } from '../shared/reveal.directive';
 import audience from '../data/audience.json';
 import { Audience } from '../models/content';
+
 /**
- * "Kinek szól?" – data comes from data/audience.json.
- * TODO: finish the card styling; each slug becomes an SEO sub-page later.
+ * "Kinek szól?" – cards alternate primary / berry tints (design rule: accents
+ * alternate). Each card links to its SEO sub-page (/weboldal-fodrasznak …).
  */
 @Component({
   selector: 'app-audience',
@@ -12,14 +13,19 @@ import { Audience } from '../models/content';
   template: `
     <section class="border-y border-line bg-surface">
       <div class="mx-auto flex max-w-page flex-col gap-10 px-gutter py-section">
-        <h2 appReveal class="m-0 text-4xl">Kinek szól?</h2>
+        <h2 appReveal class="m-0 max-w-[640px] text-4xl">Kinek szól?</h2>
         <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          @for (item of items; track item.slug) {
-            <!-- TODO: card design (alternating primary/berry tints), link to /{{ item.slug }} sub-page -->
-            <a appReveal [href]="'/' + item.slug" class="rounded-card border border-line p-7 no-underline">
-              <span class="block font-display text-xl font-semibold text-text">{{ item.title }}</span>
-              <span class="block text-[15px] text-muted">{{ item.text }}</span>
-              <span class="block text-sm font-semibold text-primary">{{ item.link }} →</span>
+          @for (item of items; track item.slug; let i = $index) {
+            <a
+              appReveal
+              [href]="'/' + item.slug"
+              class="flex flex-col gap-2 rounded-card border p-7 no-underline transition-transform hover:-translate-y-1"
+              [class]="i % 2 ? 'border-berry/25 bg-berry/5' : 'border-primary/25 bg-primary/5'"
+              [style.transition-delay]="i * 110 + 'ms'"
+            >
+              <span class="font-display text-xl font-semibold text-text">{{ item.title }}</span>
+              <span class="text-[15px] text-muted">{{ item.text }}</span>
+              <span class="mt-auto text-sm font-semibold" [class]="i % 2 ? 'text-berry' : 'text-primary'">{{ item.link }} →</span>
             </a>
           }
         </div>
@@ -28,5 +34,5 @@ import { Audience } from '../models/content';
   `,
 })
 export class AudienceSection {
-  protected readonly items: Audience[] = audience;
+  protected readonly items = audience as Audience[];
 }

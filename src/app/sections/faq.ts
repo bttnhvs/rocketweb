@@ -4,7 +4,7 @@ import faq from '../data/faq.json';
 import { FaqItem } from '../models/content';
 /**
  * FAQ – native <details>, already accessible.
- * TODO: add FAQPage schema.org JSON-LD generated from the same data (SEO).
+ * The same faq.json feeds the FAQPage JSON-LD on the home page (SeoService).
  */
 @Component({
   selector: 'app-faq',

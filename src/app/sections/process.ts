@@ -2,8 +2,10 @@ import { Component } from '@angular/core';
 import { RevealDirective } from '../shared/reveal.directive';
 import steps from '../data/steps.json';
 import { Step } from '../models/content';
+
 /**
- * "Hogyan dolgozom" – 4 steps from data/steps.json.
+ * "Hogyan dolgozom" – 4 steps. Numbered badge + coloured top border,
+ * alternating primary / berry. Native <ol>, so screen readers announce "1 of 4".
  */
 @Component({
   selector: 'app-process',
@@ -13,9 +15,18 @@ import { Step } from '../models/content';
       <h2 appReveal class="m-0 text-4xl">Hogyan dolgozom</h2>
       <ol class="m-0 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
         @for (s of steps; track s.title; let i = $index) {
-          <!-- TODO: numbered badge (alternate primary/berry), coloured top border -->
-          <li appReveal class="flex flex-col gap-2.5 border-t-[3px] border-primary pt-5">
-            <span class="font-display text-[15px] font-bold text-primary">0{{ i + 1 }}</span>
+          <li
+            appReveal
+            class="flex flex-col gap-2.5 border-t-[3px] pt-5"
+            [class]="i % 2 ? 'border-berry' : 'border-primary'"
+            [style.transition-delay]="i * 140 + 'ms'"
+          >
+            <span
+              class="self-start rounded-[10px] px-3 py-1.5 font-display text-[15px] font-bold text-on-primary"
+              [class]="i % 2 ? 'bg-berry' : 'bg-primary'"
+              aria-hidden="true"
+              >0{{ i + 1 }}</span
+            >
             <span class="font-display text-[21px] font-semibold">{{ s.title }}</span>
             <span class="text-[15px] text-muted">{{ s.text }}</span>
           </li>
