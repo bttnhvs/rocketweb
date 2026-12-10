@@ -1,11 +1,11 @@
 # Infrastruktúra (AWS CDK)
 
 A RocketWeb statikus oldala **S3 + CloudFront**-on fut, a CloudFront saját címén (`https://dxxxx.cloudfront.net`).
-Domain, tanúsítvány és backend még nincs.
+Saját domain és tanúsítvány még nincs.
 
 | Stack | Régió | Tartalom |
 |---|---|---|
-| `RocketWebSite` | eu-north-1 (ahová az `aws login` bejelentkezett) | privát S3 bucket, CloudFront, URL-átíró függvény |
+| `RocketWebSite` | eu-north-1 (ahová az `aws login` bejelentkezett) | privát S3 bucket, CloudFront, URL-átíró függvény, HTTP API + Lambda + SES (kapcsolati űrlap) |
 
 **Költség:** ekkora forgalomnál az S3 és a CloudFront ingyenes keretén belül marad (gyakorlatilag 0 Ft).
 
@@ -28,11 +28,20 @@ A kimenet `RocketWebSite.Url` sora az oldal címe. A cím telepítésenként nem
 cd infra; npx cdk destroy RocketWebSite
 ```
 
-## Kapcsolati űrlap
+## Kapcsolati űrlap (Lambda + SES)
 
-Az űrlap a **Netlify Forms**-ra van megírva, ami AWS-en nem működik: a küldés hibaüzenetet ad, és felkínálja az
-e-mail-címet. Ha az AWS marad, az űrlapot át kell állítani egy kész szolgáltatásra (pl. Web3Forms) vagy
-Lambda + SES backendre.
+Útvonal: böngésző → `POST /api/contact` → CloudFront → API Gateway → Lambda (`server/contact.ts`) → SES → e-mail.
+Az üzenet **nem tárolódik**, csak egy levél megy belőle. A naplóba csak a hiba típusa kerül, 2 hétig.
+
+- **Címzett és feladó:** az `infra/.local.json` `contactEmail` mezője (nincs a gitben). Saját domain nélkül az SES
+  csak megerősített címről/címre küld: az első telepítéskor az SES megerősítő levelet küld erre a címre, abban a linkre
+  kell kattintani. Amíg ez nincs meg, a küldés hibát ad.
+- **Válasz:** a levél `Reply-To` mezője a látogató címe, így a „Válasz” gomb neki ír.
+- **Védelem:** az API csak a CloudFronton át érkező kérést fogadja (titkos `x-origin-verify` fejléc, ezt az
+  `infra/.local.json`-ba generálja az első futás); rejtett „botField” mező; API-fék (2 kérés/mp).
+- **Tesztek:** `npm run test:server`.
+- **Fejlesztés:** `npm start` alatt a `proxy.conf.json` az `/api` kéréseket az élő CloudFront-címre küldi, így
+  helyben is valódi levél megy ki.
 
 ## Saját domain később
 

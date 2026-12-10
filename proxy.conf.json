@@ -1,0 +1,7 @@
+{
+  "/api": {
+    "target": "https://d852mtg35xrwk.cloudfront.net",
+    "secure": true,
+    "changeOrigin": true
+  }
+}

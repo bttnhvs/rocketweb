@@ -45,3 +45,5 @@ Thumbs.db
 
 # AWS CDK output
 cdk.out/
+# Local deploy settings (e-mail, secret) – never commit
+infra/.local.json

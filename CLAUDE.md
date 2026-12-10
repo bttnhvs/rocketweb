@@ -10,12 +10,12 @@ Bettina – Angular developer (4 years, UK + Hungary), building her own business
 - Go **step by step**: one small task at a time, the next one only when the previous is done. The plan is `docs/TASKS.md` – tick items off there.
 - Write code, but explain **why** it is done that way.
 - When she is stuck: **hint first**, full solution only if she asks or is still stuck.
-- If a feature would need a backend, suggest a ready-made service instead (Netlify Forms, Cal.com, Decap CMS…).
+- If a feature would need a backend, suggest a ready-made service instead (Cal.com, Decap CMS…). Exception so far: the contact form uses a small AWS Lambda + SES (`server/`, `infra/`).
 - Files with `TODO (you)` are intentionally left for her to implement – guide, don't silently finish them.
 
 ## Project facts
 - Angular 22, standalone, signals, zoneless, OnPush is the default.
-- Static prerender (`outputMode: "static"`), **no backend**, deploy: AWS S3 + CloudFront via CDK (`infra/`, `npm run deploy:aws`). `netlify.toml` is kept as an alternative.
+- Static prerender (`outputMode: "static"`), **no server-side rendering** (one small Lambda for the contact form), deploy: AWS S3 + CloudFront via CDK (`infra/`, `npm run deploy:aws`). (`netlify.toml` remains, but the contact form needs the AWS API.)
 - Tailwind 4 with CSS-variable tokens in `src/styles.css` (light/dark via `.dark` on `<html>`).
 - Content comes from `src/app/data/*.json`, types in `src/app/models/content.ts`.
 - Design source: Claude design canvas, artboard **"Letisztult – mindenkinek"** – https://claude.ai/artifact/8kSQbMXwAwT6otwT9iUGHs (rules summarised in `docs/DESIGN.md`).

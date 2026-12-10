@@ -28,6 +28,10 @@ import { SITE } from '../../core/site';
         <li><strong>Adatok:</strong> név, e-mail-cím, az üzenet tartalma.</li>
         <li><strong>Cél:</strong> a megkeresésed megválaszolása, ajánlatadás.</li>
         <li><strong>Jogalap:</strong> a hozzájárulásod (GDPR 6. cikk (1) a)), amit az űrlap jelölőnégyzetével adsz meg.</li>
+        <li>
+          <strong>Hogyan:</strong> a weboldal az üzenetet nem tárolja: egyetlen e-mailként továbbítja a postafiókomba
+          (Amazon Web Services, EU-régió). A rendszernaplóba személyes adat nem kerül.
+        </li>
         <li><strong>Megőrzés:</strong> [pl. a megkeresés lezárásától számított 1 év], vagy a hozzájárulás visszavonásáig.</li>
       </ul>
       <h3>Időpontfoglalás (Cal.com)</h3>
@@ -44,7 +48,11 @@ import { SITE } from '../../core/site';
 
       <h2>3. Adatfeldolgozók</h2>
       <ul>
-        <li><strong>Netlify, Inc.</strong> – tárhely és az űrlapüzenetek tárolása. [CÍM – lásd netlify.com/privacy]</li>
+        <li>
+          <strong>Amazon Web Services EMEA SARL</strong> – tárhely (S3, CloudFront) és az űrlapüzenet e-mailként való
+          továbbítása (Lambda, SES), EU-régióban (Stockholm). [CÍM – lásd aws.amazon.com/privacy]
+        </li>
+        <li><strong>Google</strong> (Gmail) – a postafiókom, ahová az űrlapüzenetek érkeznek. [Lásd policies.google.com/privacy]</li>
         <li><strong>Cal.com, Inc.</strong> – időpontfoglalás, csak hozzájárulás után. [CÍM – lásd cal.com/privacy]</li>
         <li><strong>Google</strong> – a betűtípusok (Google Fonts) betöltése, ennek során az IP-címed a Google-höz kerül. [Lásd policies.google.com/privacy]</li>
       </ul>

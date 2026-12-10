@@ -8,15 +8,15 @@ import { SITE } from '../core/site';
 type SendStatus = 'idle' | 'sending' | 'sent' | 'error';
 
 /**
- * Contact – Netlify Forms + Cal.com. No backend, no secrets in the repo.
+ * Contact – own AWS endpoint + Cal.com. No secrets in the repo.
  *
- * Netlify Forms: Netlify reads forms from the static HTML at deploy time. The
- * visible form's inputs get their `name` from Signal Forms, so a plain, hidden
- * copy (`hidden` attribute, never shown) declares the exact field names for
- * Netlify. We submit with fetch (no page reload): a urlencoded POST to "/"
- * with `form-name=kapcsolat`. Spam: the "bot-field" honeypot.
+ * Sending: a JSON POST to /api/contact (same origin, so no CORS). On AWS, CloudFront
+ * forwards it to API Gateway → Lambda (server/contact.ts) → one e-mail via SES; the
+ * message is not stored. In `ng serve` proxy.conf.json forwards /api to the live site.
+ * Spam: the "botField" honeypot (humans never see or fill it) + API throttling.
  *
  * Validation: Signal Forms – the model is one signal, rules live in the schema.
+ * The server checks the same rules again: the browser can always be bypassed.
  * Cal.com: an iframe that loads only after third-party consent (ConsentService).
  */
 @Component({
@@ -40,12 +40,6 @@ type SendStatus = 'idle' | 'sending' | 'sent' | 'error';
               <p class="m-0 mt-2 text-muted">Egy munkanapon belül válaszolok a megadott e-mail-címre.</p>
             </div>
           } @else {
-            <!-- For Netlify's deploy-time form detection only. Never displayed. -->
-            <form name="kapcsolat" data-netlify="true" netlify-honeypot="bot-field" hidden>
-              <input name="name" /><input name="email" /><textarea name="message"></textarea>
-              <input name="consent" /><input name="bot-field" />
-            </form>
-
             <form novalidate (submit)="onSubmit($event)" class="flex flex-col gap-4">
               <p class="hidden">
                 <label>Ezt hagyd üresen: <input #botField tabindex="-1" autocomplete="off" /></label>
@@ -168,21 +162,19 @@ export class ContactSection {
 
     await submit(this.contactForm, async () => {
       this.status.set('sending');
-      const { name, email, message } = this.model();
-      const body = new URLSearchParams({
-        'form-name': 'kapcsolat',
-        name,
-        email,
-        message,
-        consent: 'igen',
-        // Humans never fill this; Netlify drops submissions where it has a value.
-        'bot-field': this.botField()?.nativeElement.value ?? '',
-      });
+      const { name, email, message, consent } = this.model();
       try {
-        const response = await fetch('/', {
+        const response = await fetch('/api/contact', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: body.toString(),
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name,
+            email,
+            message,
+            consent,
+            // Humans never fill this; the server drops submissions where it has a value.
+            botField: this.botField()?.nativeElement.value ?? '',
+          }),
         });
         this.status.set(response.ok ? 'sent' : 'error');
       } catch {
