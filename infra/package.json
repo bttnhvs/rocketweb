@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "AWS CDK infrastructure – dependencies live in the root package.json."
+}

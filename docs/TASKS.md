@@ -6,7 +6,7 @@ Ha elakadsz: először a fájlban lévő `TODO` tippjeit nézd meg.
 ## 0. Indulás (első nap)
 - [x] `npm install`, `npm start` – megnyílik a http://localhost:4200
 - [x] Git repó: `git init`, első commit, push egy **nyilvános** GitHub-repóba
-- [ ] Netlify: „Import from GitHub” → automatikus élesítés (a `netlify.toml` kész)
+- [x] AWS: S3 + CloudFront (`npm run deploy:aws`, leírás: `infra/README.md`) – saját domain még nincs
 - [ ] Nézd meg az élő linket telefonon is
 
 ## 1. Alapok

@@ -47,6 +47,8 @@ export interface Work {
   /** Optional: live site URL and screenshot in /public/works. */
   url?: string;
   image?: string;
+  /** Optional: phone screenshot, top 390×600 CSS px saved at 2× (780×1200). */
+  mobileImage?: string;
 }
 
 export interface Step {

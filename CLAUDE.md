@@ -15,7 +15,7 @@ Bettina – Angular developer (4 years, UK + Hungary), building her own business
 
 ## Project facts
 - Angular 22, standalone, signals, zoneless, OnPush is the default.
-- Static prerender (`outputMode: "static"`), **no backend**, deploy: Netlify (`netlify.toml`).
+- Static prerender (`outputMode: "static"`), **no backend**, deploy: AWS S3 + CloudFront via CDK (`infra/`, `npm run deploy:aws`). `netlify.toml` is kept as an alternative.
 - Tailwind 4 with CSS-variable tokens in `src/styles.css` (light/dark via `.dark` on `<html>`).
 - Content comes from `src/app/data/*.json`, types in `src/app/models/content.ts`.
 - Design source: Claude design canvas, artboard **"Letisztult – mindenkinek"** – https://claude.ai/artifact/8kSQbMXwAwT6otwT9iUGHs (rules summarised in `docs/DESIGN.md`).

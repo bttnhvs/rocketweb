@@ -8,7 +8,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "preview": "npx serve dist/rocketweb/browser"
+    "preview": "npx serve dist/rocketweb/browser",
+    "deploy:aws": "npm run build && cd infra && cdk deploy RocketWebSite --require-approval never"
   },
   "private": true,
   "packageManager": "npm@10.9.9",
@@ -30,6 +31,9 @@
     "@angular/compiler-cli": "^22.3.0",
     "@tailwindcss/postcss": "^4.1.12",
     "@types/node": "^22.12.0",
+    "aws-cdk": "^2.1150.0",
+    "aws-cdk-lib": "^2.278.0",
+    "constructs": "^10.8.1",
     "jsdom": "^31.0.0",
     "postcss": "^8.5.3",
     "prettier": "^3.8.1",

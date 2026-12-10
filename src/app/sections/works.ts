@@ -20,7 +20,8 @@ import { Work } from '../models/content';
         <div class="grid gap-8 md:grid-cols-2">
           @for (w of works; track w.name; let i = $index) {
             <article [appReveal]="i % 2 ? 'right' : 'left'" class="flex flex-col gap-4">
-              <!-- Browser frame -->
+              <!-- Browser frame, with the phone view overlapping its corner -->
+              <div class="relative" [class.mb-8]="w.mobileImage">
               <div class="overflow-hidden rounded-card border border-[#1b5361] bg-[#12404b]">
                 <div class="flex h-[30px] items-center gap-1.5 bg-[#1b5361] px-3" aria-hidden="true">
                   <span class="size-[9px] rounded-full bg-[#557078]"></span>
@@ -41,6 +42,22 @@ import { Work } from '../models/content';
                 } @else {
                   <div class="grid aspect-[16/10] place-items-center text-sm text-[#8fb3bb]">[Képernyőkép: {{ w.name }}]</div>
                 }
+              </div>
+
+              @if (w.mobileImage) {
+                <!-- Phone frame: same site on a 390px-wide screen, to show it's responsive -->
+                <div
+                  class="absolute right-4 -bottom-8 w-[23%] max-w-[150px] min-w-[90px] rounded-[18px] border-[3px] border-[#0b2a33] bg-[#0b2a33] p-[3px] shadow-[0_18px_40px_-12px_rgba(0,0,0,0.6)]"
+                >
+                  <img
+                    [ngSrc]="w.mobileImage"
+                    width="780"
+                    height="1200"
+                    [alt]="'A ' + w.name + ' weboldal telefonon'"
+                    class="block h-auto w-full rounded-[14px]"
+                  />
+                </div>
+              }
               </div>
 
               <div class="flex flex-wrap items-baseline justify-between gap-2">
