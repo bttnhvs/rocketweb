@@ -1,4 +1,5 @@
 import { DOCUMENT, Injectable, inject } from '@angular/core';
+import { alternatesFor } from './lang-pairs';
 import { Meta, Title } from '@angular/platform-browser';
 import { SITE } from './site';
 
@@ -9,9 +10,9 @@ export interface SeoConfig {
   description: string;
   /** Path of this page, e.g. "/arak" or "/" – used for canonical and og:url. */
   path: string;
-  /** Page language, also written to <html lang>. Default: hu. */
+  /** Page language, also written to <html lang>. Default: en for /en… paths, otherwise hu. */
   lang?: 'hu' | 'en';
-  /** Language versions of this page for hreflang, e.g. { hu: '/', en: '/en' }. */
+  /** Language versions for hreflang. Default: the pair from LANG_PAIRS (core/lang-pairs.ts). */
   alternates?: Partial<Record<'hu' | 'en', string>>;
   /** schema.org objects, each rendered as its own JSON-LD <script>. */
   jsonLd?: object[];
@@ -30,7 +31,8 @@ export class SeoService {
   private readonly document = inject(DOCUMENT);
 
   set(config: SeoConfig): void {
-    const lang = config.lang ?? 'hu';
+    // Defaults: /en… pages are English; hreflang pairs come from LANG_PAIRS.
+    const lang = config.lang ?? (config.path === '/en' || config.path.startsWith('/en/') ? 'en' : 'hu');
     const url = SITE.url + config.path;
 
     this.document.documentElement.lang = lang;
@@ -48,7 +50,7 @@ export class SeoService {
 
     this.removeManaged();
     this.addLink({ rel: 'canonical', href: url });
-    const alternates = config.alternates ?? {};
+    const alternates = config.alternates ?? alternatesFor(config.path) ?? {};
     for (const [hreflang, path] of Object.entries(alternates)) {
       this.addLink({ rel: 'alternate', hreflang, href: SITE.url + path });
     }

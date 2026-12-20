@@ -1,0 +1,105 @@
+[
+  {
+    "huSlug": "mennyibe-kerul-egy-weboldal",
+    "slug": "how-much-does-a-website-cost",
+    "title": "How much does a website cost for a small business?",
+    "description": "What drives the price of a website, what the monthly fee includes, and when a one-off payment makes sense. With real prices and no hidden costs.",
+    "date": "2026-12-20", "readingMinutes": 4, "tag": "Prices", "cover": "prices",
+    "intro": "It is one of the first questions I get – and a fair one. In this article I show what the price of a website depends on, what the fee includes, and how to choose between a monthly fee and a one-off payment.",
+    "sections": [
+      { "heading": "What does the price depend on?", "paragraphs": [
+        "Three things mostly decide the price of a website: how many pages it has, which features it needs (for example online booking or two languages), and how much custom design it requires.",
+        "A one-page introduction site is quick to build. A site with several pages, service sub-pages and booking is more work – but it also brings many more clients." ] },
+      { "heading": "Actual prices", "paragraphs": [
+        "With me you can choose from three packages at a fixed price. The Start package is 6,900 HUF a month or 59,000 HUF one-off: a one-page, mobile-friendly site with a contact form, if you are just starting out.",
+        "The Business package is 11,900 HUF a month or 89,000 HUF one-off: 3–6 pages, service pages with local SEO, Google Business Profile and online booking. This is the one I recommend to most businesses.",
+        "The Pro package is 18,900 HUF a month or 139,000 HUF one-off: up to 15 pages, a bilingual site, and you can change the texts and images yourself." ] },
+      { "heading": "Monthly fee or one-off payment?", "paragraphs": [
+        "With a monthly fee you start with 0 HUF upfront. Hosting, SSL, backups and a small monthly allowance for changes are included, and after 24 months the site is yours for good.",
+        "With a one-off payment you pay in one go and the site is yours straight away. In that case there is a yearly running fee of 19,000 HUF for hosting, SSL and updates." ] },
+      { "heading": "What to look out for when you ask for a quote", "paragraphs": [
+        "Ask what the price includes: hosting, domain, SSL, backups, changes. A cheap offer can easily become expensive if you have to pay separately for everything later.",
+        "Also check whether the site is fast on mobile and whether Google can find it. A website is worth its price if it brings you clients." ] }
+    ]
+  },
+  {
+    "huSlug": "weboldalepito-vagy-webfejleszto",
+    "slug": "website-builder-or-web-developer",
+    "title": "Website builder or web developer – which should you choose?",
+    "description": "When is a drag-and-drop website builder enough, and when is it worth hiring a professional? An honest comparison for small businesses.",
+    "date": "2026-12-20", "readingMinutes": 4, "tag": "Decisions", "cover": "design",
+    "intro": "Wix, Squarespace, free templates – it has never been this easy to put a website together. So why would anyone pay a developer? The answer depends on what the site is for.",
+    "sections": [
+      { "heading": "When a website builder is a good choice", "paragraphs": [
+        "If you are just starting out and first want to test whether there is demand for what you offer, a simple site you build yourself is perfectly fine. It is quick, and you do not need anyone else.",
+        "It can also work if you enjoy tinkering with it, have the time, and do not mind your site looking like a thousand others." ] },
+      { "heading": "The hidden costs", "paragraphs": [
+        "“Free” plans usually come with the provider's ads and a long subdomain instead of your own domain. The monthly fees of paid plans add up nicely over the years.",
+        "The biggest cost, though, is your own time: texts, images, settings and the fine-tuning Google needs take hours, even days." ] },
+      { "heading": "What a professional adds", "paragraphs": [
+        "A developer does not just “make” the site: they think through what your visitors are looking for and how they get to a call or a quote request as quickly as possible.",
+        "Speed, the mobile layout, accessibility and the basics of search engine optimisation are then not patches added later, but there from the very first minute." ] },
+      { "heading": "How to decide", "paragraphs": [
+        "Ask yourself: do I want clients from my site, or do I just want to be present online? If it is the first, the website is an investment, and it is worth treating it as one.",
+        "If you are unsure, book a free consultation – I will tell you honestly if a simple solution is enough for you." ] }
+    ]
+  },
+  {
+    "huSlug": "google-terkep-helyi-talalatok",
+    "slug": "show-up-on-google-maps",
+    "title": "How to show up on Google Maps in local searches",
+    "description": "In “hairdresser near me” type searches, the map results bring the most clients. Here is what you can do to be among them.",
+    "date": "2026-12-20", "readingMinutes": 5, "tag": "Google", "cover": "seo",
+    "intro": "When someone searches for “mechanic Budapest” or “massage near me”, Google first shows a map and a few businesses. Whoever is there gets most of the calls.",
+    "sections": [
+      { "heading": "The basics: Google Business Profile", "paragraphs": [
+        "The first step is a free Google Business Profile (formerly Google My Business). Fill it in completely: the right category, opening hours, phone number, website, services and good-quality photos.",
+        "A half-finished profile is less likely to appear – Google prefers to show businesses it knows a lot about." ] },
+      { "heading": "The same details everywhere", "paragraphs": [
+        "Your name, address and phone number should be exactly the same on your website, your Business Profile, Facebook and in business directories. Small spelling differences in the address are not a problem, but a different phone number or an old address confuses Google." ] },
+      { "heading": "Reviews", "paragraphs": [
+        "Genuine client reviews are one of the strongest signals. Ask your happy clients to write a few lines – a short link in a message or a QR code at the counter helps a lot.",
+        "Reply to every review, the critical ones too, calmly and politely. Future clients read those as well." ] },
+      { "heading": "The role of your website", "paragraphs": [
+        "Your Business Profile points to your website, and Google takes your site's content into account too. Make it clear what you do and where: for example a separate page for your service, with the name of your town.",
+        "A fast site that works well on mobile, and business details that machines can understand too (structured data), further strengthen your local presence." ] }
+    ]
+  },
+  {
+    "huSlug": "mi-keruljon-a-weboldalra",
+    "slug": "what-should-a-small-business-website-include",
+    "title": "What should a small business website include?",
+    "description": "The most important pages and elements that turn a visitor into a client – with a simple checklist.",
+    "date": "2026-12-20", "readingMinutes": 4, "tag": "Content", "cover": "mobile",
+    "intro": "A good website is not good because it has a lot on it, but because visitors find what they are looking for within seconds – and know what the next step is.",
+    "sections": [
+      { "heading": "The first screen", "paragraphs": [
+        "What is visible when the page loads has to answer three questions: what you do, who you help, and how to get in touch with you. A clearly visible button (“Book an appointment”, “Ask for a quote”) is worth more than a pretty but empty slogan." ] },
+      { "heading": "The pages you almost always need", "paragraphs": [
+        "Services or products, prices (or at least a starting price), an introduction about you, references or work samples, and a contact page with a map and contact details.",
+        "The legal pages – imprint and privacy notice – are not exciting, but they are mandatory, and they build trust too." ] },
+      { "heading": "What builds trust", "paragraphs": [
+        "Real photos of you and your work, genuine client reviews, clear prices and a phone number people can reach. People like to work with people, not with logos." ] },
+      { "heading": "On mobile too", "paragraphs": [
+        "Most visitors arrive from a phone. Look at your site on your own phone: is the text readable, are the buttons easy to tap, does it load quickly? If the answer to any of these is no, that is where to start." ] }
+    ]
+  },
+  {
+    "huSlug": "weboldal-megujitas-google-helyezes",
+    "slug": "website-redesign-without-losing-rankings",
+    "title": "Redesigning your old website without losing your Google rankings",
+    "description": "New design, same clients: what to watch out for when you replace your old website, so you do not drop in search results.",
+    "date": "2026-12-20", "readingMinutes": 4, "tag": "Google", "cover": "seo",
+    "intro": "Replacing an outdated site is often the best decision – but done badly, it can cost you months of lower Google rankings. A few simple steps prevent that.",
+    "sections": [
+      { "heading": "First: an inventory", "paragraphs": [
+        "Before you delete anything, check which of your pages bring visitors. Google Search Console shows this best. These pages – or their new equivalents – must stay." ] },
+      { "heading": "Redirects", "paragraphs": [
+        "If the address (URL) of a page changes, set up a permanent, so-called 301 redirect from the old address to the new one. That way old links, bookmarks and the addresses Google already knows do not end in an error, and most of the ranking carries over." ] },
+      { "heading": "Do not forget the details", "paragraphs": [
+        "Change your domain and e-mail settings carefully, so your e-mails do not get stuck. Page titles and descriptions (what Google shows in the results) should move to the new site too, ideally improved." ] },
+      { "heading": "After the launch", "paragraphs": [
+        "In the weeks after the switch, keep an eye on Search Console: are there broken pages, how are impressions changing? A small fluctuation is natural, and with a well-done move it recovers quickly." ] }
+    ]
+  }
+]

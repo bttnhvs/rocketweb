@@ -1,0 +1,122 @@
+[
+  {
+    "huSlug": "weboldal-fodrasznak", "slug": "website-for-hairdressers",
+    "title": "Beauty", "text": "Hairdressers, beauticians, nail technicians – with online booking.",
+    "link": "Website for hairdressers",
+    "h1": "Website for hairdressers, beauticians and nail technicians",
+    "metaDescription": "Website for hair salons, beauticians and nail technicians: online booking, price list, gallery, Google Maps. Fixed price, live in two weeks.",
+    "intro": "Your clients look you up on their phone and want an appointment right away. A fast, mobile-friendly site with online booking works for you even at night, and people nearby find you on Google.",
+    "benefits": ["Online booking instead of phone calls", "A price list that is always up to date", "A gallery of your work – this is what wins a new client", "Google Business Profile and Maps, so people nearby find you", "Fast loading on mobile, because that is where your clients look"],
+    "packageId": "uzleti"
+  },
+  {
+    "huSlug": "weboldal-edzonek", "slug": "website-for-trainers",
+    "title": "Trainers & studios", "text": "Personal trainers, yoga and dance studios – with a timetable.",
+    "link": "Website for trainers",
+    "h1": "Website for personal trainers, yoga and dance studios",
+    "metaDescription": "Website for trainers and studios: timetable, pass prices, online booking, introduction. A fast, mobile-friendly site at a fixed price.",
+    "intro": "New students first check who you are, when the classes are and what a pass costs. If they find this right away on a clear site, they will not end up with your competitors.",
+    "benefits": ["A timetable you can update easily", "Pass and class prices, clearly", "Online sign-up or booking", "Your story and qualifications – this builds trust", "Local SEO, so people nearby find you"],
+    "packageId": "uzleti"
+  },
+  {
+    "huSlug": "weboldal-szakiparosnak", "slug": "website-for-tradespeople",
+    "title": "Tradespeople", "text": "Painters, electricians, tilers – with photos of your work.",
+    "link": "Website for tradespeople",
+    "h1": "Website for painters, electricians and tilers",
+    "metaDescription": "Website for tradespeople: photos of your work, service area, quote request form, tap-to-call phone number. A fast, mobile-friendly site at a fixed price.",
+    "intro": "People looking for a tradesperson search on their phone, and they call the one whose work they can see and who they can ring with one tap. A simple, fast site builds trust and brings quote requests.",
+    "benefits": ["Before-and-after photos of your work", "Tap-to-call phone number on every screen", "A quote request form with simple questions", "Your service area, so the right clients call", "Google Business Profile for local results"],
+    "packageId": "start"
+  },
+  {
+    "huSlug": "weboldal-kezmuvesnek", "slug": "website-for-makers",
+    "title": "Makers", "text": "Artisans and small workshops – a site to introduce you.",
+    "link": "Website for makers",
+    "h1": "Website for makers and small workshops",
+    "metaDescription": "Website for makers: product gallery, your story, Etsy or webshop links, workshops. Also in two languages.",
+    "intro": "There is a story behind your products – on your own site you can tell it, and send buyers to where they can order: Etsy, your own webshop or pickup in person.",
+    "benefits": ["A product gallery with large, sharp photos", "The story of your workshop and of you", "Etsy, Instagram or webshop links in one place", "Dates of workshops and fairs", "An English version for buyers abroad"],
+    "packageId": "pro"
+  },
+  {
+    "huSlug": "weboldal-etteremnek", "slug": "website-for-restaurants",
+    "title": "Hospitality", "text": "Restaurants, cafés, patisseries – with a menu and table booking.",
+    "link": "Website for restaurants",
+    "h1": "Website for restaurants, cafés and patisseries",
+    "metaDescription": "Website for restaurants, cafés and patisseries: an up-to-date menu, table booking, opening hours, Google Maps. Fixed price, live in two weeks.",
+    "intro": "Guests decide on their phone where to eat today. A fast site with your menu, photos and table booking shows them why your place is the one.",
+    "benefits": ["Menu and daily specials you can update easily", "Online table booking, no phone calls", "Opening hours, map and contact details in one place", "Photos that make people hungry", "Google Business Profile, so people nearby find you"],
+    "packageId": "uzleti"
+  },
+  {
+    "huSlug": "weboldal-szallashelynek", "slug": "website-for-guesthouses",
+    "title": "Accommodation", "text": "Guesthouses, apartments, holiday homes – with direct booking.",
+    "link": "Website for guesthouses",
+    "h1": "Website for guesthouses, apartments and holiday homes",
+    "metaDescription": "Website for accommodation: direct booking requests without commission, gallery, bilingual site, Google Maps. Fixed price, live in two weeks.",
+    "intro": "Booking portals take a commission on every guest. On your own site, returning and new guests can book directly with you.",
+    "benefits": ["Direct booking requests, no commission", "A gallery of the rooms and the area", "A bilingual site for guests from abroad", "Prices, house rules and contact details in one place", "Google Maps and directions, so guests find you easily"],
+    "packageId": "pro"
+  },
+  {
+    "huSlug": "weboldal-terapeutanak", "slug": "website-for-therapists",
+    "title": "Health", "text": "Physiotherapists, massage therapists, dietitians – a site that builds trust.",
+    "link": "Website for therapists",
+    "h1": "Website for physiotherapists, massage therapists and dietitians",
+    "metaDescription": "Website for physiotherapists, massage therapists and dietitians: introduction, services and prices, online booking. Fixed price, live in two weeks.",
+    "intro": "When it comes to health, trust decides. A clean site introduces you, explains how you help, and lets people book an appointment with one click.",
+    "benefits": ["An introduction that builds trust", "Services and prices, clearly", "Online booking at any time of day", "FAQs, so clients arrive prepared", "Data handling in order, GDPR-compliant"],
+    "packageId": "uzleti"
+  },
+  {
+    "huSlug": "weboldal-tanacsadonak", "slug": "website-for-consultants",
+    "title": "Consultants", "text": "Accountants, lawyers, financial advisers – a credible presence.",
+    "link": "Website for consultants",
+    "h1": "Website for accountants, lawyers and financial advisers",
+    "metaDescription": "Website for accountants, lawyers and financial advisers: a credible presence, services, quote request form. Fixed price, live in two weeks.",
+    "intro": "Your clients are looking for an expert they can trust. A credible, clear site shows your field of expertise and makes asking for a quote easy.",
+    "benefits": ["A credible, professional look", "Areas of expertise and services, clearly explained", "Quote request or contact form", "Online booking for the first meeting", "Good rankings in local searches"],
+    "packageId": "uzleti"
+  },
+  {
+    "huSlug": "weboldal-tanarnak", "slug": "website-for-teachers",
+    "title": "Education", "text": "Language teachers, tutors, courses – with sign-up.",
+    "link": "Website for teachers",
+    "h1": "Website for language teachers, tutors and courses",
+    "metaDescription": "Website for language teachers, tutors and courses: introduction, lessons and prices, sign-up form. Fixed price, live in two weeks.",
+    "intro": "Parents and students look for teachers online. On a simple, friendly site they find what you teach, how much it costs and how to sign up.",
+    "benefits": ["Your introduction and teaching method", "Lessons, packages and prices in one place", "Sign-up with a simple form", "Mobile-friendly, because students browse on their phones", "People nearby find you on Google"],
+    "packageId": "start"
+  },
+  {
+    "huSlug": "weboldal-fotosnak", "slug": "website-for-photographers",
+    "title": "Photographers & creatives", "text": "Photographers, designers, artists – with a portfolio.",
+    "link": "Website for photographers",
+    "h1": "Website for photographers, designers and artists",
+    "metaDescription": "Website for photographers, designers and artists: a fast-loading portfolio gallery, packages, quote requests. Fixed price, live in two weeks.",
+    "intro": "Your work is your best advert. A fast, clean portfolio puts your images first and makes it easy to get in touch.",
+    "benefits": ["A gallery that loads fast on phones too", "A clean design that keeps the focus on your work", "Packages and prices, clearly", "Quote requests with a simple form", "Optimised images that Google can find"],
+    "packageId": "start"
+  },
+  {
+    "huSlug": "weboldal-autoszerviznek", "slug": "website-for-car-services",
+    "title": "Car & service", "text": "Mechanics, tyre shops, car washes – with services and prices.",
+    "link": "Website for car services",
+    "h1": "Website for car repair shops, tyre services and car washes",
+    "metaDescription": "Website for car repair shops, tyre services and car washes: services, prices, opening hours, Google Maps. Fixed price, live in two weeks.",
+    "intro": "When something is wrong with their car, people quickly search for a garage nearby. With a simple site, you will be the one they find and call.",
+    "benefits": ["Services and guide prices in one place", "Tap-to-call phone number", "Opening hours and directions on the map", "Google Business Profile, so people nearby find you", "Mobile-friendly, because people search on the road"],
+    "packageId": "start"
+  },
+  {
+    "huSlug": "weboldal-rendezvenyszervezonek", "slug": "website-for-event-planners",
+    "title": "Events", "text": "Wedding planners, DJs, decorators – with references.",
+    "link": "Website for event planners",
+    "h1": "Website for wedding planners, DJs and decorators",
+    "metaDescription": "Website for wedding planners, DJs and decorators: gallery, packages, quote requests with the event date. Fixed price, live in two weeks.",
+    "intro": "Everyone wants the best for their big day. An atmospheric site with photos, packages and a quote form shows why they should choose you.",
+    "benefits": ["A gallery of past events", "Packages and services at a glance", "Quote requests with the event date", "Online booking for the first meeting", "A mobile-friendly, fast-loading site"],
+    "packageId": "uzleti"
+  }
+]

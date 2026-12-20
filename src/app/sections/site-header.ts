@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { LANG_PAIRS } from '../core/lang-pairs';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter, map } from 'rxjs';
@@ -122,14 +123,6 @@ export class SiteHeader {
   });
 }
 
-/** Hungarian ↔ English page pairs (keep in sync with the SEO alternates of the pages). */
-const LANG_PAIRS: [string, string][] = [
-  ['/', '/en'],
-  ['/arak', '/en/pricing'],
-  ['/munkaim', '/en/work'],
-  ['/rolam', '/en/about'],
-];
-
 const HU = {
   home: '/',
   homeLabel: 'RocketWeb – főoldal',
@@ -157,9 +150,10 @@ const EN: typeof HU = {
     { href: '/en/pricing', label: 'Pricing' },
     { href: '/en/work', label: 'References' },
     { href: '/en/about', label: 'About me' },
-    { href: '/en#contact', label: 'Contact' },
+    { href: '/en/blog', label: 'Blog' },
+    { href: '/en/contact', label: 'Contact' },
   ],
-  cta: { href: '/en#contact', label: 'Free consultation' },
+  cta: { href: '/en/contact', label: 'Free consultation' },
   otherLang: { href: '/', code: 'hu', label: 'Magyar' },
   light: 'Light theme',
   dark: 'Dark theme',

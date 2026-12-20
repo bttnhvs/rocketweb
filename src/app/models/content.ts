@@ -2,6 +2,8 @@
 
 export interface Audience {
   title: string;
+  /** Only in audience.en.json: the slug of the Hungarian pair page. */
+  huSlug?: string;
   text: string;
   /** Link text, e.g. "Weboldal fodrásznak" – later this becomes a sub-page. */
   link: string;
@@ -79,6 +81,8 @@ export interface ComparisonGroup {
 
 /** A blog post (src/app/data/blog.json). Plain structured text, no HTML. */
 export interface BlogPost {
+  /** Only in blog.en.json: the slug of the Hungarian original. */
+  huSlug?: string;
   slug: string;
   title: string;
   /** Meta description and the card text on /blog. */

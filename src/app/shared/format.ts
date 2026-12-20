@@ -13,3 +13,8 @@ export function formatHuf(value: number): string {
 export function formatHuDate(iso: string): string {
   return new Intl.DateTimeFormat('hu-HU', { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(iso));
 }
+
+/** "20 December 2026" – long English date for the /en pages. */
+export function formatEnDate(iso: string): string {
+  return new Intl.DateTimeFormat('en-GB', { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(iso));
+}

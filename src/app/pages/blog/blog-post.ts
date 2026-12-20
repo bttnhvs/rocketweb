@@ -1,27 +1,25 @@
-import { BlogCover } from './blog-cover';
 import { Component, OnInit, computed, inject, input } from '@angular/core';
-import { formatHuDate } from '../../shared/format';
+import { BlogCover } from './blog-cover';
+import { BLOG, Lang } from './blog-text';
 import { PageIntro } from '../../shared/page-intro';
 import { ContactSection } from '../../sections/contact';
+import { EnContact } from '../en/en-contact';
 import { SeoService } from '../../core/seo.service';
 import { SITE } from '../../core/site';
-import blog from '../../data/blog.json';
-import { BlogPost } from '../../models/content';
-
-const POSTS = blog as BlogPost[];
 
 /**
- * /blog/:slug – one post. Like the trade pages, every post gets its own route
- * (generated from blog.json) so each one is prerendered to static HTML.
+ * /blog/:slug and /en/blog/:slug – one post. Like the trade pages, every post
+ * gets its own route (generated from blog.json / blog.en.json), so each one is
+ * prerendered to static HTML. Route data: `{ slug, lang }`.
  */
 @Component({
   selector: 'app-blog-post',
-  imports: [PageIntro, ContactSection, BlogCover],
+  imports: [PageIntro, ContactSection, EnContact, BlogCover],
   template: `
     <app-page-intro eyebrow="Blog" [title]="post().title" [intro]="post().intro" narrow>
       <p class="m-0 text-sm text-subtle">
-        <time [attr.datetime]="post().date">{{ formatDate(post().date) }}</time>
-        · {{ post().readingMinutes }} perc olvasás · Bettina
+        <time [attr.datetime]="post().date">{{ t().formatDate(post().date) }}</time>
+        · {{ t().minutes(post().readingMinutes) }} · Bettina
       </p>
     </app-page-intro>
 
@@ -35,25 +33,34 @@ const POSTS = blog as BlogPost[];
           }
         }
         <p class="mt-6 flex flex-wrap gap-3">
-          <a href="#kapcsolat" class="rounded-full btn-primary px-6 py-3.5 font-semibold no-underline">Kérj ajánlatot</a>
-          <a href="/blog" class="rounded-full btn-outline px-6 py-[13px] font-semibold no-underline">← Vissza a bloghoz</a>
+          <a [href]="t().ctaHref" class="rounded-full btn-primary px-6 py-3.5 font-semibold no-underline">{{ t().cta }}</a>
+          <a [href]="t().base" class="rounded-full btn-outline px-6 py-[13px] font-semibold no-underline">{{ t().back }}</a>
         </p>
       </article>
     </div>
 
-    <app-contact />
+    @if (lang() === 'en') {
+      <app-en-contact />
+    } @else {
+      <app-contact />
+    }
   `,
 })
 export class BlogPostPage implements OnInit {
-  protected readonly formatDate = formatHuDate;
-  /** From the route's `data: { slug }`. */
+  /** From the route's `data: { slug, lang }`. */
   readonly slug = input.required<string>();
-  protected readonly post = computed(() => POSTS.find((p) => p.slug === this.slug()) ?? POSTS[0]);
+  readonly lang = input<Lang>('hu');
+  /** Route input binding sets a missing data key to undefined (not to the default), so anything but 'en' is Hungarian. */
+  protected readonly t = computed(() => BLOG[this.lang() === 'en' ? 'en' : 'hu']);
+  protected readonly post = computed(() => {
+    const posts = this.t().posts;
+    return posts.find((p) => p.slug === this.slug()) ?? posts[0];
+  });
   private readonly seo = inject(SeoService);
 
   ngOnInit(): void {
     const post = this.post();
-    const path = '/blog/' + post.slug;
+    const path = this.t().base + '/' + post.slug;
     this.seo.set({
       title: `${post.title} – RocketWeb blog`,
       description: post.description,
@@ -65,7 +72,7 @@ export class BlogPostPage implements OnInit {
           headline: post.title,
           description: post.description,
           datePublished: post.date,
-          inLanguage: 'hu',
+          inLanguage: this.lang() === 'en' ? 'en' : 'hu',
           mainEntityOfPage: SITE.url + path,
           author: { '@type': 'Person', name: 'Bettina' },
           publisher: { '@type': 'Organization', name: SITE.name },
