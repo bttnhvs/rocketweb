@@ -16,7 +16,7 @@ export const SITE = {
   /** LinkedIn profile URL. WhatsApp uses `phone` (wa.me link), no separate number needed. */
   linkedin: 'https://www.linkedin.com/in/[PROFIL]',
   /** Bettina's developer portfolio. */
-  portfolio: 'https://hevesibettina.com',
+  portfolio: 'https://bettinahevesi.com',
   /**
    * Full booking page URL – a Google Calendar appointment schedule
    * (https://calendar.google.com/calendar/appointments/schedules/…) or Cal.com

@@ -74,7 +74,7 @@ const VALUES = [
         <p class="m-0 text-[19px] text-muted">
           Szoftverfejlesztő vagyok. Üzleti informatikát tanultam itthon, digital designt Angliában. Tanácsadó cégnél
           webdesignerként és fejlesztőként dolgoztam itthon és külföldön, majd szoftverfejlesztőként egy fejlesztőcégnél. Ezt a tudást hozom a te oldaladba is. Fejlesztői munkáimat a
-          <a [href]="site.portfolio" target="_blank" rel="noopener" class="font-semibold text-primary">hevesibettina.com</a> oldalon találod.
+          <a [href]="site.portfolio" target="_blank" rel="noopener" class="font-semibold text-primary">bettinahevesi.com</a> oldalon találod.
         </p>
         <!-- Two tag groups: what the client gets, and the professional toolkit. -->
         @for (group of tagGroups; track group.label) {

@@ -37,7 +37,7 @@ const VALUES = [
             I'm a software developer. I studied business IT in Hungary and digital design in the UK. I worked as a web designer and
             developer at a consulting firm in Hungary and abroad, then as a software developer at a software company. I bring
             this experience to your website. You can find my developer work at
-            <a [href]="site.portfolio" target="_blank" rel="noopener" class="font-semibold text-primary">hevesibettina.com</a>.
+            <a [href]="site.portfolio" target="_blank" rel="noopener" class="font-semibold text-primary">bettinahevesi.com</a>.
           </p>
           @for (group of tagGroups; track group.label) {
             <div class="flex flex-col gap-2">
