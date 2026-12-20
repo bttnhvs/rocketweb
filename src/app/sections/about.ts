@@ -35,6 +35,7 @@ import { RevealDirective } from '../shared/reveal.directive';
             dolgoztam. Ugyanazzal a minőséggel építem a kisvállalkozások oldalait: gyors, biztonságos és könnyen bővíthető kóddal.
           </p>
           <p class="m-0 text-muted">Velem közvetlenül beszélsz, nem ügynökséggel. Érthetően elmagyarázom, mit miért javaslok.</p>
+          <a href="/rolam" class="self-start font-semibold text-primary underline-offset-4 hover:underline">Bővebben rólam →</a>
           <ul class="m-0 flex list-none flex-wrap gap-2.5 p-0 text-sm">
             @for (tag of tags; track tag) {
               <li class="rounded-full bg-soft px-3 py-1.5 font-semibold text-primary">{{ tag }}</li>

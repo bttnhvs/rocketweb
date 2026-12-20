@@ -1,0 +1,161 @@
+import { Component, inject } from '@angular/core';
+import { NgOptimizedImage } from '@angular/common';
+import { RevealDirective } from '../../shared/reveal.directive';
+import { ContactSection } from '../../sections/contact';
+import { SeoService } from '../../core/seo.service';
+
+/** Career path, oldest first. Only facts Bettina gave – no invented years or company names. */
+const PATH = [
+  { title: 'Üzleti informatika', where: 'Itthon', text: 'Itt tanultam meg, hogyan szolgálja a technológia egy vállalkozás céljait.' },
+  { title: 'Digital design', where: 'Külföldön', text: 'Ebből jön a szemem a jó dizájnhoz: átlátható, szép és könnyen használható felületek.' },
+  { title: 'Tanácsadó cég', where: 'Consulting', text: 'Megtanultam a megrendelő fejével gondolkodni: mi az üzleti cél, és mi hozza a legtöbbet.' },
+  { title: 'Szoftverfejlesztő', where: 'Magyarország és külföld', text: 'Szoftverfejlesztő cégeknél dolgoztam, itthon és külföldön is, nagy webes alkalmazásokon.' },
+];
+
+/** What matters to me in every project. */
+const VALUES = [
+  {
+    title: 'Egyedi kód, nem sablon',
+    text: 'Az oldalaidat saját kóddal építem, nem sablonból. Így szinte bármi megvalósítható, amire a vállalkozásodnak szüksége van.',
+    icon: 'M8 6l-6 6 6 6M16 6l6 6-6 6',
+  },
+  {
+    title: 'Dizájn',
+    text: 'Fontos, hogy az oldal jól nézzen ki, és a látogató első ránézésre megtalálja, amit keres – telefonon is.',
+    icon: 'M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.5-1.6 0-1-.8-1.4-.8-2.4 0-1 .8-1.5 1.8-1.5H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3Z',
+  },
+  {
+    title: 'Biztonság',
+    text: 'Biztonságos, karbantartott kód és tárhely: a te adataid és az ügyfeleid adatai is védve vannak.',
+    icon: 'M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3Z',
+  },
+  {
+    title: 'SEO, ami ügyfelet hoz',
+    text: 'Ismerem a praktikákat, hogy az oldalad jó helyen legyen a Google-ben. Mert egy weboldal akkor jó, ha ügyfeleket és bevételt hoz.',
+    icon: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM21 21l-4.35-4.35',
+  },
+];
+
+/**
+ * /rolam – the longer "about me" page: intro with photo, career path,
+ * values, how we work together (with or without a ready idea), contact.
+ * The home page keeps the short about section and links here.
+ */
+@Component({
+  selector: 'app-about-page',
+  imports: [NgOptimizedImage, RevealDirective, ContactSection],
+  template: `
+    <!-- Intro -->
+    <section class="mx-auto grid max-w-page items-center gap-12 px-gutter pt-16 pb-section md:grid-cols-[1fr_auto]">
+      <div class="flex max-w-[640px] flex-col gap-5">
+        <p class="m-0 text-sm font-semibold tracking-[0.08em] text-primary uppercase">Rólam</p>
+        <h1 class="m-0 text-[clamp(2.25rem,3.5vw,3.25rem)] font-bold">Szia, Bettina vagyok<span class="text-berry">.</span></h1>
+        <p class="m-0 text-[19px] text-muted">
+          Szoftverfejlesztő vagyok. Itthon és külföldön is dolgoztam fejlesztőként, most pedig ugyanezzel a tudással
+          építek weboldalakat kis- és középvállalkozásoknak – olyanokat, amelyek jól néznek ki, biztonságosak,
+          és ügyfeleket hoznak.
+        </p>
+        <ul class="m-0 flex list-none flex-wrap gap-2.5 p-0 text-sm">
+          @for (tag of tags; track tag) {
+            <li class="rounded-full bg-soft px-3 py-1.5 font-semibold text-primary">{{ tag }}</li>
+          }
+        </ul>
+        <a href="#kapcsolat" class="self-start rounded-full btn-primary px-6 py-3.5 font-semibold no-underline">Beszéljünk!</a>
+      </div>
+      <div class="relative mx-auto w-full max-w-[340px]">
+        <div aria-hidden="true" class="absolute inset-0 translate-x-4 translate-y-4 rounded-card bg-gradient-to-br from-primary/25 to-berry/25"></div>
+        <img
+          ngSrc="/images/bettina.jpg"
+          width="800"
+          height="1000"
+          priority
+          alt="Bettina, webfejlesztő"
+          class="relative block h-auto w-full rounded-card border border-line object-cover"
+        />
+      </div>
+    </section>
+
+    <!-- Career path -->
+    <section class="space-dots bg-band text-[#eaf4f5] [--dots-size:560px_420px]">
+      <div class="mx-auto flex max-w-page flex-col gap-10 px-gutter py-section">
+        <h2 appReveal class="m-0 text-4xl">Az utam<span class="text-blush">.</span></h2>
+        <ol class="m-0 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
+          @for (step of path; track step.title; let i = $index) {
+            <li appReveal class="relative flex flex-col gap-2 rounded-card border border-[#1b5361] bg-[#0f3540]/70 p-6">
+              <span class="grid size-9 place-items-center rounded-full bg-[#3fd0c4] font-display text-sm font-bold text-[#0b2a33]" aria-hidden="true">
+                {{ i + 1 }}
+              </span>
+              <p class="m-0 mt-2 text-xs font-bold tracking-[0.14em] text-blush uppercase">{{ step.where }}</p>
+              <h3 class="m-0 text-xl">{{ step.title }}</h3>
+              <p class="m-0 text-[15px] text-[#c5dadf]">{{ step.text }}</p>
+            </li>
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- Values -->
+    <section class="mx-auto flex max-w-page flex-col gap-10 px-gutter py-section">
+      <div class="flex flex-col gap-3">
+        <h2 appReveal class="m-0 text-4xl">Ami fontos nekem</h2>
+        <p class="m-0 max-w-[640px] text-muted">Négy dolog, amire minden oldalnál figyelek.</p>
+      </div>
+      <div class="grid gap-6 sm:grid-cols-2">
+        @for (v of values; track v.title; let i = $index) {
+          <article [appReveal]="i % 2 ? 'right' : 'left'" class="flex gap-5 rounded-card border border-line bg-surface p-7">
+            <span class="grid size-12 shrink-0 place-items-center rounded-full bg-soft text-primary" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path [attr.d]="v.icon" />
+              </svg>
+            </span>
+            <div class="flex flex-col gap-2">
+              <h3 class="m-0 text-xl">{{ v.title }}</h3>
+              <p class="m-0 text-[15px] text-muted">{{ v.text }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <!-- Working together -->
+    <section class="bg-soft">
+      <div class="mx-auto flex max-w-page flex-col gap-10 px-gutter py-section">
+        <h2 appReveal class="m-0 text-4xl">Hogyan dolgozunk együtt?</h2>
+        <div class="grid gap-6 md:grid-cols-2">
+          <article appReveal="left" class="flex flex-col gap-3 rounded-card border border-line bg-surface p-8">
+            <p class="m-0 text-xs font-bold tracking-[0.14em] text-berry uppercase">Ha még nem tudod pontosan</p>
+            <h3 class="m-0 text-2xl">Együtt kitaláljuk</h3>
+            <p class="m-0 text-muted">
+              Nem baj, ha nem tudod pontosan, mit szeretnél. Segítek kitalálni: adok javaslatokat,
+              vagy együtt ötletelünk, amíg összeáll, mi lenne a legjobb a vállalkozásodnak.
+            </p>
+          </article>
+          <article appReveal="right" class="flex flex-col gap-3 rounded-card border border-line bg-surface p-8">
+            <p class="m-0 text-xs font-bold tracking-[0.14em] text-berry uppercase">Ha van kész elképzelésed</p>
+            <h3 class="m-0 text-2xl">Megvalósítom</h3>
+            <p class="m-0 text-muted">
+              Szuper! Átbeszéljük, és megvalósítom. Ha látok valamit, amivel még jobb lehet az oldal – például a
+              Google-ben vagy telefonon –, javaslom, de a döntés mindig a tiéd.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <app-contact />
+  `,
+})
+export class AboutPage {
+  protected readonly tags = ['Üzleti informatika', 'Digital design', 'Szoftverfejlesztés', 'SEO', 'Magyar · English'];
+  protected readonly path = PATH;
+  protected readonly values = VALUES;
+
+  constructor() {
+    inject(SeoService).set({
+      title: 'Rólam – Bettina, webfejlesztő – RocketWeb',
+      description:
+        'Üzleti informatika, digital design, tanácsadó és szoftverfejlesztő cégek itthon és külföldön. Egyedi kóddal építek gyors, biztonságos, ügyfélszerző weboldalakat.',
+      path: '/rolam',
+    });
+  }
+}
