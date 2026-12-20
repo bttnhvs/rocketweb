@@ -179,16 +179,15 @@ const TERMS: Record<BillingMode, string[]> = {
       .space-card { transform: translateY(-12px); }
     }
 
+    /* Solid button with crisp edges: no glow, no blur, no filter. */
     .space-btn {
       color: #ffffff;
       background-color: #0e7490;
-      box-shadow: 0 8px 24px -10px #14b8c6b3;
-      transition: filter 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      transition: background-color 0.2s ease, transform 0.2s ease;
     }
     .space-btn:hover {
-      filter: brightness(1.15);
+      background-color: #0b5f76;
       transform: translateY(-2px);
-      box-shadow: 0 12px 28px -10px #14b8c6;
     }
     .space-btn:active { transform: translateY(0); }
 

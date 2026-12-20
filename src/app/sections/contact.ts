@@ -25,12 +25,10 @@ type SendStatus = 'idle' | 'sending' | 'sent' | 'error';
   template: `
     <section id="kapcsolat" class="border-t border-line bg-soft">
       <div class="mx-auto grid max-w-page gap-12 px-gutter py-section md:grid-cols-2">
-        <div appReveal="left" class="flex flex-col gap-5">
+        <div appReveal="left" class="flex flex-col gap-4">
           <h2 class="m-0 text-4xl">Beszéljünk a weboldaladról</h2>
           <p class="m-0 text-muted">
             Írj üzenetet, vagy foglalj egy ingyenes online konzultációt. Egy munkanapon belül válaszolok.
-          </p>
-          <p class="m-0 text-sm text-subtle">
             Vagy hívj: <a [href]="'tel:' + site.phone" class="font-semibold text-text">{{ site.phoneDisplay }}</a>
           </p>
 
@@ -40,37 +38,39 @@ type SendStatus = 'idle' | 'sending' | 'sent' | 'error';
               <p class="m-0 mt-2 text-muted">Egy munkanapon belül válaszolok a megadott e-mail-címre.</p>
             </div>
           } @else {
-            <form novalidate (submit)="onSubmit($event)" class="flex flex-col gap-4">
+            <form novalidate (submit)="onSubmit($event)" class="flex flex-col gap-3">
               <p class="hidden">
                 <label>Ezt hagyd üresen: <input #botField tabindex="-1" autocomplete="off" /></label>
               </p>
+              <!-- Name + e-mail side by side from sm up: keeps the form short on laptop screens. -->
+              <div class="grid gap-3 sm:grid-cols-2">
+                <div class="flex flex-col gap-1.5">
+                  <label for="cf-name" class="font-semibold">Neved</label>
+                  <input id="cf-name" autocomplete="name" [formField]="contactForm.name"
+                         [attr.aria-invalid]="showError(contactForm.name)" aria-describedby="cf-name-err"
+                         class="rounded-[10px] border border-line-strong bg-surface px-4 py-2.5" />
+                  <span id="cf-name-err" class="text-sm text-berry empty:hidden">{{ errorText(contactForm.name) }}</span>
+                </div>
 
-              <div class="flex flex-col gap-1.5">
-                <label for="cf-name" class="font-semibold">Neved</label>
-                <input id="cf-name" autocomplete="name" [formField]="contactForm.name"
-                       [attr.aria-invalid]="showError(contactForm.name)" aria-describedby="cf-name-err"
-                       class="rounded-[10px] border border-line-strong bg-surface px-4 py-3" />
-                <span id="cf-name-err" class="text-sm text-berry">{{ errorText(contactForm.name) }}</span>
-              </div>
-
-              <div class="flex flex-col gap-1.5">
-                <label for="cf-email" class="font-semibold">E-mail-címed</label>
-                <input id="cf-email" type="email" autocomplete="email" [formField]="contactForm.email"
-                       [attr.aria-invalid]="showError(contactForm.email)" aria-describedby="cf-email-err"
-                       class="rounded-[10px] border border-line-strong bg-surface px-4 py-3" />
-                <span id="cf-email-err" class="text-sm text-berry">{{ errorText(contactForm.email) }}</span>
+                <div class="flex flex-col gap-1.5">
+                  <label for="cf-email" class="font-semibold">E-mail-címed</label>
+                  <input id="cf-email" type="email" autocomplete="email" [formField]="contactForm.email"
+                         [attr.aria-invalid]="showError(contactForm.email)" aria-describedby="cf-email-err"
+                         class="rounded-[10px] border border-line-strong bg-surface px-4 py-2.5" />
+                  <span id="cf-email-err" class="text-sm text-berry empty:hidden">{{ errorText(contactForm.email) }}</span>
+                </div>
               </div>
 
               <div class="flex flex-col gap-1.5">
                 <label for="cf-message" class="font-semibold">Miben segíthetek?</label>
-                <textarea id="cf-message" rows="5" [formField]="contactForm.message"
+                <textarea id="cf-message" rows="3" [formField]="contactForm.message"
                           [attr.aria-invalid]="showError(contactForm.message)" aria-describedby="cf-message-err"
-                          class="rounded-[10px] border border-line-strong bg-surface px-4 py-3"></textarea>
-                <span id="cf-message-err" class="text-sm text-berry">{{ errorText(contactForm.message) }}</span>
+                          class="rounded-[10px] border border-line-strong bg-surface px-4 py-2.5"></textarea>
+                <span id="cf-message-err" class="text-sm text-berry empty:hidden">{{ errorText(contactForm.message) }}</span>
               </div>
 
               <div class="flex flex-col gap-1.5">
-                <label class="flex items-start gap-3 text-[15px]">
+                <label class="flex items-start gap-3 text-sm">
                   <input type="checkbox" [formField]="contactForm.consent"
                          [attr.aria-invalid]="showError(contactForm.consent)" aria-describedby="cf-consent-err"
                          class="mt-1 size-5 shrink-0 accent-primary" />
@@ -79,7 +79,7 @@ type SendStatus = 'idle' | 'sending' | 'sent' | 'error';
                     hogy a megadott adataimat a kapcsolatfelvétel céljából kezeld.
                   </span>
                 </label>
-                <span id="cf-consent-err" class="text-sm text-berry">{{ errorText(contactForm.consent) }}</span>
+                <span id="cf-consent-err" class="text-sm text-berry empty:hidden">{{ errorText(contactForm.consent) }}</span>
               </div>
 
               @if (status() === 'error') {
@@ -89,23 +89,23 @@ type SendStatus = 'idle' | 'sending' | 'sent' | 'error';
               }
 
               <button type="submit" [disabled]="status() === 'sending'"
-                      class="self-start rounded-[10px] btn-primary px-6 py-4 font-semibold disabled:opacity-60">
+                      class="self-start rounded-[10px] btn-primary px-6 py-3.5 font-semibold disabled:opacity-60">
                 {{ status() === 'sending' ? 'Küldés…' : 'Üzenet küldése' }}
               </button>
             </form>
           }
         </div>
 
-        <div appReveal="right" class="min-h-[520px] overflow-hidden rounded-card border border-line bg-surface">
+        <div appReveal="right" class="min-h-[460px] overflow-hidden rounded-card border border-line bg-surface">
           @if (!site.calLink) {
-            <div class="flex h-full min-h-[520px] flex-col items-center justify-center gap-3 p-8 text-center">
+            <div class="flex h-full min-h-[460px] flex-col items-center justify-center gap-3 p-8 text-center">
               <p class="m-0 font-display text-xl font-semibold">Online időpontfoglalás hamarosan</p>
               <p class="m-0 max-w-[340px] text-muted">Addig írj üzenetet az űrlapon, és egyeztetünk egy időpontot.</p>
             </div>
           } @else if (consent.thirdPartyAllowed()) {
             <iframe [src]="calUrl()" title="Időpontfoglalás (Cal.com)" loading="lazy" class="block h-[620px] w-full border-0"></iframe>
           } @else {
-            <div class="flex h-full min-h-[520px] flex-col items-center justify-center gap-4 p-8 text-center">
+            <div class="flex h-full min-h-[460px] flex-col items-center justify-center gap-4 p-8 text-center">
               <p class="m-0 font-display text-xl font-semibold">Foglalj ingyenes konzultációt</p>
               <p class="m-0 max-w-[360px] text-sm text-muted">
                 Az időpontfoglaló a Cal.com szolgáltatása, és sütiket használ. Csak akkor töltöm be, ha hozzájárulsz.
