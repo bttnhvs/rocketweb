@@ -145,38 +145,43 @@ const TERMS: Record<BillingMode, string[]> = {
     /* Fixed colours (not theme tokens): the card is dark in both themes. */
     .space-card {
       color: #ffffff;
-      border: 1px solid #1f6f7f;
-      background:
-        /* stars: tiny dots of different size / brightness */
-        radial-gradient(3px 3px at 12% 18%, #ffffff 40%, transparent 60%),
-        radial-gradient(2px 2px at 78% 12%, #ffffffd9 40%, transparent 60%),
-        radial-gradient(4px 4px at 88% 38%, #f4b6cc 40%, transparent 60%),
-        radial-gradient(2px 2px at 30% 44%, #ffffffb3 40%, transparent 60%),
-        radial-gradient(3px 3px at 62% 26%, #ffffff 40%, transparent 60%),
-        radial-gradient(2px 2px at 6% 58%, #ffffffb3 40%, transparent 60%),
-        radial-gradient(4px 4px at 94% 62%, #7fd6df 40%, transparent 60%),
-        radial-gradient(2px 2px at 40% 66%, #ffffffcc 40%, transparent 60%),
-        radial-gradient(3px 3px at 72% 78%, #ffffffd9 40%, transparent 60%),
-        radial-gradient(2px 2px at 10% 86%, #ffffffb3 40%, transparent 60%),
-        radial-gradient(3px 3px at 52% 94%, #f4b6cc 40%, transparent 60%),
-        radial-gradient(2px 2px at 86% 94%, #ffffffb3 40%, transparent 60%),
-        /* teal "nebula" glow from the top + deep space base */
-        radial-gradient(130% 55% at 50% 0%, #11788a 0%, transparent 72%),
-        radial-gradient(80% 40% at 100% 100%, #9d174d40 0%, transparent 70%),
-        linear-gradient(180deg, #0b2a33 0%, #041218 100%);
-      border-color: #2aa3b3;
-      box-shadow:
-        0 0 0 1px #2aa3b366,
-        0 0 40px -6px #14b8c666,
-        0 24px 60px -18px #14b8c699;
+      /* Solid deep-space colour (no gradient) with small scattered stars on top. */
+      background-color: #0a1822;
+      background-image:
+        radial-gradient(2px 2px at 12% 18%, #ffffffcc 40%, transparent 60%),
+        radial-gradient(1.5px 1.5px at 70% 10%, #ffffffa6 40%, transparent 60%),
+        radial-gradient(2px 2px at 90% 44%, #f4b6cc 40%, transparent 60%),
+        radial-gradient(1.5px 1.5px at 30% 40%, #ffffff8c 40%, transparent 60%),
+        radial-gradient(2px 2px at 58% 30%, #ffffffb3 40%, transparent 60%),
+        radial-gradient(1.5px 1.5px at 6% 58%, #ffffff99 40%, transparent 60%),
+        radial-gradient(2px 2px at 76% 62%, #f87171cc 40%, transparent 60%),
+        radial-gradient(1.5px 1.5px at 40% 70%, #ffffffa6 40%, transparent 60%),
+        radial-gradient(2px 2px at 92% 80%, #ffffffb3 40%, transparent 60%),
+        radial-gradient(1.5px 1.5px at 10% 88%, #ffffff99 40%, transparent 60%),
+        radial-gradient(2px 2px at 52% 96%, #ffffffa6 40%, transparent 60%);
+      border: 1px solid #2aa3b3;
+      box-shadow: 0 24px 60px -24px #14b8c680;
     }
+    /* Planet: a solid teal circle peeking in from the top-right corner. */
+    .space-card::before {
+      content: '';
+      position: absolute;
+      top: -56px;
+      right: -56px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: #123f4a;
+    }
+    /* Keep the content above the planet. */
+    .space-card > * { position: relative; }
     @media (min-width: 768px) {
       .space-card { transform: translateY(-12px); }
     }
 
     .space-btn {
       color: #ffffff;
-      background: linear-gradient(90deg, #0e7490, #0f766e);
+      background-color: #0e7490;
       box-shadow: 0 8px 24px -10px #14b8c6b3;
       transition: filter 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
