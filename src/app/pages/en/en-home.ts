@@ -80,7 +80,7 @@ import { Package } from '../../models/content';
     <section id="contact" class="border-t border-line bg-soft">
       <div class="mx-auto flex max-w-page flex-col gap-4 px-gutter py-section">
         <h2 class="m-0 text-4xl">Let's talk about your website</h2>
-        <p class="m-0 max-w-[600px] text-muted">Write me an email or call – I reply within one working day.</p>
+        <p class="m-0 max-w-[600px] text-muted">Write me an email or call – I will get back to you soon.</p>
         <p class="m-0 flex flex-wrap gap-6 text-lg">
           <a [href]="'mailto:' + site.email" class="font-semibold text-primary">{{ site.email }}</a>
           <a [href]="'tel:' + site.phone" class="font-semibold text-primary">{{ site.phoneDisplay }}</a>

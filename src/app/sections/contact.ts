@@ -28,10 +28,10 @@ type SendStatus = 'idle' | 'sending' | 'sent' | 'error';
       <div class="mx-auto grid max-w-page gap-12 px-gutter py-section md:grid-cols-2">
         <div appReveal="left" class="flex flex-col gap-3">
           <h2 class="m-0 text-4xl">Beszéljünk a weboldaladról</h2>
-          <!-- Intro + LinkedIn / WhatsApp in one row, so the form still fits a laptop screen. -->
-          <div class="flex items-center gap-4">
-            <p class="m-0 flex-1 text-muted">
-              Írj üzenetet, vagy foglalj egy ingyenes online konzultációt. Egy munkanapon belül válaszolok.
+          <!-- Intro, with e-mail / LinkedIn / WhatsApp icons under it. -->
+          <div class="flex flex-col gap-3">
+            <p class="m-0 text-muted">
+              Írj üzenetet, vagy foglalj egy ingyenes online konzultációt.
               Vagy hívj: <a [href]="'tel:' + site.phone" class="font-semibold text-text">{{ site.phoneDisplay }}</a>
             </p>
             <app-social-links />
@@ -40,7 +40,7 @@ type SendStatus = 'idle' | 'sending' | 'sent' | 'error';
           @if (status() === 'sent') {
             <div role="status" class="rounded-card border border-primary/30 bg-surface p-6">
               <p class="m-0 font-display text-xl font-semibold">Köszönöm, megkaptam az üzeneted!</p>
-              <p class="m-0 mt-2 text-muted">Egy munkanapon belül válaszolok a megadott e-mail-címre.</p>
+              <p class="m-0 mt-2 text-muted">Hamarosan jelentkezem a megadott elérhetőségeden.</p>
             </div>
           } @else {
             <form novalidate (submit)="onSubmit($event)" class="flex flex-col gap-3">
