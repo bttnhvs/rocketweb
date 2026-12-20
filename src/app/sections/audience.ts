@@ -122,8 +122,10 @@ const THEMES: Record<string, { color: string; icon: string }> = {
       height: 112px;
       padding: 18px 18px 0 0;
       border-radius: 50%;
-      color: #0a1822;
-      background: var(--c);
+      /* Outline only: coloured ring and icon, no fill. */
+      border: 2px solid var(--c);
+      color: var(--c);
+      background: transparent;
     }
     .ring {
       position: absolute !important;
