@@ -138,22 +138,22 @@
  */
 @utility space-dots {
   background-image:
-    radial-gradient(2.5px 2.5px at 12% 16%, #ff79c6 40%, transparent 60%),
-    radial-gradient(2.5px 2.5px at 34% 8%, #50fa7b 40%, transparent 60%),
+    radial-gradient(2.5px 2.5px at 12% 16%, #ff2ec4 40%, transparent 60%),
+    radial-gradient(2.5px 2.5px at 34% 8%, #39ff14 40%, transparent 60%),
     radial-gradient(2.5px 2.5px at 70% 12%, #8be9fd 40%, transparent 60%),
-    radial-gradient(2px 2px at 90% 30%, #f1fa8c 40%, transparent 60%),
+    radial-gradient(2px 2px at 90% 30%, #eaff00 40%, transparent 60%),
     radial-gradient(2.5px 2.5px at 24% 34%, #ff5555 40%, transparent 60%),
-    radial-gradient(2.5px 2.5px at 56% 26%, #50fa7b 40%, transparent 60%),
-    radial-gradient(2.5px 2.5px at 82% 48%, #ff79c6 40%, transparent 60%),
+    radial-gradient(2.5px 2.5px at 56% 26%, #39ff14 40%, transparent 60%),
+    radial-gradient(2.5px 2.5px at 82% 48%, #ff2ec4 40%, transparent 60%),
     radial-gradient(2px 2px at 6% 52%, #8be9fd 40%, transparent 60%),
-    radial-gradient(2.5px 2.5px at 46% 50%, #f1fa8ccc 40%, transparent 60%),
+    radial-gradient(2.5px 2.5px at 46% 50%, #eaff00cc 40%, transparent 60%),
     radial-gradient(2px 2px at 94% 64%, #ffffffb3 40%, transparent 60%),
     radial-gradient(2.5px 2.5px at 66% 66%, #ff5555 40%, transparent 60%),
-    radial-gradient(2.5px 2.5px at 18% 72%, #50fa7b 40%, transparent 60%),
+    radial-gradient(2.5px 2.5px at 18% 72%, #39ff14 40%, transparent 60%),
     radial-gradient(2.5px 2.5px at 38% 84%, #8be9fd 40%, transparent 60%),
-    radial-gradient(2px 2px at 86% 86%, #ff79c6 40%, transparent 60%),
-    radial-gradient(2.5px 2.5px at 8% 94%, #f1fa8c 40%, transparent 60%),
-    radial-gradient(2.5px 2.5px at 60% 96%, #50fa7b 40%, transparent 60%);
+    radial-gradient(2px 2px at 86% 86%, #ff2ec4 40%, transparent 60%),
+    radial-gradient(2.5px 2.5px at 8% 94%, #eaff00 40%, transparent 60%),
+    radial-gradient(2.5px 2.5px at 60% 96%, #39ff14 40%, transparent 60%);
   background-size: var(--dots-size, 100% 100%);
 }
 

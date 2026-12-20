@@ -72,8 +72,8 @@ export class BlogCover {
   readonly theme = input<CoverTheme>('prices');
 
   protected readonly stars: [number, number, number, string][] = [
-    [40, 40, 2, '#ffffff'], [120, 150, 1.5, '#8be9fd'], [300, 30, 2, '#ff79c6'], [430, 210, 1.5, '#ffffff'],
-    [600, 170, 2.5, '#50fa7b'], [520, 300, 2, '#f1fa8c'], [250, 320, 1.5, '#ffffff'], [380, 60, 1.5, '#ff5555'],
+    [40, 40, 2, '#ffffff'], [120, 150, 1.5, '#8be9fd'], [300, 30, 2, '#ff2ec4'], [430, 210, 1.5, '#ffffff'],
+    [600, 170, 2.5, '#39ff14'], [520, 300, 2, '#eaff00'], [250, 320, 1.5, '#ffffff'], [380, 60, 1.5, '#ff5555'],
     [80, 230, 1.5, '#ffffff'], [610, 260, 1.5, '#8be9fd'],
   ];
   protected readonly coins: [number, number][] = [[470, 270], [470, 252], [470, 234], [540, 286], [540, 268]];

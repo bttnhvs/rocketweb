@@ -163,15 +163,15 @@ const PACKAGE_OPTIONS = [
     }
     .deco { position: absolute; pointer-events: none; }
     /* Pink quarter circle at the top edge. */
-    .deco-quarter { top: 0; left: 40%; width: 34px; height: 34px; background: #ff79c6; border-radius: 0 0 0 100%; }
+    .deco-quarter { top: 0; left: 40%; width: 34px; height: 34px; background: #ff2ec4; border-radius: 0 0 0 100%; }
     /* Yellow planet with a pink ring, peeking in at the top right. */
-    .deco-planet { top: -46px; right: 6%; width: 120px; height: 120px; border-radius: 50%; background: #f1fa8c; }
-    .deco-ring { position: absolute; left: -26px; top: 46px; width: 172px; height: 30px; border: 3px solid #ff79c6; border-radius: 50%; transform: rotate(-14deg); }
+    .deco-planet { top: -46px; right: 6%; width: 120px; height: 120px; border-radius: 50%; background: #eaff00; }
+    .deco-ring { position: absolute; left: -26px; top: 46px; width: 172px; height: 30px; border: 3px solid #ff2ec4; border-radius: 50%; transform: rotate(-14deg); }
     /* Big teal circle bottom left + a small teal dot. */
     .deco-moon { left: -70px; bottom: -90px; width: 220px; height: 220px; border-radius: 50%; background: #0e4a5a; }
-    .deco-dot { left: 30%; bottom: 36px; width: 14px; height: 14px; border-radius: 50%; background: #50fa7b; }
+    .deco-dot { left: 30%; bottom: 36px; width: 14px; height: 14px; border-radius: 50%; background: #39ff14; }
     /* Yellow bracket in the bottom right corner. */
-    .deco-bracket { right: 22px; bottom: 0; width: 48px; height: 64px; border-top: 4px solid #f1fa8c; border-left: 4px solid #f1fa8c; }
+    .deco-bracket { right: 22px; bottom: 0; width: 48px; height: 64px; border-top: 4px solid #eaff00; border-left: 4px solid #eaff00; }
 
     .form-card { background: #ffffff; color: #0b2a33; }
     .field { display: flex; flex-direction: column; gap: 6px; }
