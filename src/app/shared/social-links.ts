@@ -5,7 +5,7 @@ import { SITE } from '../core/site';
  * E-mail + LinkedIn + WhatsApp as round icon links (same size as the theme toggle).
  * WhatsApp: https://wa.me/<number without +> opens a chat with SITE.phone –
  * no extra service, nothing is sent from this site.
- * tone="dark": for dark backgrounds (footer) – uses the lighter brand colours.
+ * tone="dark": for dark backgrounds (footer) – uses lighter site colours.
  */
 @Component({
   selector: 'app-social-links',
@@ -62,8 +62,8 @@ import { SITE } from '../core/site';
     </ul>
   `,
   styles: `
-    /* Soft brand colours: tinted circle + brand-coloured icon. --c is the brand colour,
-       lightened on dark backgrounds so the icon stays readable. */
+    /* Site palette, softly: tinted circle + coloured icon. --c is one of the site colours
+       (berry / primary / accent teal), lighter on dark backgrounds so it stays readable. */
     .brand {
       display: grid;
       place-items: center;
@@ -80,12 +80,15 @@ import { SITE } from '../core/site';
       background-color: color-mix(in srgb, var(--c) 22%, transparent);
       transform: translateY(-2px);
     }
-    .gmail { --c: #d93025; }
-    .linkedin { --c: #0a66c2; }
-    .whatsapp { --c: #1da851; }
-    :host-context(.dark) .gmail, :host(.on-dark) .gmail { --c: #f28b82; }
-    :host-context(.dark) .linkedin, :host(.on-dark) .linkedin { --c: #6cb4f5; }
-    :host-context(.dark) .whatsapp, :host(.on-dark) .whatsapp { --c: #4ade80; }
+    /* var(--berry) and var(--primary) already switch to lighter shades in dark theme. */
+    .gmail { --c: var(--berry); }
+    .linkedin { --c: var(--primary); }
+    .whatsapp { --c: #0f8f86; }
+    :host-context(.dark) .whatsapp { --c: #3fd0c4; }
+    /* Footer band is dark in both themes. */
+    :host(.on-dark) .gmail { --c: #f4b6cc; }
+    :host(.on-dark) .linkedin { --c: #7fd6df; }
+    :host(.on-dark) .whatsapp { --c: #3fd0c4; }
   `,
   host: { '[class.on-dark]': "tone() === 'dark'" },
 })
