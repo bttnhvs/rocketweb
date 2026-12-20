@@ -44,6 +44,8 @@ export interface Work {
   name: string;
   tag: string;
   text: string;
+  /** Short feature chips shown under the text (e.g. "Galéria"). */
+  features?: string[];
   /** Optional: live site URL and screenshot in /public/works. */
   url?: string;
   image?: string;

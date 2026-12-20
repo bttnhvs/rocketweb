@@ -3,6 +3,7 @@
     "name": "Endrődy Hajművek",
     "tag": "Színházi parókakészítés · Szeged",
     "text": "Kétnyelvű weboldal (Endrődy Wigs) egy szegedi színházi parókakészítő műhelynek: rokokó parókák, Etsy-bolt és workshopok egy helyen.",
+    "features": ["Kétnyelvű (HU / EN)", "Galéria", "Workshopok", "Mobilbarát"],
     "url": "https://e-hajmuvek.netlify.app/",
     "image": "/works/hajmuvek.jpg",
     "mobileImage": "/works/hajmuvek-mobile.jpg"
@@ -11,6 +12,7 @@
     "name": "Pénzügyi tanácsadás",
     "tag": "Szeged",
     "text": "Bemutatkozó oldal egy szegedi pénzügyi tanácsadónak: szolgáltatások magánszemélyeknek és vállalkozásoknak, online KGFB-ajánlatkérő és kapcsolatűrlap.",
+    "features": ["KGFB-ajánlatkérő", "Kapcsolatűrlap", "Mobilbarát"],
     "url": "https://d2fquywk7ptpx0.cloudfront.net/",
     "image": "/works/babarczi.jpg",
     "mobileImage": "/works/babarczi-mobile.jpg"
