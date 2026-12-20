@@ -64,7 +64,8 @@
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   --radius-card: 16px;
-  --container-page: 1200px;
+  /* Max width incl. the side gutters (px-gutter). 1300px → ~1070px content at 1536px. */
+  --container-page: 1300px;
 }
 
 /*
