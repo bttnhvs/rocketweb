@@ -4,6 +4,7 @@ import { FormField, email, form, required, submit, validate } from '@angular/for
 import { RevealDirective } from '../shared/reveal.directive';
 import { ConsentService } from '../core/consent.service';
 import { SITE } from '../core/site';
+import { SocialLinks } from '../shared/social-links';
 
 type SendStatus = 'idle' | 'sending' | 'sent' | 'error';
 
@@ -21,16 +22,20 @@ type SendStatus = 'idle' | 'sending' | 'sent' | 'error';
  */
 @Component({
   selector: 'app-contact',
-  imports: [RevealDirective, FormField],
+  imports: [RevealDirective, FormField, SocialLinks],
   template: `
     <section id="kapcsolat" class="border-t border-line bg-soft">
       <div class="mx-auto grid max-w-page gap-12 px-gutter py-section md:grid-cols-2">
         <div appReveal="left" class="flex flex-col gap-3">
           <h2 class="m-0 text-4xl">Beszéljünk a weboldaladról</h2>
-          <p class="m-0 text-muted">
-            Írj üzenetet, vagy foglalj egy ingyenes online konzultációt. Egy munkanapon belül válaszolok.
-            Vagy hívj: <a [href]="'tel:' + site.phone" class="font-semibold text-text">{{ site.phoneDisplay }}</a>
-          </p>
+          <!-- Intro + LinkedIn / WhatsApp in one row, so the form still fits a laptop screen. -->
+          <div class="flex items-center gap-4">
+            <p class="m-0 flex-1 text-muted">
+              Írj üzenetet, vagy foglalj egy ingyenes online konzultációt. Egy munkanapon belül válaszolok.
+              Vagy hívj: <a [href]="'tel:' + site.phone" class="font-semibold text-text">{{ site.phoneDisplay }}</a>
+            </p>
+            <app-social-links />
+          </div>
 
           @if (status() === 'sent') {
             <div role="status" class="rounded-card border border-primary/30 bg-surface p-6">

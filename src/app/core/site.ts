@@ -13,6 +13,8 @@ export const SITE = {
   /** E.164 format for tel: links, and the human-readable version. */
   phone: '+36000000000',
   phoneDisplay: '[TELEFONSZÁM]',
+  /** LinkedIn profile URL. WhatsApp uses `phone` (wa.me link), no separate number needed. */
+  linkedin: 'https://www.linkedin.com/in/[PROFIL]',
   /**
    * Cal.com booking link without the domain, e.g. "bettina/konzultacio".
    * Empty = the booking box shows a "write to me instead" fallback.

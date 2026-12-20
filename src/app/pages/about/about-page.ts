@@ -3,13 +3,14 @@ import { NgOptimizedImage } from '@angular/common';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { ContactSection } from '../../sections/contact';
 import { SeoService } from '../../core/seo.service';
+import { SocialLinks } from '../../shared/social-links';
 
 /** Career path, oldest first. Only facts Bettina gave – no invented years or company names. */
 const PATH = [
   { title: 'Üzleti informatika', where: 'BSc · Magyarország', text: 'Itt tanultam meg, hogyan szolgálja a technológia egy vállalkozás céljait.' },
   { title: 'Digital design', where: 'MSc · Anglia', text: 'Ebből jön a szemem a jó dizájnhoz: átlátható, szép és könnyen használható felületek.' },
   { title: 'Tanácsadó cég', where: 'Itthon és külföldön', text: 'Megtanultam a megrendelő fejével gondolkodni: mi az üzleti cél, és mi hozza a legtöbbet.' },
-  { title: 'Szoftverfejlesztő cég', where: 'Magyarország', text: 'Angularral és TypeScripttel fejlesztettem webes alkalmazásokat: újrahasznosítható komponensek, API-integráció, automatizált tesztek.' },
+  { title: 'Szoftverfejlesztő cég', where: 'Magyarország', text: 'Összetett webes rendszereken dolgoztam fejlesztőként. Ott tanultam meg, hogyan lesz egy oldal stabil, gyors, és hosszú távon is megbízható.' },
 ];
 
 /** What matters to me in every project. */
@@ -43,7 +44,7 @@ const VALUES = [
  */
 @Component({
   selector: 'app-about-page',
-  imports: [NgOptimizedImage, RevealDirective, ContactSection],
+  imports: [NgOptimizedImage, RevealDirective, ContactSection, SocialLinks],
   template: `
     <!-- Intro -->
     <section class="mx-auto grid max-w-page items-center gap-12 px-gutter pt-16 pb-section md:grid-cols-[1fr_auto]">
@@ -60,7 +61,10 @@ const VALUES = [
             <li class="rounded-full bg-soft px-3 py-1.5 font-semibold text-primary">{{ tag }}</li>
           }
         </ul>
-        <a href="#kapcsolat" class="self-start rounded-full btn-primary px-6 py-3.5 font-semibold no-underline">Beszéljünk!</a>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#kapcsolat" class="self-start rounded-full btn-primary px-6 py-3.5 font-semibold no-underline">Beszéljünk!</a>
+          <app-social-links />
+        </div>
       </div>
       <div class="relative mx-auto w-full max-w-[340px]">
         <div aria-hidden="true" class="absolute inset-0 translate-x-4 translate-y-4 rounded-card bg-gradient-to-br from-primary/25 to-berry/25"></div>
