@@ -9,7 +9,7 @@ const PATH = [
   { title: 'Üzleti informatika', where: 'BSc · Magyarország', text: 'Itt tanultam meg, hogyan szolgálja a technológia egy vállalkozás céljait.' },
   { title: 'Digital design', where: 'MSc · Anglia', text: 'Ebből jön a szemem a jó dizájnhoz: átlátható, szép és könnyen használható felületek.' },
   { title: 'Tanácsadó cég', where: 'Itthon és külföldön', text: 'Megtanultam a megrendelő fejével gondolkodni: mi az üzleti cél, és mi hozza a legtöbbet.' },
-  { title: 'Szoftverfejlesztő cég', where: 'Magyarország', text: 'Fejlesztőként webes alkalmazásokat építettem – ezt a tudást hozom a te oldaladba is.' },
+  { title: 'Szoftverfejlesztő cég', where: 'Magyarország', text: 'Angularral és TypeScripttel fejlesztettem webes alkalmazásokat: újrahasznosítható komponensek, API-integráció, automatizált tesztek.' },
 ];
 
 /** What matters to me in every project. */
