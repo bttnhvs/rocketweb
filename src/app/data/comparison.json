@@ -1,0 +1,34 @@
+[
+  {
+    "title": "Az oldal",
+    "rows": [
+      { "label": "Oldalak száma", "values": ["1 oldal", "3–6 aloldal", "akár 15 aloldal"] },
+      { "label": "Átfutási idő", "values": ["1–2 hét", "2–3 hét", "3–4 hét"] },
+      { "label": "Egyedi dizájn", "values": [true, true, true] },
+      { "label": "Mobilbarát, villámgyors (Lighthouse 95+)", "values": [true, true, true] },
+      { "label": "Kapcsolatűrlap GDPR-hozzájárulással", "values": [true, true, true] },
+      { "label": "Online időpontfoglalás", "values": [false, true, true] },
+      { "label": "Kétnyelvű oldal (magyar + angol)", "values": ["+29 000 Ft", "+29 000 Ft", true] },
+      { "label": "Szövegek, képek cseréje saját kezűleg", "values": [false, false, true] },
+      { "label": "Egyedi funkciók", "values": [false, false, "akár 5"] }
+    ]
+  },
+  {
+    "title": "Megtalálhatóság (SEO)",
+    "rows": [
+      { "label": "Alap SEO + Google Search Console", "values": [true, true, true] },
+      { "label": "Szakmai aloldalak helyi SEO-val", "values": [false, true, true] },
+      { "label": "Google Cégprofil + Térkép beállítás", "values": [false, true, true] }
+    ]
+  },
+  {
+    "title": "Havidíjas csomagban benne van",
+    "rows": [
+      { "label": "Tárhely, SSL, napi mentés", "values": [true, true, true] },
+      { "label": "Domain a nevedre", "values": [false, true, true] },
+      { "label": "Havi módosítási keret", "values": ["30 perc", "1 óra", "2 óra"] },
+      { "label": "Havi SEO-riport", "values": [false, true, true] },
+      { "label": "Elsőbbségi hibajavítás", "values": [false, false, true] }
+    ]
+  }
+]

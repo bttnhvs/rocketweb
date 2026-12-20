@@ -28,8 +28,8 @@ import { RevealDirective } from '../shared/reveal.directive';
           Gyors, mobilbarát és a Google-ben is megtalálható oldalak kis- és középvállalkozásoknak. Fix ár, két hét alatt élesben.
         </p>
         <div class="flex flex-wrap gap-3">
-          <a href="#kapcsolat" class="rounded-[10px] btn-primary px-6 py-4 font-semibold no-underline">Foglalj konzultációt</a>
-          <a href="#csomagok" class="rounded-[10px] btn-outline px-6 py-[15px] font-semibold no-underline">Csomagok és árak</a>
+          <a href="#kapcsolat" class="rounded-full btn-primary px-6 py-4 font-semibold no-underline">Foglalj konzultációt</a>
+          <a href="#csomagok" class="rounded-full btn-outline px-6 py-[15px] font-semibold no-underline">Csomagok és árak</a>
         </div>
         <p class="m-0 text-sm text-subtle">Vagy hívj: <a href="tel:+36000000000" class="font-semibold text-text">[TELEFONSZÁM]</a></p>
       </div>
@@ -94,7 +94,7 @@ import { RevealDirective } from '../shared/reveal.directive';
             </span>
             <span class="block h-[5px] w-[90%] rounded-[3px] bg-line-strong"></span>
             <span class="block h-[5px] w-[70%] rounded-[3px] bg-line-strong"></span>
-            <span class="self-start rounded-md bg-primary px-2.5 py-1.5 text-[10px] font-semibold text-on-primary">Foglalj konzultációt</span>
+            <span class="self-start rounded-full bg-primary px-2.5 py-1.5 text-[10px] font-semibold text-on-primary">Foglalj konzultációt</span>
             <div class="relative grow overflow-hidden rounded-[14px] bg-soft">
               <span class="star bg-berry" style="left: 14%; top: 18%; width: 5px; height: 5px"></span>
               <span class="star bg-primary" style="left: 74%; top: 26%; width: 5px; height: 5px; animation-delay: -1s"></span>

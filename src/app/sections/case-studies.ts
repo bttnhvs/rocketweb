@@ -52,6 +52,7 @@ const ARC_DOTS = Array.from({ length: 7 }, (_, i) => {
                 @if (w.image) {
                   <img
                     [ngSrc]="w.image"
+                    [priority]="i === 0"
                     width="1280"
                     height="800"
                     [alt]="'A ' + w.name + ' weboldal kezdőlapja'"

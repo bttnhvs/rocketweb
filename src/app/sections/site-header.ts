@@ -52,7 +52,7 @@ import { ThemeService } from '../core/theme.service';
           <a [href]="t().otherLang.href" [attr.hreflang]="t().otherLang.code" [attr.lang]="t().otherLang.code"
              [attr.aria-label]="t().otherLang.label"
              class="grid size-11 place-items-center rounded-full btn-icon text-[13px] font-bold tracking-wide no-underline uppercase">{{ t().otherLang.code }}</a>
-          <a [href]="t().cta.href" class="hidden rounded-[10px] btn-primary px-5 py-3 text-[15px] font-semibold no-underline sm:inline-block">
+          <a [href]="t().cta.href" class="hidden rounded-full btn-primary px-5 py-3 text-[15px] font-semibold no-underline sm:inline-block">
             {{ t().cta.label }}
           </a>
 
@@ -87,7 +87,7 @@ import { ThemeService } from '../core/theme.service';
               <a [href]="t().otherLang.href" [attr.hreflang]="t().otherLang.code" [attr.lang]="t().otherLang.code"
                  class="text-subtle no-underline">{{ t().otherLang.label }}</a>
               <a [href]="t().cta.href" (click)="menuOpen.set(false)"
-                 class="rounded-[10px] btn-primary px-5 py-3 font-semibold no-underline">{{ t().cta.label }}</a>
+                 class="rounded-full btn-primary px-5 py-3 font-semibold no-underline">{{ t().cta.label }}</a>
             </div>
           </nav>
         </div>
@@ -120,7 +120,7 @@ const HU = {
   homeLabel: 'RocketWeb – főoldal',
   navLabel: 'Fő navigáció',
   nav: [
-    { href: '/#csomagok', label: 'Csomagok' },
+    { href: '/arak', label: 'Árak' },
     { href: '/munkaim', label: 'Munkáim' },
     { href: '/#folyamat', label: 'Hogyan dolgozom' },
     { href: '/#gyik', label: 'GYIK' },

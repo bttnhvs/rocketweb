@@ -64,3 +64,15 @@ export interface FaqItem {
 }
 
 export type BillingMode = 'monthly' | 'oneTime';
+
+/** One row of the package comparison table: a value per package (Start, Üzleti, Pro). */
+export interface ComparisonRow {
+  label: string;
+  /** true = included, false = not included, string = shown as text (e.g. "1 óra"). */
+  values: (string | boolean)[];
+}
+
+export interface ComparisonGroup {
+  title: string;
+  rows: ComparisonRow[];
+}

@@ -89,7 +89,7 @@ type SendStatus = 'idle' | 'sending' | 'sent' | 'error';
               }
 
               <button type="submit" [disabled]="status() === 'sending'"
-                      class="self-start rounded-[10px] btn-primary px-6 py-3.5 font-semibold disabled:opacity-60">
+                      class="self-start rounded-full btn-primary px-6 py-3.5 font-semibold disabled:opacity-60">
                 {{ status() === 'sending' ? 'Küldés…' : 'Üzenet küldése' }}
               </button>
             </form>
@@ -111,7 +111,7 @@ type SendStatus = 'idle' | 'sending' | 'sent' | 'error';
                 Az időpontfoglaló a Cal.com szolgáltatása, és sütiket használ. Csak akkor töltöm be, ha hozzájárulsz.
               </p>
               <button type="button" (click)="consent.accept()"
-                      class="rounded-[10px] btn-primary px-6 py-3.5 font-semibold">
+                      class="rounded-full btn-primary px-6 py-3.5 font-semibold">
                 Időpontfoglaló betöltése
               </button>
             </div>

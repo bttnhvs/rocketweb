@@ -28,7 +28,7 @@ import faq from '../../data/faq.json';
   template: `
     <app-hero />
     <app-audience />
-    <app-packages />
+    <app-packages detailsLink />
     <app-works />
     <app-process />
     <app-about />

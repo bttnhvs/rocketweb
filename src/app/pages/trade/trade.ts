@@ -24,8 +24,8 @@ const PACKAGES = packages as Package[];
       <h1 class="m-0 max-w-[820px] text-[clamp(2.25rem,3.5vw,3.25rem)] font-bold">{{ item().h1 }}</h1>
       <p class="m-0 max-w-[680px] text-[19px] text-muted">{{ item().intro }}</p>
       <div class="flex flex-wrap gap-3">
-        <a href="#kapcsolat" class="rounded-[10px] btn-primary px-6 py-4 font-semibold no-underline">Foglalj konzultációt</a>
-        <a href="/arak" class="rounded-[10px] btn-outline px-6 py-[15px] font-semibold no-underline">Csomagok és árak</a>
+        <a href="#kapcsolat" class="rounded-full btn-primary px-6 py-4 font-semibold no-underline">Foglalj konzultációt</a>
+        <a href="/arak" class="rounded-full btn-outline px-6 py-[15px] font-semibold no-underline">Csomagok és árak</a>
       </div>
     </section>
 

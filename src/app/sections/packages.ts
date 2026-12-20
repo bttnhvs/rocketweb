@@ -1,5 +1,5 @@
 import { RevealDirective } from '../shared/reveal.directive';
-import { Component, computed, signal } from '@angular/core';
+import { Component, booleanAttribute, computed, input, signal } from '@angular/core';
 import packages from '../data/packages.json';
 import addons from '../data/addons.json';
 import { Addon, BillingMode, Package } from '../models/content';
@@ -37,15 +37,18 @@ const TERMS: Record<BillingMode, string[]> = {
           <p class="m-0 max-w-[600px] text-muted">
             Fizess havonta, induló költség nélkül, vagy egyszerre. Az árak végösszegek, rejtett költség nincs.
           </p>
+          @if (detailsLink()) {
+            <a href="/arak" class="self-start font-semibold text-primary underline-offset-4 hover:underline">Részletes összehasonlítás →</a>
+          }
         </div>
 
-        <div role="group" aria-label="Fizetési mód" class="flex gap-1 rounded-[10px] border border-line bg-surface p-1">
+        <div role="group" aria-label="Fizetési mód" class="flex gap-1 rounded-full border border-line bg-surface p-1">
           @for (option of billingOptions; track option.value) {
             <button
               type="button"
               [attr.aria-pressed]="billing() === option.value"
               (click)="billing.set(option.value)"
-              class="rounded-[7px] px-[18px] py-2.5 text-[15px] font-semibold transition-colors"
+              class="rounded-full px-[18px] py-2.5 text-[15px] font-semibold transition-colors"
               [class]="billing() === option.value ? 'bg-primary text-on-primary' : 'bg-transparent text-text hover:bg-soft'"
             >
               {{ option.label }}
@@ -98,7 +101,7 @@ const TERMS: Record<BillingMode, string[]> = {
 
             <a
               href="#kapcsolat"
-              class="rounded-lg p-3.5 text-center font-semibold no-underline"
+              class="rounded-full p-3.5 text-center font-semibold no-underline"
               [class]="p.featured ? 'space-btn' : 'btn-outline'"
             >
               Ezt kérem<span class="sr-only">: {{ p.name }} csomag</span>
@@ -197,6 +200,9 @@ const TERMS: Record<BillingMode, string[]> = {
   `,
 })
 export class PackagesSection {
+  /** Home page only: link to the detailed /arak page (not shown on /arak itself). */
+  readonly detailsLink = input(false, { transform: booleanAttribute });
+
   protected readonly packages = packages as Package[];
   protected readonly addons: Addon[] = addons;
   protected readonly billing = signal<BillingMode>('monthly');
