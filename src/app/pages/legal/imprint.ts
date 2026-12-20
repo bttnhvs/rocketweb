@@ -12,7 +12,8 @@ import { SITE } from '../../core/site';
   imports: [PageIntro],
   template: `
     <app-page-intro eyebrow="Jogi információk" title="Impresszum" narrow />
-    <article class="legal mx-auto flex max-w-[780px] flex-col gap-4 px-gutter pb-section">
+    <div class="bg-soft">
+    <article class="legal mx-auto flex max-w-[780px] flex-col gap-4 px-gutter py-section">
 
       <h2>Szolgáltató</h2>
       <p>
@@ -37,6 +38,7 @@ import { SITE } from '../../core/site';
         portfólió céljából.
       </p>
     </article>
+    </div>
   `,
 })
 export class Imprint {

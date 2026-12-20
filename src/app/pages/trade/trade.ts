@@ -27,7 +27,7 @@ const PACKAGES = packages as Package[];
       </div>
     </app-page-intro>
 
-    <section class="border-y border-line bg-surface">
+    <section class="bg-soft">
       <div class="mx-auto grid max-w-page gap-12 px-gutter py-section md:grid-cols-2">
         <div class="flex flex-col gap-5">
           <h2 class="m-0 text-4xl">Mit kapsz az oldallal?</h2>

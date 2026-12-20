@@ -14,7 +14,7 @@ import { booleanAttribute, Component, computed, input } from '@angular/core';
         {{ title() }}@if (dot()) {<span class="text-berry" aria-hidden="true">.</span>}
       </h1>
       @if (intro()) {
-        <p class="m-0 max-w-[680px] text-[19px] text-muted">{{ intro() }}</p>
+        <p class="m-0 max-w-[860px] text-[19px] text-muted">{{ intro() }}</p>
       }
       <ng-content />
     </div>

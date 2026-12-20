@@ -1,3 +1,4 @@
+import { PageIntro } from '../../shared/page-intro';
 import { Component, inject } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { RevealDirective } from '../../shared/reveal.directive';
@@ -57,17 +58,21 @@ const VALUES = [
  */
 @Component({
   selector: 'app-about-page',
-  imports: [NgOptimizedImage, RevealDirective, ContactSection, SocialLinks],
+  imports: [NgOptimizedImage, RevealDirective, ContactSection, SocialLinks, PageIntro],
   template: `
-    <!-- Intro -->
-    <section class="mx-auto grid max-w-page items-center gap-12 px-gutter py-section md:grid-cols-[1fr_auto]">
+    <app-page-intro
+      eyebrow="Rólam"
+      title="Szia, Bettina vagyok"
+      intro="Weboldalakat építek kis- és középvállalkozásoknak – szépet, biztonságosat, ügyfélhozót."
+    />
+
+    <!-- Bio with photo -->
+    <section class="bg-soft">
+    <div class="mx-auto grid max-w-page items-center gap-12 px-gutter py-section md:grid-cols-[1fr_auto]">
       <div class="flex max-w-[640px] flex-col gap-5">
-        <p class="m-0 text-sm font-semibold tracking-[0.08em] text-primary uppercase">Rólam</p>
-        <h1 class="m-0 text-[clamp(2.25rem,3.5vw,3.25rem)] font-bold">Szia, Bettina vagyok<span class="text-berry">.</span></h1>
         <p class="m-0 text-[19px] text-muted">
           Szoftverfejlesztő vagyok. Üzleti informatikát tanultam itthon, digital designt Angliában. Tanácsadó cégnél
-          webdesignerként és fejlesztőként dolgoztam itthon és külföldön, majd szoftverfejlesztőként egy fejlesztőcégnél. Ezzel a tudással építek weboldalakat kis- és középvállalkozásoknak – olyanokat, amelyek jól néznek ki, biztonságosak,
-          és ügyfeleket hoznak.
+          webdesignerként és fejlesztőként dolgoztam itthon és külföldön, majd szoftverfejlesztőként egy fejlesztőcégnél. Ezt a tudást hozom a te oldaladba is.
         </p>
         <!-- Two tag groups: what the client gets, and the professional toolkit. -->
         @for (group of tagGroups; track group.label) {
@@ -75,7 +80,7 @@ const VALUES = [
             <p class="m-0 text-xs font-bold tracking-[0.12em] text-subtle uppercase">{{ group.label }}</p>
             <ul class="m-0 flex list-none flex-wrap gap-2 p-0 text-sm" [attr.aria-label]="group.label">
               @for (tag of group.tags; track tag) {
-                <li class="rounded-full px-3 py-1.5 font-semibold" [class]="group.soft ? 'bg-soft text-primary' : 'border border-line-strong text-muted'">{{ tag }}</li>
+                <li class="rounded-full px-3 py-1.5 font-semibold" [class]="group.soft ? 'border border-line bg-surface text-primary' : 'border border-line-strong text-muted'">{{ tag }}</li>
               }
             </ul>
           </div>
@@ -96,6 +101,7 @@ const VALUES = [
           class="relative block h-auto w-full rounded-card border border-line object-cover"
         />
       </div>
+    </div>
     </section>
 
     <!-- Career path -->

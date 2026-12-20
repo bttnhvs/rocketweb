@@ -13,7 +13,8 @@ import { SITE } from '../../core/site';
   imports: [PageIntro],
   template: `
     <app-page-intro eyebrow="Jogi információk" title="Adatkezelési tájékoztató" narrow />
-    <article class="legal mx-auto flex max-w-[780px] flex-col gap-4 px-gutter pb-section">
+    <div class="bg-soft">
+    <article class="legal mx-auto flex max-w-[780px] flex-col gap-4 px-gutter py-section">
       <p class="text-sm text-subtle">Hatályos: [DÁTUM]</p>
 
       <h2>1. Az adatkezelő</h2>
@@ -82,6 +83,7 @@ import { SITE } from '../../core/site';
         Kérlek, előbb keress meg engem, hogy rendezhessük.
       </p>
     </article>
+    </div>
   `,
 })
 export class Privacy {

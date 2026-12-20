@@ -47,9 +47,9 @@ const BILLING_MODES = [
     <app-page-intro
       eyebrow="Árak"
       title="Weboldal készítés árak"
-      intro="Három csomag, fix áron. Fizethetsz havonta 0 Ft induló díjjal, vagy egyszerre – 24 hónap után az oldal végleg a tiéd."
+      intro="Három csomag, fix áron – havidíjjal vagy egyszeri díjjal, rejtett költség nélkül."
     />
-    <app-packages />
+    <div class="bg-soft"><app-packages /></div>
     <app-comparison />
 
     <section class="bg-soft">
