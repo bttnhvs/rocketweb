@@ -18,10 +18,12 @@ export const SITE = {
   /** Bettina's developer portfolio. */
   portfolio: 'https://hevesibettina.com',
   /**
-   * Cal.com booking link without the domain, e.g. "bettina/konzultacio".
-   * Empty = the booking box shows a "write to me instead" fallback.
+   * Full booking page URL – a Google Calendar appointment schedule
+   * (https://calendar.google.com/calendar/appointments/schedules/…) or Cal.com
+   * (https://cal.com/…). Shown embedded on /kapcsolat after third-party consent.
+   * Empty = the booking box says "coming soon" and points to the form.
    */
-  calLink: '',
+  bookingUrl: '',
   /** Default social share image (1200×630) in /public. */
   ogImage: '/og-image.png',
 } as const;

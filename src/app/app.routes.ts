@@ -12,6 +12,7 @@ export const routes: Routes = [
   { path: 'arak', loadComponent: () => import('./pages/pricing/pricing').then((m) => m.Pricing) },
   { path: 'munkaim', loadComponent: () => import('./pages/works/works-page').then((m) => m.WorksPage) },
   { path: 'rolam', loadComponent: () => import('./pages/about/about-page').then((m) => m.AboutPage) },
+  { path: 'kapcsolat', loadComponent: () => import('./pages/contact/contact-page').then((m) => m.ContactPage) },
   { path: 'blog', loadComponent: () => import('./pages/blog/blog-list').then((m) => m.BlogList) },
   ...blog.map((p) => ({
     path: 'blog/' + p.slug,

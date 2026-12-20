@@ -15,6 +15,7 @@ const pages = [
   { path: '/arak', priority: '0.9', alternates: { hu: '/arak', en: '/en/pricing' } },
   { path: '/munkaim', priority: '0.8', alternates: { hu: '/munkaim', en: '/en/work' } },
   { path: '/rolam', priority: '0.7', alternates: { hu: '/rolam', en: '/en/about' } },
+  { path: '/kapcsolat', priority: '0.8' },
   { path: '/blog', priority: '0.7' },
   ...blog.map((p) => ({ path: `/blog/${p.slug}`, priority: '0.6' })),
   ...audience.map((a) => ({ path: `/${a.slug}`, priority: '0.8' })),

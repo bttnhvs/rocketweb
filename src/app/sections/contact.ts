@@ -25,8 +25,7 @@ const PACKAGE_OPTIONS = [
  *
  * Validation: Signal Forms – the model is one signal, rules live in the schema.
  * The server checks the same rules again: the browser can always be bypassed.
- * Booking: when SITE.calLink is set, a plain link opens Cal.com in a new tab
- * (no iframe → no third-party cookies on this site, no consent needed).
+ * Booking lives on /kapcsolat (BookingSection); here only a link to it.
  */
 @Component({
   selector: 'app-contact',
@@ -74,11 +73,7 @@ const PACKAGE_OPTIONS = [
               </li>
             </ul>
             <app-social-links tone="dark" />
-            @if (site.calLink) {
-              <a [href]="'https://cal.com/' + site.calLink" target="_blank" rel="noopener" class="self-start font-semibold text-[#3fd0c4]">
-                Foglalj ingyenes konzultációt ↗<span class="sr-only"> (Cal.com, új lapon nyílik)</span>
-              </a>
-            }
+            <a href="/kapcsolat#idopont" class="self-start font-semibold text-[#3fd0c4]">Vagy foglalj időpontot a naptáramban →</a>
           </div>
 
           <!-- Form card: always light, also in dark theme (fixed colours, like the dark card around it). -->
