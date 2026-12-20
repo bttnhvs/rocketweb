@@ -31,8 +31,8 @@ import { RevealDirective } from '../shared/reveal.directive';
         <div appReveal="right" class="flex max-w-[620px] flex-col justify-center gap-5">
           <h2 class="m-0 text-4xl">Szia, Bettina vagyok.</h2>
           <p class="m-0 text-muted">
-            Szoftverfejlesztő vagyok. Üzleti informatikát tanultam itthon, digital designt Angliában (MSc), és dolgoztam
-            tanácsadó cégnél itthon és külföldön, majd szoftverfejlesztő cégnél. Ezzel a tudással építem a kisvállalkozások oldalait: gyors, biztonságos és könnyen bővíthető kóddal.
+            Szoftverfejlesztő vagyok. Üzleti informatikát tanultam itthon, digital designt Angliában (MSc). Tanácsadó cégnél
+            webdesignerként és fejlesztőként dolgoztam itthon és külföldön, majd szoftverfejlesztőként egy fejlesztőcégnél. Ezzel a tudással építem a kisvállalkozások oldalait: gyors, biztonságos és könnyen bővíthető kóddal.
           </p>
           <p class="m-0 text-muted">Velem közvetlenül beszélsz, nem ügynökséggel. Érthetően elmagyarázom, mit miért javaslok.</p>
           <a href="/rolam" class="self-start font-semibold text-primary underline-offset-4 hover:underline">Bővebben rólam →</a>

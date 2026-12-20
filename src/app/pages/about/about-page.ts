@@ -12,8 +12,8 @@ import { SocialLinks } from '../../shared/social-links';
 const PATH = [
   { kind: 'Tanulmányok', title: 'Üzleti informatika', where: 'BSc · Magyarország', text: 'Hogyan szolgálja a technológia egy vállalkozás céljait.' },
   { kind: 'Tanulmányok', title: 'Digital design', where: 'MSc · Anglia', text: 'Átlátható, szép és könnyen használható felületek tervezése.' },
-  { kind: 'Munkatapasztalat', title: 'Tanácsadó cég', where: 'Itthon és külföldön', text: 'A megrendelő fejével gondolkodni: mi hozza a legtöbbet.' },
-  { kind: 'Munkatapasztalat', title: 'Szoftverfejlesztő cég', where: 'Magyarország', text: 'Stabil, gyors és hosszú távon is megbízható webes rendszerek.' },
+  { kind: 'Munkatapasztalat', title: 'Tanácsadó cég', where: 'Webdesigner és fejlesztő · Itthon és külföldön', text: 'A megrendelő fejével gondolkodni: mi hozza a legtöbbet.' },
+  { kind: 'Munkatapasztalat', title: 'Szoftverfejlesztő cég', where: 'Szoftverfejlesztő · Magyarország', text: 'Stabil, gyors és hosszú távon is megbízható webes rendszerek.' },
 ];
 
 /** What matters to me in every project. */
@@ -55,8 +55,8 @@ const VALUES = [
         <p class="m-0 text-sm font-semibold tracking-[0.08em] text-primary uppercase">Rólam</p>
         <h1 class="m-0 text-[clamp(2.25rem,3.5vw,3.25rem)] font-bold">Szia, Bettina vagyok<span class="text-berry">.</span></h1>
         <p class="m-0 text-[19px] text-muted">
-          Szoftverfejlesztő vagyok. Üzleti informatikát tanultam itthon, digital designt Angliában, dolgoztam tanácsadó
-          cégnél itthon és külföldön, majd szoftverfejlesztőként. Ezzel a tudással építek weboldalakat kis- és középvállalkozásoknak – olyanokat, amelyek jól néznek ki, biztonságosak,
+          Szoftverfejlesztő vagyok. Üzleti informatikát tanultam itthon, digital designt Angliában. Tanácsadó cégnél
+          webdesignerként és fejlesztőként dolgoztam itthon és külföldön, majd szoftverfejlesztőként egy fejlesztőcégnél. Ezzel a tudással építek weboldalakat kis- és középvállalkozásoknak – olyanokat, amelyek jól néznek ki, biztonságosak,
           és ügyfeleket hoznak.
         </p>
         <ul class="m-0 flex list-none flex-wrap gap-2.5 p-0 text-sm">
