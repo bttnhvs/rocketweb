@@ -66,5 +66,141 @@
       "Angol nyelvű változat külföldi vásárlóknak"
     ],
     "packageId": "pro"
+  },
+  {
+    "title": "Vendéglátás",
+    "text": "Éttermek, kávézók, cukrászdák – étlappal és asztalfoglalással.",
+    "link": "Weboldal étteremnek",
+    "slug": "weboldal-etteremnek",
+    "h1": "Weboldal étteremnek, kávézónak és cukrászdának",
+    "metaDescription": "Weboldal étteremnek, kávézónak, cukrászdának: naprakész étlap, asztalfoglalás, nyitvatartás, Google Térkép. Fix ár, két hét alatt élesben.",
+    "intro": "A vendégek a telefonjukon döntik el, hol esznek ma. Egy gyors oldal étlappal, fotókkal és asztalfoglalással megmutatja, miért nálad érdemes.",
+    "benefits": [
+      "Étlap és napi menü, amit könnyen frissíthetsz",
+      "Asztalfoglalás online, telefonálgatás nélkül",
+      "Nyitvatartás, térkép és elérhetőség egy helyen",
+      "Hangulatos fotók, amik meghozzák az étvágyat",
+      "Google Cégprofil, hogy a környéken rád találjanak"
+    ],
+    "packageId": "uzleti"
+  },
+  {
+    "title": "Szállások",
+    "text": "Panziók, apartmanok, vendégházak – közvetlen foglalással.",
+    "link": "Weboldal szálláshelynek",
+    "slug": "weboldal-szallashelynek",
+    "h1": "Weboldal panziónak, apartmannak és vendégháznak",
+    "metaDescription": "Weboldal szálláshelynek: közvetlen foglalási kérés jutalék nélkül, galéria, kétnyelvű oldal, Google Térkép. Fix ár, két hét alatt élesben.",
+    "intro": "A foglalási portálok minden vendég után jutalékot vonnak le. A saját oldaladon a visszatérő és az új vendégek közvetlenül nálad foglalhatnak.",
+    "benefits": [
+      "Közvetlen foglalási kérés, jutalék nélkül",
+      "Galéria a szobákról és a környékről",
+      "Kétnyelvű oldal a külföldi vendégeknek",
+      "Árak, szabályok és elérhetőség egy helyen",
+      "Google Térkép és útvonal, hogy könnyen odataláljanak"
+    ],
+    "packageId": "pro"
+  },
+  {
+    "title": "Egészség",
+    "text": "Gyógytornászok, masszőrök, dietetikusok – bizalmat építő oldallal.",
+    "link": "Weboldal terapeutának",
+    "slug": "weboldal-terapeutanak",
+    "h1": "Weboldal gyógytornásznak, masszőrnek és dietetikusnak",
+    "metaDescription": "Weboldal gyógytornásznak, masszőrnek, dietetikusnak: bemutatkozás, szolgáltatások és árak, online időpontfoglalás. Fix ár, két hét alatt élesben.",
+    "intro": "Egészségügyi kérdésben a bizalom dönt. Egy letisztult oldal bemutat téged, elmondja, miben segítesz, és egy kattintással időpontot lehet foglalni.",
+    "benefits": [
+      "Bemutatkozás, ami bizalmat épít",
+      "Szolgáltatások és árak átláthatóan",
+      "Online időpontfoglalás a nap bármely szakában",
+      "Gyakori kérdések, hogy felkészülten érkezzenek",
+      "Adatkezelés rendben, GDPR szerint"
+    ],
+    "packageId": "uzleti"
+  },
+  {
+    "title": "Tanácsadók",
+    "text": "Könyvelők, ügyvédek, pénzügyi tanácsadók – hiteles megjelenéssel.",
+    "link": "Weboldal tanácsadónak",
+    "slug": "weboldal-tanacsadonak",
+    "h1": "Weboldal könyvelőnek, ügyvédnek és pénzügyi tanácsadónak",
+    "metaDescription": "Weboldal könyvelőnek, ügyvédnek, pénzügyi tanácsadónak: hiteles megjelenés, szolgáltatások, ajánlatkérő űrlap. Fix ár, két hét alatt élesben.",
+    "intro": "Az ügyfeleid szakértőt keresnek, akiben megbízhatnak. Egy hiteles, átlátható oldal megmutatja a szakterületedet, és egyszerűvé teszi az ajánlatkérést.",
+    "benefits": [
+      "Hiteles, professzionális megjelenés",
+      "Szakterületek és szolgáltatások érthetően",
+      "Ajánlatkérő vagy kapcsolatfelvételi űrlap",
+      "Online időpontfoglalás az első egyeztetéshez",
+      "Jó helyezés a helyi keresésekben"
+    ],
+    "packageId": "uzleti"
+  },
+  {
+    "title": "Oktatás",
+    "text": "Nyelvtanárok, magántanárok, kurzusok – jelentkezéssel.",
+    "link": "Weboldal tanárnak",
+    "slug": "weboldal-tanarnak",
+    "h1": "Weboldal nyelvtanárnak, magántanárnak és kurzusoknak",
+    "metaDescription": "Weboldal nyelvtanárnak, magántanárnak, kurzusoknak: bemutatkozás, órák és árak, jelentkezési űrlap. Fix ár, két hét alatt élesben.",
+    "intro": "A szülők és a diákok az interneten keresnek tanárt. Egy egyszerű, barátságos oldalon megtalálják, mit tanítasz, mennyiért, és hogyan jelentkezhetnek.",
+    "benefits": [
+      "Bemutatkozás és tanítási módszer",
+      "Órák, csomagok és árak egy helyen",
+      "Jelentkezés egyszerű űrlapon",
+      "Mobilbarát, mert a diákok telefonról néznek",
+      "Megtalálnak a Google-ben a környékről"
+    ],
+    "packageId": "start"
+  },
+  {
+    "title": "Fotósok és alkotók",
+    "text": "Fotósok, grafikusok, művészek – portfólióval.",
+    "link": "Weboldal fotósnak",
+    "slug": "weboldal-fotosnak",
+    "h1": "Weboldal fotósnak, grafikusnak és művésznek",
+    "metaDescription": "Weboldal fotósnak, grafikusnak, művésznek: gyorsan betöltő portfólió galéria, csomagok, ajánlatkérés. Fix ár, két hét alatt élesben.",
+    "intro": "A munkád a legjobb reklám. Egy gyors, letisztult portfólió a képeidet helyezi előtérbe, és könnyűvé teszi, hogy megkeressenek.",
+    "benefits": [
+      "Galéria, ami telefonon is gyorsan betölt",
+      "Letisztult dizájn, ami nem veszi el a figyelmet a munkádról",
+      "Csomagok és árak érthetően",
+      "Ajánlatkérés egy egyszerű űrlapon",
+      "A képeid optimalizálva, a Google is megtalálja"
+    ],
+    "packageId": "start"
+  },
+  {
+    "title": "Autó és szerviz",
+    "text": "Autószerelők, gumisok, autómosók – szolgáltatásokkal, árakkal.",
+    "link": "Weboldal autószerviznek",
+    "slug": "weboldal-autoszerviznek",
+    "h1": "Weboldal autószerviznek, gumiszerviznek és autómosónak",
+    "metaDescription": "Weboldal autószerviznek, gumiszerviznek, autómosónak: szolgáltatások, árak, nyitvatartás, Google Térkép. Fix ár, két hét alatt élesben.",
+    "intro": "Ha valakinek baja van az autójával, gyorsan keres egy közeli szervizt. Egy egyszerű oldallal te leszel az, akit megtalál és felhív.",
+    "benefits": [
+      "Szolgáltatások és irányárak egy helyen",
+      "Kattintásra hívható telefonszám",
+      "Nyitvatartás és útvonal a térképen",
+      "Google Cégprofil, hogy a környéken rád találjanak",
+      "Mobilbarát, mert úton is onnan keresnek"
+    ],
+    "packageId": "start"
+  },
+  {
+    "title": "Rendezvények",
+    "text": "Esküvőszervezők, DJ-k, dekoratőrök – referenciákkal.",
+    "link": "Weboldal rendezvényszervezőnek",
+    "slug": "weboldal-rendezvenyszervezonek",
+    "h1": "Weboldal esküvőszervezőnek, DJ-nek és dekoratőrnek",
+    "metaDescription": "Weboldal esküvőszervezőnek, DJ-nek, dekoratőrnek: galéria, csomagok, ajánlatkérés dátummal. Fix ár, két hét alatt élesben.",
+    "intro": "Egy nagy napra mindenki a legjobbat keresi. Egy hangulatos oldal képekkel, csomagokkal és ajánlatkérővel megmutatja, miért téged válasszanak.",
+    "benefits": [
+      "Galéria a korábbi rendezvényekről",
+      "Csomagok és szolgáltatások áttekinthetően",
+      "Ajánlatkérés a rendezvény dátumával",
+      "Online időpontfoglalás az első egyeztetéshez",
+      "Mobilbarát, gyorsan betöltő oldal"
+    ],
+    "packageId": "uzleti"
   }
 ]
