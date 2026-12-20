@@ -18,7 +18,7 @@ Bettina saját bemutatkozó oldala, amellyel magyar kis- és középvállalkozá
 
 ## Meghozott döntések (2026. 12. 06.)
 - **Név:** RocketWeb (domain és védjegy ellenőrzése még hátra van: rocketweb.hu, SZTNH).
-- **Dizájn:** „Letisztult – mindenkinek” változat; világos alapértelmezett téma + sötét téma kapcsoló (OS-beállítást követi, megjegyzi a választást). A fejléc nem sticky (görgetéskor eltűnik).
+- **Dizájn:** „Letisztult – mindenkinek” változat; világos alapértelmezett téma + sötét téma kapcsoló (OS-beállítást követi, megjegyzi a választást). Sticky fejléc.
 - **Színek:** petrol `#005F73` + pinkes bordó `#9D174D`, kiemelés `#F4B6CC`, Óceán háttérárnyalatok. Sárga nincs.
 - **Betűk:** Space Grotesk (címek), Inter (szöveg).
 - **Hero:** laptop + telefon keret, a laptopon animált rakéta-jelenet, a telefonon mini mobilnézet.

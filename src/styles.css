@@ -150,6 +150,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Leaves room for the sticky header when jumping to #anchors. */
+    scroll-padding-top: 88px;
   }
 
   /*

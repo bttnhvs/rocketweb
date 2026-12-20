@@ -6,9 +6,10 @@ import { Logo } from '../shared/logo';
 import { ThemeService } from '../core/theme.service';
 
 /**
- * Site header (scrolls away with the page – not sticky).
- * - Wide screens (lg, ≥1024px): logo · nav · theme / language / CTA in one row.
- * - Below lg: logo · theme · hamburger. The hamburger opens a panel with the
+ * Sticky header (stays on top while scrolling; translucent + blur).
+ * - Wide screens (xl, ≥1280px): logo · nav · theme / language / CTA in one row.
+ *   (The full row needs ~1070px with the side gutters, so lg/1024px was too early.)
+ * - Below xl: logo · theme · hamburger. The hamburger opens a panel with the
  *   same links (aria-expanded + aria-controls, closes on link click and Esc).
  * - Language follows the URL: /en… shows English labels and a link back to HU.
  * Links use "/#section" so they also work from sub-pages (/arak, /impresszum…).
@@ -18,11 +19,11 @@ import { ThemeService } from '../core/theme.service';
   imports: [Logo],
   host: { '(document:keydown.escape)': 'menuOpen.set(false)' },
   template: `
-    <header class="border-b border-line bg-bg">
+    <header class="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur-md supports-[backdrop-filter]:bg-bg/80">
       <div class="mx-auto flex max-w-page items-center justify-between gap-4 px-gutter py-4">
         <a [href]="t().home" [attr.aria-label]="t().homeLabel" class="no-underline"><app-logo /></a>
 
-        <nav [attr.aria-label]="t().navLabel" class="hidden gap-x-5 text-[15px] lg:flex">
+        <nav [attr.aria-label]="t().navLabel" class="hidden gap-x-5 text-[15px] xl:flex">
           @for (item of t().nav; track item.href) {
             <a [href]="item.href" class="text-text no-underline hover:text-primary">{{ item.label }}</a>
           }
@@ -48,15 +49,15 @@ import { ThemeService } from '../core/theme.service';
             }
           </button>
           <a [href]="t().otherLang.href" [attr.hreflang]="t().otherLang.code" [attr.lang]="t().otherLang.code"
-             class="hidden text-sm text-subtle no-underline hover:text-primary lg:inline">{{ t().otherLang.label }}</a>
+             class="hidden text-sm text-subtle no-underline hover:text-primary xl:inline">{{ t().otherLang.label }}</a>
           <a [href]="t().cta.href" class="hidden rounded-[10px] btn-primary px-5 py-3 text-[15px] font-semibold no-underline sm:inline-block">
             {{ t().cta.label }}
           </a>
 
-          <!-- Hamburger: only below lg -->
+          <!-- Hamburger: only below xl -->
           <button
             type="button"
-            class="grid size-11 place-items-center rounded-full btn-icon lg:hidden"
+            class="grid size-11 place-items-center rounded-full btn-icon xl:hidden"
             [attr.aria-expanded]="menuOpen()"
             aria-controls="mobile-menu"
             [attr.aria-label]="menuOpen() ? t().closeMenu : t().openMenu"
@@ -74,7 +75,7 @@ import { ThemeService } from '../core/theme.service';
       </div>
 
       @if (menuOpen()) {
-        <div id="mobile-menu" class="border-t border-line bg-bg lg:hidden">
+        <div id="mobile-menu" class="border-t border-line bg-bg xl:hidden">
           <nav [attr.aria-label]="t().navLabel" class="mx-auto flex max-w-page flex-col px-gutter py-3">
             @for (item of t().nav; track item.href) {
               <a [href]="item.href" (click)="menuOpen.set(false)"

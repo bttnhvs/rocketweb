@@ -33,7 +33,7 @@ Kontraszt: szöveg minimum 4,5:1. A `blush` csak kitöltés lehet, szövegszín 
 - Tartalom szélesség: 1200px (`max-w-page`), oldalsó padding: `px-gutter` utility = `clamp(1.25rem, 10vw - 2.5rem, 9rem)` (mobilon 20px, 1280px-en 88px, 1536px-es laptopon ~114px, max. 144px). Felső korlát: a fejléc sorának ~960px kell, nagyobb margónál a gombok második sorba csúsznak.
 - Szekciók: `py-section` utility (`src/styles.css`) = `clamp(4rem, 9vh, 6rem)` – alacsony laptopképernyőn ~64px, nagy monitoron 96px
 - Kártya sarok: 16px (`rounded-card`), gombok 10px
-- Fejléc: **nem sticky** (görgetéssel együtt eltűnik), teli háttér
+- Fejléc: **sticky**, áttetsző háttér + `backdrop-blur`
 
 ## Komponensek
 
