@@ -18,6 +18,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://rocketweb.hu/rolam</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://rocketweb.hu/weboldal-fodrasznak</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.8</priority>

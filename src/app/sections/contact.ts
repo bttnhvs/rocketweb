@@ -72,7 +72,7 @@ type SendStatus = 'idle' | 'sending' | 'sent' | 'error';
 
               <div class="flex flex-col gap-1">
                 <label for="cf-message" class="font-semibold">Miben segíthetek?</label>
-                <textarea id="cf-message" rows="2" placeholder="pl. Fodrászszalonomnak szeretnék egy oldalt online időpontfoglalással. Mennyi idő alatt készül el?" [formField]="contactForm.message"
+                <textarea id="cf-message" rows="2" placeholder="pl. Fodrászszalonomnak szeretnék egy oldalt online időpontfoglalással. Kérek visszahívást." [formField]="contactForm.message"
                           [attr.aria-invalid]="showError(contactForm.message)" aria-describedby="cf-message-err"
                           class="rounded-[10px] border border-line-strong bg-surface px-4 py-2.5 placeholder:text-subtle/80 field-sizing-content min-h-[4.75rem] max-h-64"></textarea>
                 <span id="cf-message-err" class="text-sm text-berry empty:hidden">{{ errorText(contactForm.message) }}</span>
