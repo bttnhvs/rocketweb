@@ -24,8 +24,8 @@ const VALUES = [
     icon: 'M8 6l-6 6 6 6M16 6l6 6-6 6',
   },
   {
-    title: 'Dizájn',
-    text: 'Fontos, hogy az oldal jól nézzen ki, és a látogató első ránézésre megtalálja, amit keres – telefonon is.',
+    title: 'UI design',
+    text: 'Átlátható, szép felület: a látogató első ránézésre megtalálja, amit keres, és könnyen eljut a kapcsolatfelvételig.',
     icon: 'M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.9 1.5-1.6 0-1-.8-1.4-.8-2.4 0-1 .8-1.5 1.8-1.5H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3Z',
   },
   {
@@ -37,6 +37,16 @@ const VALUES = [
     title: 'SEO, ami ügyfelet hoz',
     text: 'Ismerem a praktikákat, hogy az oldalad jó helyen legyen a Google-ben. Mert egy weboldal akkor jó, ha ügyfeleket és bevételt hoz.',
     icon: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM21 21l-4.35-4.35',
+  },
+  {
+    title: 'Gyors és mobilbarát',
+    text: 'A látogatók többsége telefonról érkezik. Az oldalad gyorsan betölt és minden kijelzőn jól használható, ezt a Google is jutalmazza.',
+    icon: 'M13 2 4 14h7l-1 8 9-12h-7l1-8Z',
+  },
+  {
+    title: 'Online marketing',
+    text: 'Az oldal a marketinged központja. Segítek, hogy a Google Cégprofilod és a közösségi médiád ide vezesse az érdeklődőket, és lásd, mi működik.',
+    icon: 'M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1ZM16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14',
   },
 ];
 
@@ -114,7 +124,7 @@ const VALUES = [
     <section class="mx-auto flex max-w-page flex-col gap-10 px-gutter py-section">
       <div class="flex flex-col gap-3">
         <h2 appReveal class="m-0 text-4xl">Ami fontos nekem</h2>
-        <p class="m-0 max-w-[640px] text-muted">Négy dolog, amire minden oldalnál figyelek.</p>
+        <p class="m-0 max-w-[640px] text-muted">Hat dolog, amire minden oldalnál figyelek.</p>
       </div>
       <div class="grid gap-6 sm:grid-cols-2">
         @for (v of values; track v.title; let i = $index) {
