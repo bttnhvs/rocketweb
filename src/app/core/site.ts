@@ -9,7 +9,7 @@ export const SITE = {
   city: 'Budapest',
   /** Owner / sole trader name as registered. */
   owner: '[TELJES NÉV]',
-  email: '[E-MAIL]',
+  email: 'info@rocketweb.com',
   /** E.164 format for tel: links, and the human-readable version. */
   phone: '+36000000000',
   phoneDisplay: '[TELEFONSZÁM]',

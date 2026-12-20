@@ -2,7 +2,7 @@ import { Component, input } from '@angular/core';
 import { SITE } from '../core/site';
 
 /**
- * LinkedIn + WhatsApp as round icon links (same size as the theme toggle).
+ * E-mail + LinkedIn + WhatsApp as round icon links (same size as the theme toggle).
  * WhatsApp: https://wa.me/<number without +> opens a chat with SITE.phone –
  * no extra service, nothing is sent from this site.
  * tone="dark": for dark backgrounds (footer).
@@ -11,6 +11,20 @@ import { SITE } from '../core/site';
   selector: 'app-social-links',
   template: `
     <ul class="m-0 flex list-none items-center gap-2.5 p-0">
+      <li>
+        <a
+          [href]="'mailto:' + site.email"
+          [attr.aria-label]="'E-mail: ' + site.email"
+          [attr.title]="site.email"
+          class="grid size-11 place-items-center rounded-full no-underline"
+          [class]="tone() === 'dark' ? darkClass : 'btn-icon'"
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="m3.5 6.5 8.5 6.5 8.5-6.5" />
+          </svg>
+        </a>
+      </li>
       <li>
         <a
           [href]="site.linkedin"

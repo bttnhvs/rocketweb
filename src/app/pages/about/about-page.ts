@@ -5,12 +5,15 @@ import { ContactSection } from '../../sections/contact';
 import { SeoService } from '../../core/seo.service';
 import { SocialLinks } from '../../shared/social-links';
 
-/** Career path, oldest first. Only facts Bettina gave – no invented years or company names. */
+/**
+ * Career path, oldest first: two studies, two jobs. Same structure and similar text
+ * length on every card. Only facts Bettina gave – no invented years or company names.
+ */
 const PATH = [
-  { title: 'Üzleti informatika', where: 'BSc · Magyarország', text: 'Itt tanultam meg, hogyan szolgálja a technológia egy vállalkozás céljait.' },
-  { title: 'Digital design', where: 'MSc · Anglia', text: 'Ebből jön a szemem a jó dizájnhoz: átlátható, szép és könnyen használható felületek.' },
-  { title: 'Tanácsadó cég', where: 'Itthon és külföldön', text: 'Megtanultam a megrendelő fejével gondolkodni: mi az üzleti cél, és mi hozza a legtöbbet.' },
-  { title: 'Szoftverfejlesztő cég', where: 'Magyarország', text: 'Összetett webes rendszereken dolgoztam fejlesztőként. Ott tanultam meg, hogyan lesz egy oldal stabil, gyors, és hosszú távon is megbízható.' },
+  { kind: 'Tanulmányok', title: 'Üzleti informatika', where: 'BSc · Magyarország', text: 'Hogyan szolgálja a technológia egy vállalkozás céljait.' },
+  { kind: 'Tanulmányok', title: 'Digital design', where: 'MSc · Anglia', text: 'Átlátható, szép és könnyen használható felületek tervezése.' },
+  { kind: 'Munkatapasztalat', title: 'Tanácsadó cég', where: 'Itthon és külföldön', text: 'A megrendelő fejével gondolkodni: mi hozza a legtöbbet.' },
+  { kind: 'Munkatapasztalat', title: 'Szoftverfejlesztő cég', where: 'Magyarország', text: 'Stabil, gyors és hosszú távon is megbízható webes rendszerek.' },
 ];
 
 /** What matters to me in every project. */
@@ -47,7 +50,7 @@ const VALUES = [
   imports: [NgOptimizedImage, RevealDirective, ContactSection, SocialLinks],
   template: `
     <!-- Intro -->
-    <section class="mx-auto grid max-w-page items-center gap-12 px-gutter pt-16 pb-section md:grid-cols-[1fr_auto]">
+    <section class="mx-auto grid max-w-page items-center gap-12 px-gutter py-section md:grid-cols-[1fr_auto]">
       <div class="flex max-w-[640px] flex-col gap-5">
         <p class="m-0 text-sm font-semibold tracking-[0.08em] text-primary uppercase">Rólam</p>
         <h1 class="m-0 text-[clamp(2.25rem,3.5vw,3.25rem)] font-bold">Szia, Bettina vagyok<span class="text-berry">.</span></h1>
@@ -86,9 +89,12 @@ const VALUES = [
         <ol class="m-0 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
           @for (step of path; track step.title; let i = $index) {
             <li appReveal class="relative flex flex-col gap-2 rounded-card border border-[#1b5361] bg-[#0f3540]/70 p-6">
-              <span class="grid size-9 place-items-center rounded-full bg-[#3fd0c4] font-display text-sm font-bold text-[#0b2a33]" aria-hidden="true">
-                {{ i + 1 }}
-              </span>
+              <div class="flex items-center justify-between gap-3">
+                <span class="grid size-9 place-items-center rounded-full bg-[#3fd0c4] font-display text-sm font-bold text-[#0b2a33]" aria-hidden="true">
+                  {{ i + 1 }}
+                </span>
+                <span class="rounded-full border border-[#3fd0c4]/50 px-2.5 py-1 text-xs font-semibold text-[#7fd6df]">{{ step.kind }}</span>
+              </div>
               <p class="m-0 mt-2 text-sm font-semibold tracking-wide text-blush">{{ step.where }}</p>
               <h3 class="m-0 text-xl">{{ step.title }}</h3>
               <p class="m-0 text-[15px] text-[#c5dadf]">{{ step.text }}</p>
