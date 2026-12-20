@@ -47,5 +47,5 @@ import { RevealDirective } from '../shared/reveal.directive';
   `,
 })
 export class AboutSection {
-  protected readonly tags = ['Angular', 'SEO', 'Akadálymentesség', 'Magyar · English'];
+  protected readonly tags = ['Egyedi dizájn', 'SEO', 'Mobilbarát', 'Gyors betöltés', 'Biztonság', 'Online foglalás', 'Kétnyelvű oldal'];
 }

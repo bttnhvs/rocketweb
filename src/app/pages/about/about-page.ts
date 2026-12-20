@@ -59,11 +59,17 @@ const VALUES = [
           webdesignerként és fejlesztőként dolgoztam itthon és külföldön, majd szoftverfejlesztőként egy fejlesztőcégnél. Ezzel a tudással építek weboldalakat kis- és középvállalkozásoknak – olyanokat, amelyek jól néznek ki, biztonságosak,
           és ügyfeleket hoznak.
         </p>
-        <ul class="m-0 flex list-none flex-wrap gap-2.5 p-0 text-sm">
-          @for (tag of tags; track tag) {
-            <li class="rounded-full bg-soft px-3 py-1.5 font-semibold text-primary">{{ tag }}</li>
-          }
-        </ul>
+        <!-- Two tag groups: what the client gets, and the professional toolkit. -->
+        @for (group of tagGroups; track group.label) {
+          <div class="flex flex-col gap-2">
+            <p class="m-0 text-xs font-bold tracking-[0.12em] text-subtle uppercase">{{ group.label }}</p>
+            <ul class="m-0 flex list-none flex-wrap gap-2 p-0 text-sm" [attr.aria-label]="group.label">
+              @for (tag of group.tags; track tag) {
+                <li class="rounded-full px-3 py-1.5 font-semibold" [class]="group.soft ? 'bg-soft text-primary' : 'border border-line-strong text-muted'">{{ tag }}</li>
+              }
+            </ul>
+          </div>
+        }
         <div class="flex flex-wrap items-center gap-4">
           <a href="#kapcsolat" class="self-start rounded-full btn-primary px-6 py-3.5 font-semibold no-underline">Beszéljünk!</a>
           <app-social-links />
@@ -156,7 +162,14 @@ const VALUES = [
   `,
 })
 export class AboutPage {
-  protected readonly tags = ['Üzleti informatika', 'Digital design', 'Szoftverfejlesztés', 'SEO', 'Magyar · English'];
+  protected readonly tagGroups = [
+    {
+      label: 'Amit kapsz',
+      soft: true,
+      tags: ['Egyedi dizájn', 'SEO', 'Mobilbarát', 'Gyors betöltés', 'Biztonság', 'Online foglalás', 'Kétnyelvű oldal'],
+    },
+    { label: 'Szakmai eszköztár', soft: false, tags: ['Angular', 'TypeScript', 'UI/UX design', 'Akadálymentesség'] },
+  ];
   protected readonly path = PATH;
   protected readonly values = VALUES;
 
