@@ -1,15 +1,22 @@
-import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
+import { Component, ElementRef, signal, viewChild } from '@angular/core';
 import { FormField, email, form, required, submit, validate } from '@angular/forms/signals';
 import { RevealDirective } from '../shared/reveal.directive';
-import { ConsentService } from '../core/consent.service';
 import { SITE } from '../core/site';
 import { SocialLinks } from '../shared/social-links';
 
 type SendStatus = 'idle' | 'sending' | 'sent' | 'error';
 
+/** Values must match PACKAGES in server/contact.ts. */
+const PACKAGE_OPTIONS = [
+  { value: 'unsure', label: 'Még nem tudom' },
+  { value: 'start', label: 'Start' },
+  { value: 'uzleti', label: 'Üzleti' },
+  { value: 'pro', label: 'Pro' },
+];
+
 /**
- * Contact – own AWS endpoint + Cal.com. No secrets in the repo.
+ * Contact – a dark "space" card (same look in both themes, like the featured
+ * package) with the intro on the left and a light form card on the right.
  *
  * Sending: a JSON POST to /api/contact (same origin, so no CORS). On AWS, CloudFront
  * forwards it to API Gateway → Lambda (server/contact.ts) → one e-mail via SES; the
@@ -18,133 +25,200 @@ type SendStatus = 'idle' | 'sending' | 'sent' | 'error';
  *
  * Validation: Signal Forms – the model is one signal, rules live in the schema.
  * The server checks the same rules again: the browser can always be bypassed.
- * Cal.com: an iframe that loads only after third-party consent (ConsentService).
+ * Booking: when SITE.calLink is set, a plain link opens Cal.com in a new tab
+ * (no iframe → no third-party cookies on this site, no consent needed).
  */
 @Component({
   selector: 'app-contact',
   imports: [RevealDirective, FormField, SocialLinks],
   template: `
-    <section id="kapcsolat" class="border-t border-line bg-soft">
-      <div class="mx-auto grid max-w-page gap-12 px-gutter py-section md:grid-cols-2">
-        <div appReveal="left" class="flex flex-col gap-3">
-          <h2 class="m-0 text-4xl">Beszéljünk a weboldaladról</h2>
-          <!-- Intro, with e-mail / LinkedIn / WhatsApp icons under it. -->
-          <div class="flex flex-col gap-3">
-            <p class="m-0 text-muted">
-              Írj üzenetet, vagy foglalj egy ingyenes online konzultációt.
-              Vagy hívj: <a [href]="'tel:' + site.phone" class="font-semibold text-text">{{ site.phoneDisplay }}</a>
+    <section id="kapcsolat" class="bg-soft">
+      <div class="mx-auto max-w-page px-gutter py-12 md:py-16">
+        <div appReveal class="contact-card space-dots relative grid gap-10 overflow-hidden rounded-[20px] p-7 sm:p-10 md:grid-cols-[1fr_1.35fr] md:gap-12 lg:p-12">
+          <!-- Decorations (purely visual) -->
+          <span aria-hidden="true" class="deco deco-quarter"></span>
+          <span aria-hidden="true" class="deco deco-planet"><span class="deco-ring"></span></span>
+          <span aria-hidden="true" class="deco deco-moon"></span>
+          <span aria-hidden="true" class="deco deco-dot"></span>
+          <span aria-hidden="true" class="deco deco-bracket"></span>
+
+          <!-- Intro -->
+          <div class="relative flex flex-col gap-5">
+            <p class="m-0 flex items-center gap-3 text-xs font-bold tracking-[0.18em] text-[#f472b6] uppercase">
+              <span aria-hidden="true" class="h-1 w-8 rounded-full bg-[#f472b6]"></span>
+              Kapcsolat
             </p>
-            <app-social-links />
+            <h2 class="m-0 text-[clamp(2rem,3vw,2.6rem)] leading-tight text-white">
+              Kezdjük el <span class="block text-[#3fd0c4]">együtt!</span>
+            </h2>
+            <p class="m-0 text-[#c5dadf]">
+              Írd meg pár mondatban, mivel foglalkozol, és milyen weboldalt szeretnél. Hamarosan válaszolok, és küldök egy
+              ingyenes árajánlatot.
+            </p>
+            <ul class="m-0 flex list-none flex-col gap-3 p-0">
+              <li>
+                <a [href]="'mailto:' + site.email" class="flex items-center gap-3 font-semibold text-white no-underline hover:text-[#3fd0c4]">
+                  <span aria-hidden="true" class="grid size-9 place-items-center rounded-lg bg-white/10 text-[#f472b6]">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 6.5 8.5 6.5 8.5-6.5" /></svg>
+                  </span>
+                  {{ site.email }}
+                </a>
+              </li>
+              <li>
+                <a [href]="'tel:' + site.phone" class="flex items-center gap-3 font-semibold text-white no-underline hover:text-[#3fd0c4]">
+                  <span aria-hidden="true" class="grid size-9 place-items-center rounded-lg bg-white/10 text-[#3fd0c4]">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" /></svg>
+                  </span>
+                  {{ site.phoneDisplay }}
+                </a>
+              </li>
+            </ul>
+            <app-social-links tone="dark" />
+            @if (site.calLink) {
+              <a [href]="'https://cal.com/' + site.calLink" target="_blank" rel="noopener" class="self-start font-semibold text-[#3fd0c4]">
+                Foglalj ingyenes konzultációt ↗<span class="sr-only"> (Cal.com, új lapon nyílik)</span>
+              </a>
+            }
           </div>
 
-          @if (status() === 'sent') {
-            <div role="status" class="rounded-card border border-primary/30 bg-surface p-6">
-              <p class="m-0 font-display text-xl font-semibold">Köszönöm, megkaptam az üzeneted!</p>
-              <p class="m-0 mt-2 text-muted">Hamarosan jelentkezem a megadott elérhetőségeden.</p>
-            </div>
-          } @else {
-            <form novalidate (submit)="onSubmit($event)" class="flex flex-col gap-3">
-              <p class="hidden">
-                <label>Ezt hagyd üresen: <input #botField tabindex="-1" autocomplete="off" /></label>
-              </p>
-              <!-- Name, e-mail, phone in two columns from sm up: keeps the form short on laptop screens.
-                   Placeholders are examples only (the labels stay visible, so they are not the only hint). -->
-              <div class="grid gap-3 sm:grid-cols-2">
-                <div class="flex flex-col gap-1">
-                  <label for="cf-name" class="font-semibold">Neved</label>
-                  <input id="cf-name" autocomplete="name" placeholder="pl. Kovács Anna" [formField]="contactForm.name"
-                         [attr.aria-invalid]="showError(contactForm.name)" aria-describedby="cf-name-err"
-                         class="rounded-[10px] border border-line-strong bg-surface px-4 py-2.5 placeholder:text-subtle/80" />
-                  <span id="cf-name-err" class="text-sm text-berry empty:hidden">{{ errorText(contactForm.name) }}</span>
-                </div>
-
-                <div class="flex flex-col gap-1">
-                  <label for="cf-email" class="font-semibold">E-mail-címed</label>
-                  <input id="cf-email" type="email" autocomplete="email" placeholder="pl. anna@example.com" [formField]="contactForm.email"
-                         [attr.aria-invalid]="showError(contactForm.email)" aria-describedby="cf-email-err"
-                         class="rounded-[10px] border border-line-strong bg-surface px-4 py-2.5 placeholder:text-subtle/80" />
-                  <span id="cf-email-err" class="text-sm text-berry empty:hidden">{{ errorText(contactForm.email) }}</span>
-                </div>
-
-                <div class="flex flex-col gap-1">
-                  <label for="cf-phone" class="font-semibold">Telefon <span class="font-normal text-subtle">(nem kötelező)</span></label>
-                  <input id="cf-phone" type="tel" autocomplete="tel" placeholder="pl. +36 30 123 4567" [formField]="contactForm.phone"
-                         [attr.aria-invalid]="showError(contactForm.phone)" aria-describedby="cf-phone-err"
-                         class="rounded-[10px] border border-line-strong bg-surface px-4 py-2.5 placeholder:text-subtle/80" />
-                  <span id="cf-phone-err" class="text-sm text-berry empty:hidden">{{ errorText(contactForm.phone) }}</span>
-                </div>
+          <!-- Form card: always light, also in dark theme (fixed colours, like the dark card around it). -->
+          <div class="form-card relative rounded-[14px] p-6 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)] sm:p-7">
+            @if (status() === 'sent') {
+              <div role="status" class="flex min-h-[300px] flex-col justify-center gap-2 text-center">
+                <p class="m-0 font-display text-2xl font-semibold">Köszönöm, megkaptam az üzeneted!</p>
+                <p class="m-0 text-[#3d5a63]">Hamarosan jelentkezem a megadott elérhetőségeden.</p>
               </div>
-
-              <div class="flex flex-col gap-1">
-                <label for="cf-message" class="font-semibold">Miben segíthetek?</label>
-                <textarea id="cf-message" rows="2" placeholder="pl. Fodrászszalonomnak szeretnék egy oldalt online időpontfoglalással. Kérek visszahívást." [formField]="contactForm.message"
-                          [attr.aria-invalid]="showError(contactForm.message)" aria-describedby="cf-message-err"
-                          class="rounded-[10px] border border-line-strong bg-surface px-4 py-2.5 placeholder:text-subtle/80 field-sizing-content min-h-[4.75rem] max-h-64"></textarea>
-                <span id="cf-message-err" class="text-sm text-berry empty:hidden">{{ errorText(contactForm.message) }}</span>
-              </div>
-
-              <div class="flex flex-col gap-1">
-                <label class="flex items-start gap-3 text-sm">
-                  <input type="checkbox" [formField]="contactForm.consent"
-                         [attr.aria-invalid]="showError(contactForm.consent)" aria-describedby="cf-consent-err"
-                         class="mt-1 size-5 shrink-0 accent-primary" />
-                  <span>
-                    Elolvastam az <a href="/adatkezeles" class="text-primary">adatkezelési tájékoztatót</a>, és hozzájárulok,
-                    hogy a megadott adataimat a kapcsolatfelvétel céljából kezeld.
-                  </span>
-                </label>
-                <span id="cf-consent-err" class="text-sm text-berry empty:hidden">{{ errorText(contactForm.consent) }}</span>
-              </div>
-
-              @if (status() === 'error') {
-                <p role="alert" class="m-0 text-berry">
-                  Nem sikerült elküldeni. Próbáld újra, vagy írj közvetlenül: {{ site.email }}
+            } @else {
+              <form novalidate (submit)="onSubmit($event)" class="flex flex-col gap-4">
+                <p class="hidden">
+                  <label>Ezt hagyd üresen: <input #botField tabindex="-1" autocomplete="off" /></label>
                 </p>
-              }
+                <!-- Placeholders are examples only; the labels stay visible. -->
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div class="field">
+                    <label for="cf-name">Név</label>
+                    <input id="cf-name" autocomplete="name" placeholder="Kovács Anna" [formField]="contactForm.name"
+                           [attr.aria-invalid]="showError(contactForm.name)" aria-describedby="cf-name-err" />
+                    <span id="cf-name-err" class="err">{{ errorText(contactForm.name) }}</span>
+                  </div>
+                  <div class="field">
+                    <label for="cf-email">E-mail</label>
+                    <input id="cf-email" type="email" autocomplete="email" placeholder="anna@pelda.hu" [formField]="contactForm.email"
+                           [attr.aria-invalid]="showError(contactForm.email)" aria-describedby="cf-email-err" />
+                    <span id="cf-email-err" class="err">{{ errorText(contactForm.email) }}</span>
+                  </div>
+                  <div class="field">
+                    <label for="cf-phone">Telefon <span class="hint">(nem kötelező)</span></label>
+                    <input id="cf-phone" type="tel" autocomplete="tel" placeholder="+36 30 123 4567" [formField]="contactForm.phone"
+                           [attr.aria-invalid]="showError(contactForm.phone)" aria-describedby="cf-phone-err" />
+                    <span id="cf-phone-err" class="err">{{ errorText(contactForm.phone) }}</span>
+                  </div>
+                  <div class="field">
+                    <label for="cf-package">Melyik csomag érdekel?</label>
+                    <select id="cf-package" [formField]="contactForm.package">
+                      @for (o of packageOptions; track o.value) {
+                        <option [value]="o.value">{{ o.label }}</option>
+                      }
+                    </select>
+                  </div>
+                </div>
 
-              <button type="submit" [disabled]="status() === 'sending'"
-                      class="self-start rounded-full btn-primary px-6 py-3 font-semibold disabled:opacity-60">
-                {{ status() === 'sending' ? 'Küldés…' : 'Üzenet küldése' }}
-              </button>
-            </form>
-          }
-        </div>
+                <div class="field">
+                  <label for="cf-message">Meséld el a vállalkozásodról</label>
+                  <textarea id="cf-message" rows="3" placeholder="Mivel foglalkozol, és mit szeretnél a weboldaltól?" [formField]="contactForm.message"
+                            [attr.aria-invalid]="showError(contactForm.message)" aria-describedby="cf-message-err"
+                            class="field-sizing-content min-h-[5.5rem] max-h-64"></textarea>
+                  <span id="cf-message-err" class="err">{{ errorText(contactForm.message) }}</span>
+                </div>
 
-        <div appReveal="right" class="min-h-[460px] overflow-hidden rounded-card border border-line bg-surface">
-          @if (!site.calLink) {
-            <div class="flex h-full min-h-[460px] flex-col items-center justify-center gap-3 p-8 text-center">
-              <p class="m-0 font-display text-xl font-semibold">Online időpontfoglalás hamarosan</p>
-              <p class="m-0 max-w-[340px] text-muted">Addig írj üzenetet az űrlapon, és egyeztetünk egy időpontot.</p>
-            </div>
-          } @else if (consent.thirdPartyAllowed()) {
-            <iframe [src]="calUrl()" title="Időpontfoglalás (Cal.com)" loading="lazy" class="block h-[620px] w-full border-0"></iframe>
-          } @else {
-            <div class="flex h-full min-h-[460px] flex-col items-center justify-center gap-4 p-8 text-center">
-              <p class="m-0 font-display text-xl font-semibold">Foglalj ingyenes konzultációt</p>
-              <p class="m-0 max-w-[360px] text-sm text-muted">
-                Az időpontfoglaló a Cal.com szolgáltatása, és sütiket használ. Csak akkor töltöm be, ha hozzájárulsz.
-              </p>
-              <button type="button" (click)="consent.accept()"
-                      class="rounded-full btn-primary px-6 py-3.5 font-semibold">
-                Időpontfoglaló betöltése
-              </button>
-            </div>
-          }
+                <div class="flex flex-col gap-1">
+                  <label class="flex items-start gap-3 text-[13px] text-[#3d5a63]">
+                    <input type="checkbox" [formField]="contactForm.consent"
+                           [attr.aria-invalid]="showError(contactForm.consent)" aria-describedby="cf-consent-err"
+                           class="mt-0.5 size-[18px] shrink-0 accent-[#0e7490]" />
+                    <span>
+                      Elolvastam az <a href="/adatkezeles" class="font-semibold text-[#0e7490]">adatkezelési tájékoztatót</a>, és hozzájárulok,
+                      hogy a megadott adataimat a kapcsolatfelvétel céljából kezeld.
+                    </span>
+                  </label>
+                  <span id="cf-consent-err" class="err">{{ errorText(contactForm.consent) }}</span>
+                </div>
+
+                @if (status() === 'error') {
+                  <p role="alert" class="m-0 text-sm text-[#9d174d]">
+                    Nem sikerült elküldeni. Próbáld újra, vagy írj közvetlenül: {{ site.email }}
+                  </p>
+                }
+
+                <button type="submit" [disabled]="status() === 'sending'" class="submit-btn rounded-full px-6 py-3.5 font-semibold disabled:opacity-60">
+                  {{ status() === 'sending' ? 'Küldés…' : 'Ajánlatot kérek →' }}
+                </button>
+              </form>
+            }
+          </div>
         </div>
       </div>
     </section>
   `,
+  styles: `
+    /* Fixed colours on purpose: the card is dark and the form light in both themes. */
+    .contact-card {
+      background-color: #0a1822;
+      --dots-size: 520px 380px;
+    }
+    .deco { position: absolute; pointer-events: none; }
+    /* Pink quarter circle at the top edge. */
+    .deco-quarter { top: 0; left: 40%; width: 34px; height: 34px; background: #f472b6; border-radius: 0 0 0 100%; }
+    /* Yellow planet with a pink ring, peeking in at the top right. */
+    .deco-planet { top: -46px; right: 6%; width: 120px; height: 120px; border-radius: 50%; background: #facc15; }
+    .deco-ring { position: absolute; left: -26px; top: 46px; width: 172px; height: 30px; border: 3px solid #f472b6; border-radius: 50%; transform: rotate(-14deg); }
+    /* Big teal circle bottom left + a small teal dot. */
+    .deco-moon { left: -70px; bottom: -90px; width: 220px; height: 220px; border-radius: 50%; background: #0e4a5a; }
+    .deco-dot { left: 30%; bottom: 36px; width: 14px; height: 14px; border-radius: 50%; background: #2dd4bf; }
+    /* Yellow bracket in the bottom right corner. */
+    .deco-bracket { right: 22px; bottom: 0; width: 48px; height: 64px; border-top: 4px solid #facc15; border-left: 4px solid #facc15; }
+
+    .form-card { background: #ffffff; color: #0b2a33; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 13px; font-weight: 700; color: #0b4f66; }
+    .hint { font-weight: 400; color: #9d174d; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      border: 1px solid #d6e6e9;
+      border-radius: 10px;
+      background: #f1f6f8;
+      color: #0b2a33;
+      padding: 10px 14px;
+      font: inherit;
+      font-size: 15px;
+    }
+    .field input::placeholder, .field textarea::placeholder { color: #7d959c; }
+    .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible {
+      outline: 3px solid #3fd0c4;
+      outline-offset: 1px;
+      background: #ffffff;
+    }
+    .field [aria-invalid='true'] { border-color: #9d174d; }
+    .err { font-size: 13px; color: #9d174d; }
+    .err:empty { display: none; }
+    .submit-btn {
+      color: #ffffff;
+      background-color: #0e7490;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    .submit-btn:hover:not(:disabled) { background-color: #0b5f76; transform: translateY(-2px); }
+    @media (prefers-reduced-motion: reduce) { .submit-btn:hover { transform: none; } }
+  `,
 })
 export class ContactSection {
   protected readonly site = SITE;
-  protected readonly consent = inject(ConsentService);
-  private readonly sanitizer = inject(DomSanitizer);
+  protected readonly packageOptions = PACKAGE_OPTIONS;
 
   private readonly botField = viewChild<ElementRef<HTMLInputElement>>('botField');
   protected readonly status = signal<SendStatus>('idle');
   private readonly submitted = signal(false);
 
-  protected readonly model = signal({ name: '', email: '', phone: '', message: '', consent: false });
+  protected readonly model = signal({ name: '', email: '', phone: '', package: 'unsure', message: '', consent: false });
   protected readonly contactForm = form(this.model, (p) => {
     required(p.name, { message: 'Add meg a neved.' });
     required(p.email, { message: 'Add meg az e-mail-címed.' });
@@ -160,11 +234,6 @@ export class ContactSection {
       value() ? undefined : { kind: 'consent', message: 'A küldéshez fogadd el az adatkezelési tájékoztatót.' },
     );
   });
-
-  /** The booking URL is a constant from site.ts, so trusting it is safe. */
-  protected readonly calUrl = computed(() =>
-    this.sanitizer.bypassSecurityTrustResourceUrl(`https://cal.com/${SITE.calLink}?embed=true&theme=auto`),
-  );
 
   /** Show an error only after the field was touched or the form submitted. */
   protected showError(field: typeof this.contactForm.name | typeof this.contactForm.consent): boolean {
@@ -182,7 +251,7 @@ export class ContactSection {
 
     await submit(this.contactForm, async () => {
       this.status.set('sending');
-      const { name, email, phone, message, consent } = this.model();
+      const { name, email, phone, package: pkg, message, consent } = this.model();
       try {
         const response = await fetch('/api/contact', {
           method: 'POST',
@@ -191,6 +260,7 @@ export class ContactSection {
             name,
             email,
             phone,
+            package: pkg,
             message,
             consent,
             // Humans never fill this; the server drops submissions where it has a value.

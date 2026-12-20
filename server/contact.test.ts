@@ -90,6 +90,17 @@ describe('contact handler', () => {
     expect(sent[1].text).not.toContain('Telefon:');
   });
 
+  it('adds the chosen package and rejects unknown values', async () => {
+    const { post, sent } = setup();
+    expect((await post({ ...valid, package: 'uzleti' })).status).toBe(200);
+    expect(sent[0].text).toContain('Csomag: Üzleti');
+    expect((await post({ ...valid, package: '' })).status).toBe(200);
+    expect(sent[1].text).not.toContain('Csomag:');
+    for (const bad of ['premium', 'toString', '__proto__']) {
+      expect((await post({ ...valid, package: bad })).status).toBe(400);
+    }
+  });
+
   it('rejects a phone that is not a number', async () => {
     const { post, send } = setup();
     for (const phone of ['hívj fel', '1234', '+36 30 123 4567\nBcc: x', '1'.repeat(31)]) {

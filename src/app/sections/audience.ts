@@ -17,7 +17,7 @@ import { Audience } from '../models/content';
   selector: 'app-audience',
   imports: [RevealDirective],
   template: `
-    <section class="overflow-hidden border-y border-line bg-surface">
+    <section class="border-y border-line bg-surface py-10 md:py-14">
       <div class="mx-auto flex max-w-page flex-col gap-8 px-gutter pt-section">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div class="flex flex-col gap-2">
@@ -40,7 +40,9 @@ import { Audience } from '../models/content';
         </div>
       </div>
 
-      <div class="marquee pt-8 pb-section" [class.paused]="paused()">
+      <!-- The row runs only inside the content width (max-w-page), with soft faded edges. -->
+      <div class="mx-auto max-w-page px-gutter pt-8 pb-section">
+      <div class="marquee overflow-hidden" [class.paused]="paused()">
         <div class="track">
           @for (copy of [0, 1]; track copy) {
             <ul class="m-0 flex list-none gap-5 p-0 pr-5" [attr.aria-hidden]="copy === 1 ? 'true' : null" [attr.aria-label]="copy === 0 ? 'Szakmák, akiknek weboldalt készítek' : null">
@@ -62,9 +64,14 @@ import { Audience } from '../models/content';
           }
         </div>
       </div>
+      </div>
     </section>
   `,
   styles: `
+    .marquee {
+      /* Fade the cards in and out at the two ends. */
+      mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+    }
     .track {
       display: flex;
       width: max-content;
@@ -82,12 +89,10 @@ import { Audience } from '../models/content';
     }
     /* No motion wanted: a normal wrapping grid, without the duplicate copy. */
     @media (prefers-reduced-motion: reduce) {
+      .marquee { mask-image: none; }
       .track {
         animation: none;
         width: auto;
-        max-width: var(--container-page);
-        margin-inline: auto;
-        padding-inline: var(--gutter, 1.5rem);
       }
       .track > ul { flex-wrap: wrap; padding-right: 0; }
       .track > ul[aria-hidden] { display: none; }

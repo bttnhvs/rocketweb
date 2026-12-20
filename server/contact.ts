@@ -4,7 +4,7 @@
  * Pure logic, no AWS imports: the handler gets a `send` function, so the tests run
  * without AWS (server/contact.test.ts). The Lambda entry point is server/lambda.ts.
  *
- * Request (JSON): { name, email, phone?, message, consent: true, botField: "" }
+ * Request (JSON): { name, email, phone?, package?, message, consent: true, botField: "" }
  * Response (JSON): { ok: true } or { ok: false, error: "invalid" | "forbidden" | "server" }
  */
 import { timingSafeEqual } from 'node:crypto';
@@ -56,6 +56,8 @@ const fail = (error: ApiError): ApiResult => json(STATUS[error], { ok: false, er
 const EMAIL = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
 /** Optional phone: digits, spaces, +, -, /, ( ). Loose on purpose – people write numbers many ways. */
 const PHONE = /^\+?[\d\s()\/-]{6,30}$/;
+/** Optional "which package" select: only these values, shown with these labels in the e-mail. */
+const PACKAGES: Record<string, string> = { unsure: 'Még nem tudom', start: 'Start', uzleti: 'Üzleti', pro: 'Pro' };
 
 /** Trimmed text with a length limit; line breaks only where allowed (no header injection in the subject). */
 export function cleanText(value: unknown, max: number, multiline = false): string | null {
@@ -101,6 +103,9 @@ export function makeContactHandler(deps: ContactDeps) {
     const rawPhone = typeof body['phone'] === 'string' ? body['phone'].trim() : '';
     const phone = rawPhone ? cleanText(rawPhone, 30) : '';
     if (phone === null || (phone && !PHONE.test(phone))) return fail('invalid');
+    // Package is optional too; anything outside the list is rejected.
+    const pkg = typeof body['package'] === 'string' ? body['package'] : '';
+    if (pkg && !Object.hasOwn(PACKAGES, pkg)) return fail('invalid');
     if (!name || !email || !EMAIL.test(email) || !message || body['consent'] !== true) return fail('invalid');
 
     try {
@@ -112,6 +117,7 @@ export function makeContactHandler(deps: ContactDeps) {
           `Név: ${name}`,
           `E-mail: ${email}`,
           ...(phone ? [`Telefon: ${phone}`] : []),
+          ...(pkg ? [`Csomag: ${PACKAGES[pkg]}`] : []),
           '',
           message,
           '',
