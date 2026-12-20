@@ -1,199 +1,223 @@
-import { Component } from '@angular/core';
-import { RevealDirective } from '../shared/reveal.directive';
+import { Component, computed, input } from '@angular/core';
+import { SITE } from '../core/site';
+
+const TEXT = {
+  hu: {
+    eyebrow: 'Weboldal készítés Budapest',
+    lead: 'Weboldal, ami',
+    accent: 'ügyfelet hoz.',
+    intro: 'Gyors, mobilbarát és a Google-ben is megtalálható oldalak kis- és középvállalkozásoknak. Fix ár, két hét alatt élesben.',
+    primary: { label: 'Foglalj konzultációt', href: '#kapcsolat' },
+    secondary: { label: 'Csomagok és árak', href: '#csomagok' },
+    call: 'Vagy hívj:',
+  },
+  en: {
+    eyebrow: 'Web design · Budapest',
+    lead: 'Websites that',
+    accent: 'bring in clients.',
+    intro: 'Fast, mobile-friendly websites that Google can find – for small businesses. Fixed price, live in two weeks, in English and Hungarian.',
+    primary: { label: 'Book a free call', href: '#contact' },
+    secondary: { label: 'Packages & prices', href: '#packages' },
+    call: 'Or call me:',
+  },
+};
 
 /**
- * Hero – text on the left, a laptop + phone mockup on the right (from the
- * "Letisztult" artboard). The mockup is decorative (aria-hidden).
+ * Hero – big centred headline on a dark "space" poster, with a rocket flying
+ * along a dotted path in the background. Same dark look in both themes.
+ * The whole background is decorative (aria-hidden).
  *
- * Animations (all in this component's styles, all off with prefers-reduced-motion
- * via the global rule in styles.css):
- *  - launch: the big rocket flies in from bottom-left, then `hover` floats it
- *  - flick:  the flame flickers (scaleY from its top edge)
- *  - puff:   smoke clouds rise and fade (each with its own --dx drift and delay)
- *  - twinkle: stars pulse
- *  - parallax: laptop and phone move up at different speeds while scrolling
- *    (CSS scroll-driven animation, only where `animation-timeline` is supported)
+ * Motion (all off with prefers-reduced-motion):
+ *  - rise:    headline, text and buttons fade up one after the other on load
+ *  - launch:  the rocket flies in along its path, then `float` keeps it drifting
+ *  - flick:   the flame flickers
+ *  - puff:    smoke clouds rise behind the rocket and fade
+ *  - march:   the dots of the flight path keep moving towards the rocket
+ *  - twinkle: stars pulse; the planet's ring slowly tilts (`orbit`)
  */
 @Component({
   selector: 'app-hero',
-  imports: [RevealDirective],
   template: `
-    <section id="top" class="mx-auto grid max-w-page items-center gap-16 px-gutter py-section md:grid-cols-2">
-      <div appReveal="left" class="flex flex-col gap-6">
-        <p class="m-0 text-sm font-semibold tracking-[0.08em] text-primary uppercase">Weboldal készítés Budapest</p>
-        <h1 class="m-0 text-[clamp(2.25rem,3.5vw,3.25rem)] font-bold">
-          Weboldal, ami <mark class="bg-blush/70 px-1 text-inherit">ügyfelet hoz</mark> a vállalkozásodnak.
-        </h1>
-        <p class="m-0 max-w-[520px] text-[19px] text-muted">
-          Gyors, mobilbarát és a Google-ben is megtalálható oldalak kis- és középvállalkozásoknak. Fix ár, két hét alatt élesben.
-        </p>
-        <div class="flex flex-wrap gap-3">
-          <a href="#kapcsolat" class="rounded-full btn-primary px-6 py-4 font-semibold no-underline">Foglalj konzultációt</a>
-          <a href="#csomagok" class="rounded-full btn-outline px-6 py-[15px] font-semibold no-underline">Csomagok és árak</a>
+    <section id="top" class="hero space-dots relative isolate overflow-hidden text-[#eaf4f5]">
+      <!-- Background scene -->
+      <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <!-- flight path: from the bottom left corner up to the rocket -->
+        <svg class="absolute inset-0 size-full" viewBox="0 0 1000 600" preserveAspectRatio="none">
+          <path class="path" d="M-20 620 C 260 560 520 470 700 330 S 900 120 905 95" fill="none" stroke="#3fd0c4"
+                stroke-width="2.5" stroke-dasharray="2 14" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+        </svg>
+
+        <!-- planet with a ring, bottom left -->
+        <div class="planet">
+          <span class="ring"></span>
         </div>
-        <p class="m-0 text-sm text-subtle">Vagy hívj: <a href="tel:+36000000000" class="font-semibold text-text">[TELEFONSZÁM]</a></p>
+
+        <!-- twinkling stars -->
+        @for (s of stars; track $index) {
+          <span class="star" [style.left]="s[0]" [style.top]="s[1]" [style.background]="s[2]" [style.animation-delay]="s[3]"></span>
+        }
+
+        <!-- the rocket with its smoke -->
+        <div class="rocket-wrap">
+          <span class="puff" style="--dx: -40px; --dy: 40px"></span>
+          <span class="puff" style="--dx: -60px; --dy: 20px; animation-delay: -1s"></span>
+          <span class="puff" style="--dx: -24px; --dy: 56px; animation-delay: -2s"></span>
+          <svg class="rocket" viewBox="0 0 120 210">
+            <g transform="rotate(38 60 105)">
+              <path class="flame" d="M44 150 Q60 212 76 150 Z" fill="#eaff00" />
+              <path class="flame inner" d="M51 150 Q60 188 69 150 Z" fill="#ff2ec4" />
+              <path d="M38 108 L12 162 L40 150 Z M82 108 L108 162 L80 150 Z" fill="#ff2ec4" />
+              <rect x="43" y="140" width="34" height="12" rx="3" fill="#9fb6bc" />
+              <path d="M60 8 C88 40 95 92 85 142 L35 142 C25 92 32 40 60 8 Z" fill="#ffffff" />
+              <circle cx="60" cy="72" r="15" fill="#0a1822" stroke="#ff2ec4" stroke-width="7" />
+              <path d="M38 120 H82" stroke="#d6e6e9" stroke-width="3" />
+            </g>
+          </svg>
+        </div>
       </div>
 
-      <!-- Mockup: laptop + phone with the animated rocket. Purely decorative. -->
-      <div class="relative h-[360px] sm:h-[440px]" aria-hidden="true">
-        <!-- Laptop / browser window -->
-        <div class="px-slow absolute inset-[0_60px_40px_0] overflow-hidden rounded-card border border-line bg-surface shadow-[0_24px_48px_-24px_rgba(11,42,51,0.25)]">
-          <div class="flex h-9 items-center gap-1.5 border-b border-line bg-soft px-3.5">
-            <span class="size-2.5 rounded-full bg-line-strong"></span>
-            <span class="size-2.5 rounded-full bg-line-strong"></span>
-            <span class="size-2.5 rounded-full bg-line-strong"></span>
-          </div>
-          <div class="relative h-[calc(100%-36px)] overflow-hidden bg-soft">
-            <!-- dotted flight path -->
-            <svg class="absolute inset-0 size-full" viewBox="0 0 500 360" preserveAspectRatio="none">
-              <path d="M30 350 C 120 300 180 240 240 175" fill="none" stroke="var(--primary)" stroke-width="3"
-                    stroke-dasharray="2 12" stroke-linecap="round" opacity=".5" />
-            </svg>
-            <!-- planets -->
-            <div class="absolute -right-[50px] -bottom-[50px] size-[170px] rounded-full border-2 border-berry bg-berry/10"></div>
-            <div class="absolute top-6 right-[30px] size-10 rounded-full border-2 border-primary bg-primary/15"></div>
-            <!-- stars -->
-            <span class="star bg-primary" style="left: 10%; top: 14%"></span>
-            <span class="star bg-berry" style="left: 36%; top: 8%; animation-delay: -0.8s"></span>
-            <span class="star bg-primary" style="left: 66%; top: 34%; animation-delay: -1.6s"></span>
-            <span class="star bg-berry" style="left: 16%; top: 50%; animation-delay: -0.4s"></span>
-            <!-- smoke -->
-            <span class="puff" style="--dx: -30px; left: 24%; width: 48px; height: 48px"></span>
-            <span class="puff" style="--dx: -10px; left: 31%; width: 38px; height: 38px; animation-delay: -1s"></span>
-            <span class="puff" style="--dx: -50px; left: 18%; width: 32px; height: 32px; animation-delay: -2s"></span>
-            <!-- the rocket -->
-            <svg class="big-rocket" viewBox="0 0 64 64">
-              <g transform="rotate(45 32 32)">
-                <path class="flame" d="M27 43 Q32 62 37 43 Z" fill="var(--blush)" />
-                <path d="M24 35 L16 46 L25 43 Z M40 35 L48 46 L39 43 Z" fill="var(--berry)" />
-                <path d="M32 8 C41 17 43 30 40 43 L24 43 C21 30 23 17 32 8 Z" fill="var(--primary)" />
-                <circle cx="32" cy="25" r="5" fill="var(--surface)" />
-                <path d="M26 38h12" stroke="var(--surface)" stroke-width="1.5" opacity=".6" />
-              </g>
-            </svg>
-          </div>
+      <!-- Content -->
+      <div class="mx-auto flex min-h-[inherit] max-w-[1100px] flex-col items-center justify-center gap-7 px-gutter py-20 text-center">
+        <p class="rise m-0 text-sm font-semibold tracking-[0.22em] text-[#3fd0c4] uppercase">{{ t().eyebrow }}</p>
+        <h1 class="rise m-0 font-display leading-[0.95] font-bold tracking-tight [animation-delay:0.1s]">
+          <span class="block text-[clamp(2.6rem,6.2vw,5.75rem)]">{{ t().lead }}</span>
+          <span class="block text-[clamp(3rem,7.6vw,7rem)] text-[#ff2ec4]">{{ t().accent }}</span>
+        </h1>
+        <p class="rise m-0 max-w-[640px] text-[clamp(1.05rem,1.4vw,1.25rem)] text-[#c5dadf] [animation-delay:0.2s]">{{ t().intro }}</p>
+        <div class="rise flex flex-wrap justify-center gap-3 [animation-delay:0.3s]">
+          <a [href]="t().primary.href" class="cta rounded-full px-7 py-4 font-semibold no-underline">{{ t().primary.label }} →</a>
+          <a [href]="t().secondary.href" class="rounded-full border-[1.5px] border-white/40 px-7 py-4 font-semibold text-white no-underline transition-colors hover:border-white hover:bg-white/10">
+            {{ t().secondary.label }}
+          </a>
         </div>
-
-        <!-- Phone -->
-        <div class="px-fast absolute right-0 bottom-0 h-[280px] w-[145px] rounded-[28px] bg-band p-2 shadow-[0_24px_48px_-20px_rgba(11,42,51,0.35)] sm:h-[330px] sm:w-[170px]">
-          <div class="flex size-full flex-col gap-2.5 overflow-hidden rounded-[22px] bg-bg px-3 py-3.5 text-left">
-            <div class="flex items-center justify-between">
-              <span class="flex items-center gap-1 font-display text-[11px] font-bold text-text">
-                <svg width="16" height="16" viewBox="0 0 64 64">
-                  <rect width="64" height="64" rx="16" fill="var(--primary)" />
-                  <g transform="rotate(45 32 32)"><path d="M32 8 C41 17 43 30 40 43 L24 43 C21 30 23 17 32 8 Z" fill="#fff" /></g>
-                </svg>
-                Rocket<span class="text-primary">Web</span>
-              </span>
-              <span class="flex flex-col gap-[3px]">
-                <span class="h-0.5 w-3.5 bg-text"></span><span class="h-0.5 w-3.5 bg-text"></span><span class="h-0.5 w-3.5 bg-text"></span>
-              </span>
-            </div>
-            <span class="font-display text-[15px] leading-[1.1] font-bold text-text sm:text-[17px]">
-              Weboldal, ami <span class="bg-blush/70 px-0.5">ügyfelet hoz</span>.
-            </span>
-            <span class="block h-[5px] w-[90%] rounded-[3px] bg-line-strong"></span>
-            <span class="block h-[5px] w-[70%] rounded-[3px] bg-line-strong"></span>
-            <span class="self-start rounded-full bg-primary px-2.5 py-1.5 text-[10px] font-semibold text-on-primary">Foglalj konzultációt</span>
-            <div class="relative grow overflow-hidden rounded-[14px] bg-soft">
-              <span class="star bg-berry" style="left: 14%; top: 18%; width: 5px; height: 5px"></span>
-              <span class="star bg-primary" style="left: 74%; top: 26%; width: 5px; height: 5px; animation-delay: -1s"></span>
-              <span class="puff" style="--dx: -12px; left: 26%; bottom: 10px; width: 22px; height: 22px"></span>
-              <span class="puff" style="--dx: -4px; left: 36%; bottom: 10px; width: 16px; height: 16px; animation-delay: -1.4s"></span>
-              <svg class="big-rocket small" viewBox="0 0 64 64">
-                <g transform="rotate(45 32 32)">
-                  <path class="flame" d="M27 43 Q32 62 37 43 Z" fill="var(--blush)" />
-                  <path d="M24 35 L16 46 L25 43 Z M40 35 L48 46 L39 43 Z" fill="var(--berry)" />
-                  <path d="M32 8 C41 17 43 30 40 43 L24 43 C21 30 23 17 32 8 Z" fill="var(--primary)" />
-                  <circle cx="32" cy="25" r="5" fill="var(--surface)" />
-                </g>
-              </svg>
-            </div>
-            <div class="flex gap-1.5">
-              <span class="h-[34px] flex-1 rounded-lg bg-primary/15"></span>
-              <span class="h-[34px] flex-1 rounded-lg bg-berry/10"></span>
-            </div>
-          </div>
-        </div>
+        <p class="rise m-0 text-sm text-[#9fb6bc] [animation-delay:0.4s]">
+          {{ t().call }} <a [href]="'tel:' + site.phone" class="font-semibold text-white">{{ site.phoneDisplay }}</a>
+        </p>
       </div>
     </section>
   `,
   styles: `
-    .big-rocket {
+    /* Fixed colours on purpose: the hero is a dark poster in both themes. */
+    .hero {
+      min-height: clamp(560px, calc(100svh - 81px), 820px);
+      background:
+        radial-gradient(ellipse 60% 50% at 85% 10%, rgb(63 208 196 / 0.16), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 10% 95%, rgb(255 46 196 / 0.12), transparent 70%),
+        #0a1822;
+      --dots-size: 620px 460px;
+    }
+    .cta {
+      color: #0a1822;
+      background: #39ff14;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .cta:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -8px rgb(57 255 20 / 0.55); }
+
+    .rise { animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+    .path { animation: march 1.6s linear infinite; opacity: 0.55; }
+
+    .planet {
       position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 170px;
-      height: 170px;
-      margin: -100px 0 0 -85px;
+      left: -70px;
+      bottom: -90px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: #0e4a5a;
+    }
+    .ring {
+      position: absolute;
+      left: -40px;
+      top: 104px;
+      width: 340px;
+      height: 54px;
+      border: 3px solid #ff2ec4;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: orbit 9s ease-in-out infinite alternate;
+    }
+    .star {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      animation: twinkle 2.6s ease-in-out infinite alternate;
+    }
+
+    .rocket-wrap {
+      position: absolute;
+      right: 6%;
+      top: 7%;
+      width: clamp(120px, 15vw, 230px);
+      aspect-ratio: 120 / 210;
       animation:
-        launch 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both,
-        hover 3s ease-in-out 1.4s infinite;
+        launch 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+        float 4s ease-in-out 1.6s infinite;
     }
-    .big-rocket.small {
-      width: 70px;
-      height: 70px;
-      margin: -42px 0 0 -35px;
-      animation-delay: 0.3s, 1.9s;
-    }
+    .rocket { display: block; width: 100%; height: 100%; overflow: visible; }
     .flame {
       transform-box: fill-box;
       transform-origin: 50% 0;
       animation: flick 0.12s ease-in-out infinite alternate;
     }
-    .star {
-      position: absolute;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      animation: twinkle 2.4s ease-in-out infinite alternate;
-    }
+    .flame.inner { animation-duration: 0.09s; }
     .puff {
       position: absolute;
-      bottom: 40px;
+      left: 10%;
+      bottom: 12%;
+      width: 34%;
+      aspect-ratio: 1;
       border-radius: 50%;
-      background: var(--surface);
+      background: #d6e6e9;
       opacity: 0;
       animation: puff 3s ease-out infinite;
     }
 
-    @keyframes launch {
-      from { transform: translate(-140px, 160px); opacity: 0; }
-      to { transform: none; opacity: 1; }
+    /* Below 1100px the centred text reaches the rocket: make it smaller and quieter. */
+    @media (max-width: 1100px) {
+      .rocket-wrap { opacity: 0.45; right: 3%; top: 4%; }
+      .planet { opacity: 0.6; }
     }
-    @keyframes hover {
-      50% { transform: translate(6px, -10px); }
-    }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+    @keyframes march { to { stroke-dashoffset: -32; } }
+    @keyframes launch { from { opacity: 0; transform: translate(-260px, 300px) scale(0.6); } }
+    @keyframes float { 50% { transform: translate(8px, -14px); } }
     @keyframes flick {
-      from { transform: scaleY(0.6); opacity: 0.6; }
-      to { transform: scaleY(1.25); opacity: 1; }
-    }
-    @keyframes twinkle {
-      to { opacity: 0.2; transform: scale(0.5); }
+      from { transform: scaleY(0.65); opacity: 0.7; }
+      to { transform: scaleY(1.2); opacity: 1; }
     }
     @keyframes puff {
-      0% { opacity: 0.9; transform: scale(0.3); }
-      100% { opacity: 0; transform: translate(var(--dx), -50px) scale(1.7); }
+      0% { opacity: 0.7; transform: scale(0.3); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.6); }
     }
-
-    /* Parallax on scroll – progressive enhancement, no JavaScript. */
-    @supports (animation-timeline: scroll()) {
-      .px-slow, .px-fast {
-        animation-timeline: scroll(root);
-        animation-range: 0 700px;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-      }
-      .px-slow { animation-name: px-slow; }
-      .px-fast { animation-name: px-fast; }
-      @keyframes px-slow { to { transform: translateY(-30px); } }
-      @keyframes px-fast { to { transform: translateY(-80px); } }
-    }
+    @keyframes twinkle { to { opacity: 0.15; transform: scale(0.5); } }
+    @keyframes orbit { to { transform: rotate(-10deg); } }
 
     @media (prefers-reduced-motion: reduce) {
-      .big-rocket, .flame, .star { animation: none; }
+      .rise, .path, .ring, .star, .rocket-wrap, .flame { animation: none; }
       .puff { display: none; }
     }
   `,
 })
-export class Hero {}
+export class Hero {
+  readonly lang = input<'hu' | 'en'>('hu');
+  protected readonly t = computed(() => TEXT[this.lang()]);
+  protected readonly site = SITE;
+
+  /** [left, top, colour, animation-delay] */
+  protected readonly stars: [string, string, string, string][] = [
+    ['8%', '14%', '#ffffff', '0s'],
+    ['22%', '30%', '#ff2ec4', '-0.6s'],
+    ['31%', '9%', '#eaff00', '-1.2s'],
+    ['48%', '6%', '#ffffff', '-1.8s'],
+    ['62%', '18%', '#39ff14', '-0.3s'],
+    ['74%', '62%', '#ffffff', '-0.9s'],
+    ['88%', '74%', '#ff2ec4', '-1.5s'],
+    ['93%', '48%', '#eaff00', '-2.1s'],
+    ['14%', '58%', '#39ff14', '-1s'],
+    ['40%', '88%', '#ffffff', '-0.4s'],
+    ['58%', '84%', '#eaff00', '-1.7s'],
+  ];
+}

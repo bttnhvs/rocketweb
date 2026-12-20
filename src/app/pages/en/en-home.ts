@@ -1,3 +1,4 @@
+import { Hero } from '../../sections/hero';
 import { Component, inject } from '@angular/core';
 import { SeoService, professionalServiceSchema } from '../../core/seo.service';
 import { PackagesSection } from '../../sections/packages';
@@ -11,22 +12,9 @@ import { EnContact } from './en-contact';
  */
 @Component({
   selector: 'app-en-home',
-  imports: [PackagesSection, EnContact],
+  imports: [Hero, PackagesSection, EnContact],
   template: `
-    <section class="mx-auto flex max-w-page flex-col gap-6 px-gutter py-section">
-      <p class="m-0 text-sm font-semibold tracking-[0.08em] text-primary uppercase">Web design · Budapest</p>
-      <h1 class="m-0 max-w-[820px] text-[clamp(2.25rem,3.5vw,3.25rem)] font-bold">
-        Websites that <mark class="bg-blush/70 px-1 text-inherit">bring in clients</mark> for small businesses.
-      </h1>
-      <p class="m-0 max-w-[640px] text-[19px] text-muted">
-        Fast, mobile-friendly websites that Google can find – built by a software developer with a digital design MSc from the UK and consulting
-        experience in Hungary and abroad. Fixed price, live in two weeks, in English and Hungarian.
-      </p>
-      <div class="flex flex-wrap gap-3">
-        <a href="#contact" class="rounded-full btn-primary px-6 py-4 font-semibold no-underline">Book a free call</a>
-        <a href="#packages" class="rounded-full btn-outline px-6 py-[15px] font-semibold no-underline">Packages &amp; prices</a>
-      </div>
-    </section>
+    <app-hero lang="en" />
 
     <div class="border-y border-line bg-surface"><app-packages lang="en" detailsLink /></div>
 
