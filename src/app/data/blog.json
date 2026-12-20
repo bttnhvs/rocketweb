@@ -39,5 +39,157 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "weboldalepito-vagy-webfejleszto",
+    "title": "Weboldalépítő vagy webfejlesztő – melyiket válaszd?",
+    "description": "Mikor elég egy kattintgatós weboldalépítő, és mikor éri meg szakemberre bízni az oldalt? Őszinte összehasonlítás kisvállalkozásoknak.",
+    "date": "2026-12-20",
+    "readingMinutes": 4,
+    "tag": "Döntés",
+    "cover": "design",
+    "intro": "Wix, Squarespace, ingyenes sablonok – sosem volt ilyen könnyű összerakni egy weboldalt. Akkor miért fizetne bárki fejlesztőnek? A válasz az, hogy mire kell az oldal.",
+    "sections": [
+      {
+        "heading": "Amikor a weboldalépítő jó választás",
+        "paragraphs": [
+          "Ha csak most indulsz, és először azt szeretnéd kipróbálni, van-e igény arra, amit kínálsz, egy egyszerű, magad rakta oldal teljesen rendben van. Gyorsan elkészül, és nem kell hozzá senki más.",
+          "Akkor is jó lehet, ha szeretsz vele bíbelődni, van rá időd, és nem baj, ha az oldalad hasonlít ezer másikra."
+        ]
+      },
+      {
+        "heading": "A rejtett költségek",
+        "paragraphs": [
+          "Az „ingyenes” csomagokban általában ott a szolgáltató reklámja és a saját domain helyett egy hosszú aldomain. A fizetős csomagok havidíja évek alatt szépen összeadódik.",
+          "A legnagyobb költség viszont a saját időd: a szövegek, a képek, a beállítások és a Google-höz szükséges finomhangolás órákat, napokat visznek el."
+        ]
+      },
+      {
+        "heading": "Amit egy szakember hozzátesz",
+        "paragraphs": [
+          "Egy fejlesztő nem csak „megcsinálja” az oldalt: végiggondolja, mit keres rajta a látogatód, és hogyan jut el a lehető leggyorsabban a hívásig vagy az ajánlatkérésig.",
+          "A sebesség, a mobilos megjelenés, az akadálymentesség és a keresőoptimalizálás alapjai ilyenkor nem utólagos foltozások, hanem az első perctől benne vannak."
+        ]
+      },
+      {
+        "heading": "Hogyan dönts?",
+        "paragraphs": [
+          "Tedd fel magadnak a kérdést: ügyfeleket szeretnék az oldaltól, vagy csak jelen akarok lenni az interneten? Ha az előbbi, akkor a weboldal befektetés, és érdemes úgy is kezelni.",
+          "Ha bizonytalan vagy, kérj egy ingyenes konzultációt – megmondom őszintén, ha nálad egy egyszerű megoldás is elég."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "google-terkep-helyi-talalatok",
+    "title": "Hogyan jelenj meg a Google térképen a helyi keresésekben?",
+    "description": "A „fodrász a közelben” típusú keresésekben a térképes találatok viszik a legtöbb ügyfelet. Mutatom, mit tehetsz, hogy köztük legyél.",
+    "date": "2026-12-20",
+    "readingMinutes": 5,
+    "tag": "Google",
+    "cover": "seo",
+    "intro": "Ha valaki rákeres, hogy „autószerelő Budapest” vagy „masszázs a közelben”, a Google először egy térképet és néhány vállalkozást mutat. Aki itt van, az kapja a hívások nagy részét.",
+    "sections": [
+      {
+        "heading": "Az alap: Google Cégprofil",
+        "paragraphs": [
+          "Az első lépés egy ingyenes Google Cégprofil (korábban Google My Business). Töltsd ki teljesen: pontos kategória, nyitvatartás, telefonszám, weboldal, szolgáltatások és jó minőségű fotók.",
+          "A félig kitöltött profil kevésbé valószínű, hogy megjelenik – a Google azokat a vállalkozásokat szereti mutatni, amelyekről sokat tud."
+        ]
+      },
+      {
+        "heading": "Mindenhol ugyanaz az adat",
+        "paragraphs": [
+          "A neved, a címed és a telefonszámod legyen betűre ugyanaz a weboldaladon, a Cégprofilban, a Facebookon és a cégkatalógusokban. Ha egyszer „utca”, máskor „u.” szerepel, az még nem baj, de az eltérő telefonszám vagy régi cím már összezavarja a Google-t."
+        ]
+      },
+      {
+        "heading": "Vélemények",
+        "paragraphs": [
+          "A valódi ügyfélvélemények az egyik legerősebb jelzés. Kérd meg az elégedett ügyfeleidet, hogy írjanak pár sort – egy rövid link üzenetben vagy egy QR-kód a pultnál sokat segít.",
+          "Válaszolj minden véleményre, a kritikusra is, nyugodtan és udvariasan. A leendő ügyfelek ezt is olvassák."
+        ]
+      },
+      {
+        "heading": "A weboldalad szerepe",
+        "paragraphs": [
+          "A Cégprofil a weboldaladra mutat, és a Google a weboldalad tartalmát is figyelembe veszi. Legyen rajta egyértelműen, mivel foglalkozol és hol: például egy külön aloldal a szolgáltatásodnak, a városod nevével.",
+          "A gyors, mobilon is jól használható oldal és a gépek számára is érthető cégadatok (strukturált adatok) tovább erősítik a helyi megjelenést."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "mi-keruljon-a-weboldalra",
+    "title": "Mi kerüljön egy kisvállalkozás weboldalára?",
+    "description": "A legfontosabb oldalak és elemek, amitől egy látogatóból ügyfél lesz – egy egyszerű ellenőrzőlistával.",
+    "date": "2026-12-20",
+    "readingMinutes": 4,
+    "tag": "Tartalom",
+    "cover": "mobile",
+    "intro": "Egy jó weboldal nem attól jó, hogy sok minden van rajta, hanem attól, hogy a látogató pár másodperc alatt megtalálja, amit keres – és tudja, mi a következő lépés.",
+    "sections": [
+      {
+        "heading": "Az első képernyő",
+        "paragraphs": [
+          "Ami betöltéskor látszik, annak három kérdésre kell válaszolnia: mivel foglalkozol, kinek segítesz, és hogyan lehet veled kapcsolatba lépni. Egy jól látható gomb („Foglalj időpontot”, „Kérj ajánlatot”) többet ér egy szép, de semmitmondó szlogennél."
+        ]
+      },
+      {
+        "heading": "Az oldalak, amelyek szinte mindig kellenek",
+        "paragraphs": [
+          "Szolgáltatások vagy termékek, árak (vagy legalább egy kiinduló ár), rólad szóló bemutatkozás, referenciák vagy munkák, és egy kapcsolat oldal térképpel, elérhetőségekkel.",
+          "A jogi oldalak – impresszum és adatkezelési tájékoztató – nem látványosak, de kötelezőek, és a bizalmat is erősítik."
+        ]
+      },
+      {
+        "heading": "Ami bizalmat épít",
+        "paragraphs": [
+          "Valódi fotók rólad és a munkáidról, valódi ügyfélvélemények, egyértelmű árak és egy elérhető telefonszám. Az emberek emberekkel szeretnek dolgozni, nem logókkal."
+        ]
+      },
+      {
+        "heading": "Mobilon is",
+        "paragraphs": [
+          "A látogatók többsége telefonról érkezik. Nézd meg az oldaladat a saját mobilodon: olvasható a szöveg, könnyű megnyomni a gombokat, gyorsan betölt? Ha bármelyikre nem a válasz, ott érdemes kezdeni."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "weboldal-megujitas-google-helyezes",
+    "title": "Régi weboldal megújítása úgy, hogy a Google-helyezésed megmaradjon",
+    "description": "Új dizájn, régi ügyfelek: mire figyelj, amikor lecseréled a régi honlapot, hogy ne essél vissza a keresőben.",
+    "date": "2026-12-20",
+    "readingMinutes": 4,
+    "tag": "Google",
+    "cover": "seo",
+    "intro": "Egy elavult oldal lecserélése sokszor a legjobb döntés – de ha rosszul csinálod, a Google-ben hónapokig tartó visszaesés lehet az ára. Néhány egyszerű lépéssel ez elkerülhető.",
+    "sections": [
+      {
+        "heading": "Először: leltár",
+        "paragraphs": [
+          "Mielőtt bármit törölnél, nézd meg, mely oldalaid hozzák a látogatókat. Ezt a Google Search Console mutatja meg a legjobban. Ezek az oldalak – vagy az új megfelelőjük – mindenképp maradjanak meg."
+        ]
+      },
+      {
+        "heading": "Átirányítások",
+        "paragraphs": [
+          "Ha egy oldal címe (URL-je) megváltozik, a régi címről állíts be állandó, úgynevezett 301-es átirányítást az újra. Így a régi linkek, a könyvjelzők és a Google által már ismert címek sem futnak hibára, és a helyezés nagy része átöröklődik."
+        ]
+      },
+      {
+        "heading": "Ne felejtsd el az apróságokat",
+        "paragraphs": [
+          "A domain és az e-mail beállításait csak óvatosan módosítsd, nehogy a leveleid elakadjanak. Az oldal címei és leírásai (amit a Google a találatokban mutat) kerüljenek át az új oldalra is, lehetőleg javítva."
+        ]
+      },
+      {
+        "heading": "Indulás után",
+        "paragraphs": [
+          "Az átállás utáni hetekben figyeld a Search Console-t: jelentkeznek-e hibás oldalak, hogyan alakulnak a megjelenések. Egy kisebb ingadozás természetes, és jól megcsinált költözésnél hamar helyreáll."
+        ]
+      }
+    ]
   }
 ]
