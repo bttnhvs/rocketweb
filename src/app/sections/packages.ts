@@ -148,20 +148,25 @@ const TERMS: Record<BillingMode, string[]> = {
     /* Fixed colours (not theme tokens): the card is dark in both themes. */
     .space-card {
       color: #ffffff;
-      /* Solid deep-space colour (no gradient) with small scattered stars on top. */
+      /* Solid deep-space colour (no gradient) with tiny coloured dots (pink, teal, yellow, red, white). */
       background-color: #0a1822;
       background-image:
-        radial-gradient(2px 2px at 12% 18%, #ffffffcc 40%, transparent 60%),
-        radial-gradient(1.5px 1.5px at 70% 10%, #ffffffa6 40%, transparent 60%),
-        radial-gradient(2px 2px at 90% 44%, #f4b6cc 40%, transparent 60%),
-        radial-gradient(1.5px 1.5px at 30% 40%, #ffffff8c 40%, transparent 60%),
-        radial-gradient(2px 2px at 58% 30%, #ffffffb3 40%, transparent 60%),
-        radial-gradient(1.5px 1.5px at 6% 58%, #ffffff99 40%, transparent 60%),
-        radial-gradient(2px 2px at 76% 62%, #f87171cc 40%, transparent 60%),
-        radial-gradient(1.5px 1.5px at 40% 70%, #ffffffa6 40%, transparent 60%),
-        radial-gradient(2px 2px at 92% 80%, #ffffffb3 40%, transparent 60%),
-        radial-gradient(1.5px 1.5px at 10% 88%, #ffffff99 40%, transparent 60%),
-        radial-gradient(2px 2px at 52% 96%, #ffffffa6 40%, transparent 60%);
+        radial-gradient(2.5px 2.5px at 12% 16%, #f4b6cc 40%, transparent 60%),
+        radial-gradient(2px 2px at 34% 8%, #ffffffcc 40%, transparent 60%),
+        radial-gradient(2.5px 2.5px at 70% 12%, #7fd6df 40%, transparent 60%),
+        radial-gradient(2px 2px at 90% 30%, #facc15 40%, transparent 60%),
+        radial-gradient(2.5px 2.5px at 24% 34%, #f87171 40%, transparent 60%),
+        radial-gradient(2px 2px at 56% 26%, #ffffffb3 40%, transparent 60%),
+        radial-gradient(2.5px 2.5px at 82% 48%, #f4b6cc 40%, transparent 60%),
+        radial-gradient(2px 2px at 6% 52%, #7fd6df 40%, transparent 60%),
+        radial-gradient(2.5px 2.5px at 46% 50%, #facc15cc 40%, transparent 60%),
+        radial-gradient(2px 2px at 94% 64%, #ffffffb3 40%, transparent 60%),
+        radial-gradient(2.5px 2.5px at 66% 66%, #f87171 40%, transparent 60%),
+        radial-gradient(2px 2px at 18% 72%, #ffffffa6 40%, transparent 60%),
+        radial-gradient(2.5px 2.5px at 38% 84%, #7fd6df 40%, transparent 60%),
+        radial-gradient(2px 2px at 86% 86%, #f4b6cc 40%, transparent 60%),
+        radial-gradient(2.5px 2.5px at 8% 94%, #facc15 40%, transparent 60%),
+        radial-gradient(2px 2px at 60% 96%, #ffffffb3 40%, transparent 60%);
       border: 1px solid #2aa3b3;
       box-shadow: 0 24px 60px -24px #14b8c680;
     }
