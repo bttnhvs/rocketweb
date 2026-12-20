@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { ViewportScroller } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { SiteHeader } from './sections/site-header';
 import { SiteFooter } from './sections/site-footer';
@@ -19,4 +20,10 @@ import { CookieBanner } from './shared/cookie-banner';
     <app-cookie-banner />
   `,
 })
-export class App {}
+export class App {
+  constructor() {
+    // The router scrolls to #anchors itself (anchorScrolling) and ignores CSS
+    // scroll-padding, so tell it to leave room for the sticky header (+8px air).
+    inject(ViewportScroller).setOffset(() => [0, (document.querySelector('header')?.offsetHeight ?? 0) + 8]);
+  }
+}

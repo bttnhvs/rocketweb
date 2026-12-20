@@ -10,7 +10,7 @@ import { RevealDirective } from '../shared/reveal.directive';
   selector: 'app-about',
   imports: [NgOptimizedImage, RevealDirective],
   template: `
-    <section class="border-y border-line bg-surface">
+    <section id="rolam" class="border-y border-line bg-surface">
       <div class="mx-auto grid max-w-page items-stretch gap-16 px-gutter py-section md:grid-cols-[auto_1fr]">
         <!-- From md up the photo is taken out of the flow (absolute), so the row height comes
              from the text and the photo fills exactly that height (object-cover). -->
