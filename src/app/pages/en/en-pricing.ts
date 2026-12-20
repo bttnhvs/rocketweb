@@ -11,7 +11,7 @@ import { SeoService } from '../../core/seo.service';
   template: `
     <app-page-intro
       eyebrow="Pricing"
-      title="Website prices"
+      title="Packages"
       intro="Three packages at a fixed price – pay monthly or once, with no hidden costs."
     />
     <div class="bg-soft"><app-packages lang="en" /></div>

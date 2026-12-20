@@ -46,7 +46,7 @@ const BILLING_MODES = [
   template: `
     <app-page-intro
       eyebrow="Árak"
-      title="Weboldal készítés árak"
+      title="Csomagok"
       intro="Három csomag, fix áron – havidíjjal vagy egyszeri díjjal, rejtett költség nélkül."
     />
     <div class="bg-soft"><app-packages /></div>
