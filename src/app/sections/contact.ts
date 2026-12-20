@@ -25,7 +25,7 @@ type SendStatus = 'idle' | 'sending' | 'sent' | 'error';
   template: `
     <section id="kapcsolat" class="border-t border-line bg-soft">
       <div class="mx-auto grid max-w-page gap-12 px-gutter py-section md:grid-cols-2">
-        <div appReveal="left" class="flex flex-col gap-4">
+        <div appReveal="left" class="flex flex-col gap-3">
           <h2 class="m-0 text-4xl">Beszéljünk a weboldaladról</h2>
           <p class="m-0 text-muted">
             Írj üzenetet, vagy foglalj egy ingyenes online konzultációt. Egy munkanapon belül válaszolok.
@@ -42,34 +42,43 @@ type SendStatus = 'idle' | 'sending' | 'sent' | 'error';
               <p class="hidden">
                 <label>Ezt hagyd üresen: <input #botField tabindex="-1" autocomplete="off" /></label>
               </p>
-              <!-- Name + e-mail side by side from sm up: keeps the form short on laptop screens. -->
+              <!-- Name, e-mail, phone in two columns from sm up: keeps the form short on laptop screens.
+                   Placeholders are examples only (the labels stay visible, so they are not the only hint). -->
               <div class="grid gap-3 sm:grid-cols-2">
-                <div class="flex flex-col gap-1.5">
+                <div class="flex flex-col gap-1">
                   <label for="cf-name" class="font-semibold">Neved</label>
-                  <input id="cf-name" autocomplete="name" [formField]="contactForm.name"
+                  <input id="cf-name" autocomplete="name" placeholder="pl. Kovács Anna" [formField]="contactForm.name"
                          [attr.aria-invalid]="showError(contactForm.name)" aria-describedby="cf-name-err"
-                         class="rounded-[10px] border border-line-strong bg-surface px-4 py-2.5" />
+                         class="rounded-[10px] border border-line-strong bg-surface px-4 py-2.5 placeholder:text-subtle/80" />
                   <span id="cf-name-err" class="text-sm text-berry empty:hidden">{{ errorText(contactForm.name) }}</span>
                 </div>
 
-                <div class="flex flex-col gap-1.5">
+                <div class="flex flex-col gap-1">
                   <label for="cf-email" class="font-semibold">E-mail-címed</label>
-                  <input id="cf-email" type="email" autocomplete="email" [formField]="contactForm.email"
+                  <input id="cf-email" type="email" autocomplete="email" placeholder="pl. anna@example.com" [formField]="contactForm.email"
                          [attr.aria-invalid]="showError(contactForm.email)" aria-describedby="cf-email-err"
-                         class="rounded-[10px] border border-line-strong bg-surface px-4 py-2.5" />
+                         class="rounded-[10px] border border-line-strong bg-surface px-4 py-2.5 placeholder:text-subtle/80" />
                   <span id="cf-email-err" class="text-sm text-berry empty:hidden">{{ errorText(contactForm.email) }}</span>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <label for="cf-phone" class="font-semibold">Telefon <span class="font-normal text-subtle">(nem kötelező)</span></label>
+                  <input id="cf-phone" type="tel" autocomplete="tel" placeholder="pl. +36 30 123 4567" [formField]="contactForm.phone"
+                         [attr.aria-invalid]="showError(contactForm.phone)" aria-describedby="cf-phone-err"
+                         class="rounded-[10px] border border-line-strong bg-surface px-4 py-2.5 placeholder:text-subtle/80" />
+                  <span id="cf-phone-err" class="text-sm text-berry empty:hidden">{{ errorText(contactForm.phone) }}</span>
                 </div>
               </div>
 
-              <div class="flex flex-col gap-1.5">
+              <div class="flex flex-col gap-1">
                 <label for="cf-message" class="font-semibold">Miben segíthetek?</label>
-                <textarea id="cf-message" rows="3" [formField]="contactForm.message"
+                <textarea id="cf-message" rows="2" placeholder="pl. Fodrászszalonomnak szeretnék egy oldalt online időpontfoglalással. Mennyi idő alatt készül el?" [formField]="contactForm.message"
                           [attr.aria-invalid]="showError(contactForm.message)" aria-describedby="cf-message-err"
-                          class="rounded-[10px] border border-line-strong bg-surface px-4 py-2.5"></textarea>
+                          class="rounded-[10px] border border-line-strong bg-surface px-4 py-2.5 placeholder:text-subtle/80 field-sizing-content min-h-[4.75rem] max-h-64"></textarea>
                 <span id="cf-message-err" class="text-sm text-berry empty:hidden">{{ errorText(contactForm.message) }}</span>
               </div>
 
-              <div class="flex flex-col gap-1.5">
+              <div class="flex flex-col gap-1">
                 <label class="flex items-start gap-3 text-sm">
                   <input type="checkbox" [formField]="contactForm.consent"
                          [attr.aria-invalid]="showError(contactForm.consent)" aria-describedby="cf-consent-err"
@@ -89,7 +98,7 @@ type SendStatus = 'idle' | 'sending' | 'sent' | 'error';
               }
 
               <button type="submit" [disabled]="status() === 'sending'"
-                      class="self-start rounded-full btn-primary px-6 py-3.5 font-semibold disabled:opacity-60">
+                      class="self-start rounded-full btn-primary px-6 py-3 font-semibold disabled:opacity-60">
                 {{ status() === 'sending' ? 'Küldés…' : 'Üzenet küldése' }}
               </button>
             </form>
@@ -130,11 +139,17 @@ export class ContactSection {
   protected readonly status = signal<SendStatus>('idle');
   private readonly submitted = signal(false);
 
-  protected readonly model = signal({ name: '', email: '', message: '', consent: false });
+  protected readonly model = signal({ name: '', email: '', phone: '', message: '', consent: false });
   protected readonly contactForm = form(this.model, (p) => {
     required(p.name, { message: 'Add meg a neved.' });
     required(p.email, { message: 'Add meg az e-mail-címed.' });
     email(p.email, { message: 'Ez nem tűnik érvényes e-mail-címnek.' });
+    // Optional – only checked when filled in (same rule as server/contact.ts).
+    validate(p.phone, ({ value }) =>
+      !value().trim() || /^\+?[\d\s()\/-]{6,30}$/.test(value().trim())
+        ? undefined
+        : { kind: 'phone', message: 'Ez nem tűnik telefonszámnak.' },
+    );
     required(p.message, { message: 'Írd meg röviden, miben segíthetek.' });
     validate(p.consent, ({ value }) =>
       value() ? undefined : { kind: 'consent', message: 'A küldéshez fogadd el az adatkezelési tájékoztatót.' },
@@ -162,7 +177,7 @@ export class ContactSection {
 
     await submit(this.contactForm, async () => {
       this.status.set('sending');
-      const { name, email, message, consent } = this.model();
+      const { name, email, phone, message, consent } = this.model();
       try {
         const response = await fetch('/api/contact', {
           method: 'POST',
@@ -170,6 +185,7 @@ export class ContactSection {
           body: JSON.stringify({
             name,
             email,
+            phone,
             message,
             consent,
             // Humans never fill this; the server drops submissions where it has a value.

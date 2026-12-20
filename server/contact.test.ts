@@ -81,4 +81,20 @@ describe('contact handler', () => {
     expect(error.mock.calls[0][0]).not.toContain('anna@');
     error.mockRestore();
   });
+
+  it('adds an optional phone number to the e-mail', async () => {
+    const { post, sent } = setup();
+    expect((await post({ ...valid, phone: '+36 30 123 4567' })).status).toBe(200);
+    expect(sent[0].text).toContain('Telefon: +36 30 123 4567');
+    expect((await post({ ...valid, phone: '' })).status).toBe(200);
+    expect(sent[1].text).not.toContain('Telefon:');
+  });
+
+  it('rejects a phone that is not a number', async () => {
+    const { post, send } = setup();
+    for (const phone of ['hívj fel', '1234', '+36 30 123 4567\nBcc: x', '1'.repeat(31)]) {
+      expect((await post({ ...valid, phone })).status).toBe(400);
+    }
+    expect(send).not.toHaveBeenCalled();
+  });
 });

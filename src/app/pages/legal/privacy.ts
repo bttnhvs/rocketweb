@@ -25,7 +25,7 @@ import { SITE } from '../../core/site';
       <h2>2. Milyen adatokat, milyen célból kezelek?</h2>
       <h3>Kapcsolatfelvételi űrlap</h3>
       <ul>
-        <li><strong>Adatok:</strong> név, e-mail-cím, az üzenet tartalma.</li>
+        <li><strong>Adatok:</strong> név, e-mail-cím, telefonszám (ha megadod), az üzenet tartalma.</li>
         <li><strong>Cél:</strong> a megkeresésed megválaszolása, ajánlatadás.</li>
         <li><strong>Jogalap:</strong> a hozzájárulásod (GDPR 6. cikk (1) a)), amit az űrlap jelölőnégyzetével adsz meg.</li>
         <li>
