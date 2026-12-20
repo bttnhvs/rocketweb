@@ -15,7 +15,7 @@ import { Work } from '../models/content';
   selector: 'app-works',
   imports: [NgOptimizedImage, RevealDirective],
   template: `
-    <section id="munkaim" class="bg-band text-[#eaf4f5]">
+    <section id="munkaim" class="space-dots bg-band text-[#eaf4f5] [--dots-size:560px_420px]">
       <div class="mx-auto flex max-w-page flex-col gap-10 px-gutter py-section">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <h2 appReveal class="m-0 text-4xl">Munkáim<span class="text-blush">.</span></h2>

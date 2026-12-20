@@ -64,7 +64,7 @@ const TERMS: Record<BillingMode, string[]> = {
           <article
             appReveal
             class="relative flex flex-col gap-4 overflow-hidden rounded-card p-8"
-            [class]="p.featured ? 'space-card' : 'border border-line bg-surface'"
+            [class]="p.featured ? 'space-card space-dots' : 'border border-line bg-surface'"
             [attr.aria-label]="p.name + ' csomag'"
           >
             @if (p.featured) {
@@ -148,25 +148,8 @@ const TERMS: Record<BillingMode, string[]> = {
     /* Fixed colours (not theme tokens): the card is dark in both themes. */
     .space-card {
       color: #ffffff;
-      /* Solid deep-space colour (no gradient) with tiny coloured dots (pink, teal, yellow, red, neon green, white). */
+      /* Solid deep-space colour (no gradient); the dots come from the space-dots utility. */
       background-color: #0a1822;
-      background-image:
-        radial-gradient(2.5px 2.5px at 12% 16%, #f4b6cc 40%, transparent 60%),
-        radial-gradient(2.5px 2.5px at 34% 8%, #39ff14 40%, transparent 60%),
-        radial-gradient(2.5px 2.5px at 70% 12%, #7fd6df 40%, transparent 60%),
-        radial-gradient(2px 2px at 90% 30%, #facc15 40%, transparent 60%),
-        radial-gradient(2.5px 2.5px at 24% 34%, #f87171 40%, transparent 60%),
-        radial-gradient(2.5px 2.5px at 56% 26%, #39ff14 40%, transparent 60%),
-        radial-gradient(2.5px 2.5px at 82% 48%, #f4b6cc 40%, transparent 60%),
-        radial-gradient(2px 2px at 6% 52%, #7fd6df 40%, transparent 60%),
-        radial-gradient(2.5px 2.5px at 46% 50%, #facc15cc 40%, transparent 60%),
-        radial-gradient(2px 2px at 94% 64%, #ffffffb3 40%, transparent 60%),
-        radial-gradient(2.5px 2.5px at 66% 66%, #f87171 40%, transparent 60%),
-        radial-gradient(2.5px 2.5px at 18% 72%, #39ff14 40%, transparent 60%),
-        radial-gradient(2.5px 2.5px at 38% 84%, #7fd6df 40%, transparent 60%),
-        radial-gradient(2px 2px at 86% 86%, #f4b6cc 40%, transparent 60%),
-        radial-gradient(2.5px 2.5px at 8% 94%, #facc15 40%, transparent 60%),
-        radial-gradient(2.5px 2.5px at 60% 96%, #39ff14 40%, transparent 60%);
       border: 1px solid #2aa3b3;
       box-shadow: 0 24px 60px -24px #14b8c680;
     }

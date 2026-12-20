@@ -11,8 +11,10 @@ import { RevealDirective } from '../shared/reveal.directive';
   imports: [NgOptimizedImage, RevealDirective],
   template: `
     <section class="border-y border-line bg-surface">
-      <div class="mx-auto grid max-w-page items-center gap-16 px-gutter py-section md:grid-cols-2">
-        <div appReveal="left" class="relative w-full max-w-[420px] justify-self-center md:justify-self-start">
+      <div class="mx-auto grid max-w-page items-stretch gap-16 px-gutter py-section md:grid-cols-[auto_1fr]">
+        <!-- From md up the photo is taken out of the flow (absolute), so the row height comes
+             from the text and the photo fills exactly that height (object-cover). -->
+        <div appReveal="left" class="relative w-full max-w-[420px] justify-self-center md:aspect-[4/5] md:w-auto md:justify-self-start">
           <!-- Decorative backdrop, offset behind the photo. -->
           <div
             class="absolute inset-0 translate-x-4 translate-y-4 rounded-card bg-gradient-to-br from-primary/25 to-berry/25"
@@ -23,10 +25,10 @@ import { RevealDirective } from '../shared/reveal.directive';
             width="800"
             height="1000"
             alt="Bettina, webfejlesztő"
-            class="relative h-auto w-full rounded-card border border-line object-cover"
+            class="relative block h-auto w-full rounded-card border border-line object-cover object-[50%_20%] md:absolute md:inset-0 md:h-full"
           />
         </div>
-        <div appReveal="right" class="flex flex-col gap-5">
+        <div appReveal="right" class="flex max-w-[620px] flex-col justify-center gap-5">
           <h2 class="m-0 text-4xl">Szia, Bettina vagyok.</h2>
           <p class="m-0 text-muted">
             Szoftverfejlesztő vagyok, nemzetközi tapasztalattal: Angliában és itthon is nagy cégek webes alkalmazásain
