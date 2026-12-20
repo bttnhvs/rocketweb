@@ -1,16 +1,23 @@
 import { Routes } from '@angular/router';
 import audience from './data/audience.json';
+import blog from './data/blog.json';
 
 /**
  * Every route is lazy-loaded and prerendered to its own static HTML file
  * (app.routes.server.ts), so each page has its own title, description and H1.
- * Trade sub-pages are generated from audience.json – a new trade there = a new page.
+ * Trade sub-pages and blog posts are generated from audience.json / blog.json – a new entry = a new page.
  */
 export const routes: Routes = [
   { path: '', loadComponent: () => import('./pages/home/home').then((m) => m.Home) },
   { path: 'arak', loadComponent: () => import('./pages/pricing/pricing').then((m) => m.Pricing) },
   { path: 'munkaim', loadComponent: () => import('./pages/works/works-page').then((m) => m.WorksPage) },
   { path: 'rolam', loadComponent: () => import('./pages/about/about-page').then((m) => m.AboutPage) },
+  { path: 'blog', loadComponent: () => import('./pages/blog/blog-list').then((m) => m.BlogList) },
+  ...blog.map((p) => ({
+    path: 'blog/' + p.slug,
+    data: { slug: p.slug },
+    loadComponent: () => import('./pages/blog/blog-post').then((m) => m.BlogPostPage),
+  })),
   ...audience.map((a) => ({
     path: a.slug,
     data: { slug: a.slug },

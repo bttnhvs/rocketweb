@@ -8,3 +8,8 @@
 export function formatHuf(value: number): string {
   return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' Ft';
 }
+
+/** "2026-12-20" → "2026. december 20." (no Angular locale data needed). */
+export function formatHuDate(iso: string): string {
+  return new Intl.DateTimeFormat('hu-HU', { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(iso));
+}

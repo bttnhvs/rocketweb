@@ -7,6 +7,7 @@ const SITE_URL = 'https://rocketweb.hu';
 const root = new URL('../', import.meta.url);
 
 const audience = JSON.parse(await readFile(new URL('src/app/data/audience.json', root), 'utf8'));
+const blog = JSON.parse(await readFile(new URL('src/app/data/blog.json', root), 'utf8'));
 const today = new Date().toISOString().slice(0, 10);
 
 const pages = [
@@ -14,6 +15,8 @@ const pages = [
   { path: '/arak', priority: '0.9' },
   { path: '/munkaim', priority: '0.8' },
   { path: '/rolam', priority: '0.7' },
+  { path: '/blog', priority: '0.7' },
+  ...blog.map((p) => ({ path: `/blog/${p.slug}`, priority: '0.6' })),
   ...audience.map((a) => ({ path: `/${a.slug}`, priority: '0.8' })),
   { path: '/en', priority: '0.6', alternates: { hu: '/', en: '/en' } },
   { path: '/adatkezeles', priority: '0.2' },

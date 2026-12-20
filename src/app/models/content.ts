@@ -76,3 +76,17 @@ export interface ComparisonGroup {
   title: string;
   rows: ComparisonRow[];
 }
+
+/** A blog post (src/app/data/blog.json). Plain structured text, no HTML. */
+export interface BlogPost {
+  slug: string;
+  title: string;
+  /** Meta description and the card text on /blog. */
+  description: string;
+  /** ISO date, e.g. "2026-12-20". */
+  date: string;
+  readingMinutes: number;
+  tag: string;
+  intro: string;
+  sections: { heading: string; paragraphs: string[] }[];
+}

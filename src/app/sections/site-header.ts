@@ -123,6 +123,7 @@ const HU = {
     { href: '/arak', label: 'Árak' },
     { href: '/munkaim', label: 'Referenciák' },
     { href: '/rolam', label: 'Rólam' },
+    { href: '/blog', label: 'Blog' },
     { href: '/#kapcsolat', label: 'Kapcsolat' },
   ],
   cta: { href: '/#kapcsolat', label: 'Ingyenes konzultáció' },

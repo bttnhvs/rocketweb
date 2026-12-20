@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "mennyibe-kerul-egy-weboldal",
+    "title": "Mennyibe kerül egy weboldal kisvállalkozásnak?",
+    "description": "Mitől függ egy weboldal ára, mi van benne a havidíjban, és mikor éri meg az egyszeri díj? Konkrét árakkal, rejtett költségek nélkül.",
+    "date": "2026-12-20",
+    "readingMinutes": 4,
+    "tag": "Árak",
+    "intro": "Ez az egyik első kérdés, amit kapok – és jogos. Ebben a cikkben megmutatom, mitől függ egy weboldal ára, mi van benne a díjban, és hogyan dönts a havidíj és az egyszeri fizetés között.",
+    "sections": [
+      {
+        "heading": "Mitől függ az ár?",
+        "paragraphs": [
+          "Egy weboldal árát leginkább három dolog határozza meg: hány oldalból áll, milyen funkciók kellenek bele (például online időpontfoglalás vagy kétnyelvűség), és mennyi egyedi tervezést igényel.",
+          "Egy egyoldalas bemutatkozó oldal gyorsan elkészül. Egy több aloldalas, szakmai aloldalakkal és foglalással felszerelt oldal több munka – de sokkal több ügyfelet is hoz."
+        ]
+      },
+      {
+        "heading": "Konkrét árak",
+        "paragraphs": [
+          "Nálam három csomag közül választhatsz, fix áron. A Start csomag 6 900 Ft havonta vagy egyszeri 59 000 Ft: egyoldalas, mobilbarát oldal kapcsolatűrlappal, ha most indulsz.",
+          "Az Üzleti csomag 11 900 Ft havonta vagy egyszeri 89 000 Ft: 3–6 aloldal, szakmai aloldalak helyi SEO-val, Google Cégprofil és online időpontfoglalás. A legtöbb vállalkozásnak ezt ajánlom.",
+          "A Pro csomag 18 900 Ft havonta vagy egyszeri 139 000 Ft: akár 15 aloldal, kétnyelvű oldal, és a szövegeket, képeket saját magad is cserélheted."
+        ]
+      },
+      {
+        "heading": "Havidíj vagy egyszeri díj?",
+        "paragraphs": [
+          "Havidíjjal 0 Ft induló költséggel kezdhetsz. Benne van a tárhely, az SSL, a mentés és havonta egy kis módosítási keret is, 24 hónap után pedig az oldal végleg a tiéd.",
+          "Egyszeri díjnál egyben fizetsz, és az oldal azonnal a tiéd. Ilyenkor a tárhelyért, az SSL-ért és a frissítésekért évi 19 000 Ft üzemeltetési díj jár."
+        ]
+      },
+      {
+        "heading": "Mire figyelj, ha árajánlatot kérsz?",
+        "paragraphs": [
+          "Kérdezd meg, mi van benne az árban: tárhely, domain, SSL, mentés, módosítások. Egy olcsó ajánlat könnyen drága lesz, ha utólag mindenért külön kell fizetni.",
+          "Nézd meg azt is, hogy az oldal mobilon gyors-e, és megtalálja-e a Google. Egy weboldal akkor éri meg az árát, ha ügyfeleket hoz."
+        ]
+      }
+    ]
+  }
+]
