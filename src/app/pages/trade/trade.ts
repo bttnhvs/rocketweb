@@ -1,3 +1,4 @@
+import { PageIntro } from '../../shared/page-intro';
 import { Component, OnInit, computed, inject, input } from '@angular/core';
 import { formatHuf } from '../../shared/format';
 import { ProcessSection } from '../../sections/process';
@@ -17,17 +18,14 @@ const PACKAGES = packages as Package[];
  */
 @Component({
   selector: 'app-trade',
-  imports: [ProcessSection, ContactSection],
+  imports: [PageIntro, ProcessSection, ContactSection],
   template: `
-    <section class="mx-auto flex max-w-page flex-col gap-6 px-gutter py-section">
-      <p class="m-0 text-sm font-semibold tracking-[0.08em] text-primary uppercase">{{ item().title }}</p>
-      <h1 class="m-0 max-w-[820px] text-[clamp(2.25rem,3.5vw,3.25rem)] font-bold">{{ item().h1 }}</h1>
-      <p class="m-0 max-w-[680px] text-[19px] text-muted">{{ item().intro }}</p>
-      <div class="flex flex-wrap gap-3">
+    <app-page-intro [eyebrow]="item().title" [title]="item().h1" [intro]="item().intro">
+      <div class="mt-2 flex flex-wrap gap-3">
         <a href="#kapcsolat" class="rounded-full btn-primary px-6 py-4 font-semibold no-underline">Foglalj konzultációt</a>
         <a href="/arak" class="rounded-full btn-outline px-6 py-[15px] font-semibold no-underline">Csomagok és árak</a>
       </div>
-    </section>
+    </app-page-intro>
 
     <section class="border-y border-line bg-surface">
       <div class="mx-auto grid max-w-page gap-12 px-gutter py-section md:grid-cols-2">

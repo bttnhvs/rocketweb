@@ -1,3 +1,4 @@
+import { PageIntro } from '../../shared/page-intro';
 import { Component, inject } from '@angular/core';
 import { CaseStudiesSection } from '../../sections/case-studies';
 import { ContactSection } from '../../sections/contact';
@@ -9,15 +10,13 @@ import { SeoService } from '../../core/seo.service';
  */
 @Component({
   selector: 'app-works-page',
-  imports: [CaseStudiesSection, ContactSection],
+  imports: [PageIntro, CaseStudiesSection, ContactSection],
   template: `
-    <div class="mx-auto flex max-w-page flex-col gap-4 px-gutter pt-16 pb-10">
-      <p class="m-0 text-sm font-semibold tracking-[0.08em] text-primary uppercase">Referenciák</p>
-      <h1 class="m-0 text-[clamp(2.25rem,3.5vw,3.25rem)] font-bold">Munkáim<span class="text-berry">.</span></h1>
-      <p class="m-0 max-w-[640px] text-[19px] text-muted">
-        Valódi oldalak, valódi vállalkozásoknak – asztali gépen és telefonon is.
-      </p>
-    </div>
+    <app-page-intro
+      eyebrow="Referenciák"
+      title="Munkáim"
+      intro="Valódi oldalak, valódi vállalkozásoknak – asztali gépen és telefonon is."
+    />
     <app-case-studies />
     <app-contact />
   `,

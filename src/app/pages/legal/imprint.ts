@@ -1,3 +1,4 @@
+import { PageIntro } from '../../shared/page-intro';
 import { Component, inject } from '@angular/core';
 import { SeoService } from '../../core/seo.service';
 import { SITE } from '../../core/site';
@@ -8,9 +9,10 @@ import { SITE } from '../../core/site';
  */
 @Component({
   selector: 'app-imprint',
+  imports: [PageIntro],
   template: `
-    <article class="legal mx-auto flex max-w-[780px] flex-col gap-4 px-gutter py-section">
-      <h1 class="m-0 text-4xl font-bold">Impresszum</h1>
+    <app-page-intro eyebrow="Jogi információk" title="Impresszum" narrow />
+    <article class="legal mx-auto flex max-w-[780px] flex-col gap-4 px-gutter pb-section">
 
       <h2>Szolgáltató</h2>
       <p>

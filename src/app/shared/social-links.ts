@@ -5,7 +5,7 @@ import { SITE } from '../core/site';
  * E-mail + LinkedIn + WhatsApp as round icon links (same size as the theme toggle).
  * WhatsApp: https://wa.me/<number without +> opens a chat with SITE.phone –
  * no extra service, nothing is sent from this site.
- * tone="dark": for dark backgrounds (footer).
+ * tone="dark": for dark backgrounds (footer) – uses the lighter brand colours.
  */
 @Component({
   selector: 'app-social-links',
@@ -16,8 +16,7 @@ import { SITE } from '../core/site';
           [href]="'mailto:' + site.email"
           [attr.aria-label]="'E-mail: ' + site.email"
           [attr.title]="site.email"
-          class="grid size-11 place-items-center rounded-full no-underline"
-          [class]="tone() === 'dark' ? darkClass : 'btn-icon'"
+          class="brand gmail"
         >
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -31,8 +30,7 @@ import { SITE } from '../core/site';
           target="_blank"
           rel="noopener"
           aria-label="LinkedIn-profilom (új lapon nyílik)"
-          class="grid size-11 place-items-center rounded-full no-underline"
-          [class]="tone() === 'dark' ? darkClass : 'btn-icon'"
+          class="brand linkedin"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path
@@ -47,8 +45,7 @@ import { SITE } from '../core/site';
           target="_blank"
           rel="noopener"
           aria-label="Írj nekem WhatsAppon (új lapon nyílik)"
-          class="grid size-11 place-items-center rounded-full no-underline"
-          [class]="tone() === 'dark' ? darkClass : 'btn-icon'"
+          class="brand whatsapp"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
             <!-- speech bubble with a tail bottom-left -->
@@ -64,12 +61,37 @@ import { SITE } from '../core/site';
       </li>
     </ul>
   `,
+  styles: `
+    /* Soft brand colours: tinted circle + brand-coloured icon. --c is the brand colour,
+       lightened on dark backgrounds so the icon stays readable. */
+    .brand {
+      display: grid;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 9999px;
+      text-decoration: none;
+      color: var(--c);
+      background-color: color-mix(in srgb, var(--c) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+      transition: background-color 0.2s, transform 0.2s;
+    }
+    .brand:hover {
+      background-color: color-mix(in srgb, var(--c) 22%, transparent);
+      transform: translateY(-2px);
+    }
+    .gmail { --c: #d93025; }
+    .linkedin { --c: #0a66c2; }
+    .whatsapp { --c: #1da851; }
+    :host-context(.dark) .gmail, :host(.on-dark) .gmail { --c: #f28b82; }
+    :host-context(.dark) .linkedin, :host(.on-dark) .linkedin { --c: #6cb4f5; }
+    :host-context(.dark) .whatsapp, :host(.on-dark) .whatsapp { --c: #4ade80; }
+  `,
+  host: { '[class.on-dark]': "tone() === 'dark'" },
 })
 export class SocialLinks {
   readonly tone = input<'light' | 'dark'>('light');
 
   protected readonly site = SITE;
   protected readonly whatsapp = `https://wa.me/${SITE.phone.replace(/\D/g, '')}`;
-  protected readonly darkClass =
-    'border border-[#1b5361] text-[#eaf4f5] transition-colors hover:border-blush hover:text-blush';
 }

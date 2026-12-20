@@ -1,3 +1,4 @@
+import { PageIntro } from '../../shared/page-intro';
 import { Component, inject } from '@angular/core';
 import { SeoService } from '../../core/seo.service';
 import { SITE } from '../../core/site';
@@ -9,9 +10,10 @@ import { SITE } from '../../core/site';
  */
 @Component({
   selector: 'app-privacy',
+  imports: [PageIntro],
   template: `
-    <article class="legal mx-auto flex max-w-[780px] flex-col gap-4 px-gutter py-section">
-      <h1 class="m-0 text-4xl font-bold">Adatkezelési tájékoztató</h1>
+    <app-page-intro eyebrow="Jogi információk" title="Adatkezelési tájékoztató" narrow />
+    <article class="legal mx-auto flex max-w-[780px] flex-col gap-4 px-gutter pb-section">
       <p class="text-sm text-subtle">Hatályos: [DÁTUM]</p>
 
       <h2>1. Az adatkezelő</h2>

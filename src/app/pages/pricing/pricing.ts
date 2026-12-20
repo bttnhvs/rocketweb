@@ -1,3 +1,4 @@
+import { PageIntro } from '../../shared/page-intro';
 import { Component, inject } from '@angular/core';
 import { PackagesSection } from '../../sections/packages';
 import { ComparisonSection } from '../../sections/comparison';
@@ -41,15 +42,13 @@ const BILLING_MODES = [
  */
 @Component({
   selector: 'app-pricing',
-  imports: [PackagesSection, ComparisonSection, FaqSection, ContactSection, RevealDirective],
+  imports: [PageIntro, PackagesSection, ComparisonSection, FaqSection, ContactSection, RevealDirective],
   template: `
-    <div class="mx-auto flex max-w-page flex-col gap-4 px-gutter pt-16">
-      <p class="m-0 text-sm font-semibold tracking-[0.08em] text-primary uppercase">Árak</p>
-      <h1 class="m-0 text-[clamp(2.25rem,3.5vw,3.25rem)] font-bold">Weboldal készítés árak</h1>
-      <p class="m-0 max-w-[640px] text-[19px] text-muted">
-        Három csomag, fix áron. Fizethetsz havonta 0 Ft induló díjjal, vagy egyszerre – 24 hónap után az oldal végleg a tiéd.
-      </p>
-    </div>
+    <app-page-intro
+      eyebrow="Árak"
+      title="Weboldal készítés árak"
+      intro="Három csomag, fix áron. Fizethetsz havonta 0 Ft induló díjjal, vagy egyszerre – 24 hónap után az oldal végleg a tiéd."
+    />
     <app-packages />
     <app-comparison />
 
