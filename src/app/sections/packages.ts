@@ -56,41 +56,50 @@ const TERMS: Record<BillingMode, string[]> = {
 
       <div class="grid items-stretch gap-6 md:grid-cols-3">
         @for (p of packages; track p.id) {
+          <!-- The featured package is a "space" card: always dark (also in light theme),
+               starfield + teal glow, lifted a bit on wide screens. -->
           <article
             appReveal
-            class="flex flex-col gap-4 rounded-card bg-surface p-8"
-            [class]="p.featured ? 'border-2 border-primary' : 'border border-line'"
+            class="relative flex flex-col gap-4 overflow-hidden rounded-card p-8"
+            [class]="p.featured ? 'space-card' : 'border border-line bg-surface'"
             [attr.aria-label]="p.name + ' csomag'"
           >
             @if (p.featured) {
-              <span class="self-start rounded-full bg-berry px-2.5 py-1 text-xs font-semibold text-on-primary">
+              <span class="self-start rounded-md bg-[#facc15] px-2.5 py-1 text-xs font-bold text-[#0b2a33]">
                 Legnépszerűbb
               </span>
             }
             <h3 class="m-0 text-[26px]">{{ p.name }}</h3>
-            <p class="m-0 text-[15px] text-muted">{{ p.description }}</p>
+            <p class="m-0 text-[15px]" [class]="p.featured ? 'text-[#c5dadf]' : 'text-muted'">{{ p.description }}</p>
 
             <div class="flex flex-col gap-1">
               <!-- aria-live: screen readers announce the new price after switching. -->
               <p class="m-0 font-display text-4xl font-bold" aria-live="polite">
                 {{ price(billing() === 'monthly' ? p.monthly : p.oneTime) }}
-                <span class="text-[15px] font-medium text-subtle">{{ unit() }}</span>
+                <span class="text-[15px] font-medium" [class]="p.featured ? 'text-[#a9c7ce]' : 'text-subtle'">{{
+                  unit()
+                }}</span>
               </p>
-              <p class="m-0 text-[13px] text-subtle">{{ priceNote() }}</p>
+              <p class="m-0 text-[13px]" [class]="p.featured ? 'text-[#a9c7ce]' : 'text-subtle'">{{ priceNote() }}</p>
             </div>
 
-            <p class="m-0 text-sm font-semibold text-primary">Átfutás: {{ p.delivery }}</p>
+            <p class="m-0 text-sm font-semibold" [class]="p.featured ? 'text-[#7fd6df]' : 'text-primary'">
+              Átfutás: {{ p.delivery }}
+            </p>
 
-            <ul class="m-0 flex grow flex-col gap-2 pl-5 text-[15px]">
+            <ul class="m-0 flex grow list-none flex-col gap-2 p-0 text-[15px]">
               @for (f of p.features; track f) {
-                <li>{{ f }}</li>
+                <li class="flex items-start gap-2.5">
+                  <span aria-hidden="true" class="font-bold" [class]="p.featured ? 'text-blush' : 'text-berry'">✓</span>
+                  <span>{{ f }}</span>
+                </li>
               }
             </ul>
 
             <a
               href="#kapcsolat"
               class="rounded-lg p-3.5 text-center font-semibold no-underline"
-              [class]="p.featured ? 'btn-primary' : 'btn-outline'"
+              [class]="p.featured ? 'space-btn' : 'btn-outline'"
             >
               Ezt kérem<span class="sr-only">: {{ p.name }} csomag</span>
             </a>
@@ -131,6 +140,56 @@ const TERMS: Record<BillingMode, string[]> = {
         </p>
       </div>
     </section>
+  `,
+  styles: `
+    /* Fixed colours (not theme tokens): the card is dark in both themes. */
+    .space-card {
+      color: #ffffff;
+      border: 1px solid #1f6f7f;
+      background:
+        /* stars: tiny dots of different size / brightness */
+        radial-gradient(3px 3px at 12% 18%, #ffffff 40%, transparent 60%),
+        radial-gradient(2px 2px at 78% 12%, #ffffffd9 40%, transparent 60%),
+        radial-gradient(4px 4px at 88% 38%, #f4b6cc 40%, transparent 60%),
+        radial-gradient(2px 2px at 30% 44%, #ffffffb3 40%, transparent 60%),
+        radial-gradient(3px 3px at 62% 26%, #ffffff 40%, transparent 60%),
+        radial-gradient(2px 2px at 6% 58%, #ffffffb3 40%, transparent 60%),
+        radial-gradient(4px 4px at 94% 62%, #7fd6df 40%, transparent 60%),
+        radial-gradient(2px 2px at 40% 66%, #ffffffcc 40%, transparent 60%),
+        radial-gradient(3px 3px at 72% 78%, #ffffffd9 40%, transparent 60%),
+        radial-gradient(2px 2px at 10% 86%, #ffffffb3 40%, transparent 60%),
+        radial-gradient(3px 3px at 52% 94%, #f4b6cc 40%, transparent 60%),
+        radial-gradient(2px 2px at 86% 94%, #ffffffb3 40%, transparent 60%),
+        /* teal "nebula" glow from the top + deep space base */
+        radial-gradient(130% 55% at 50% 0%, #11788a 0%, transparent 72%),
+        radial-gradient(80% 40% at 100% 100%, #9d174d40 0%, transparent 70%),
+        linear-gradient(180deg, #0b2a33 0%, #041218 100%);
+      border-color: #2aa3b3;
+      box-shadow:
+        0 0 0 1px #2aa3b366,
+        0 0 40px -6px #14b8c666,
+        0 24px 60px -18px #14b8c699;
+    }
+    @media (min-width: 768px) {
+      .space-card { transform: translateY(-12px); }
+    }
+
+    .space-btn {
+      color: #ffffff;
+      background: linear-gradient(90deg, #0e7490, #0f766e);
+      box-shadow: 0 8px 24px -10px #14b8c6b3;
+      transition: filter 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .space-btn:hover {
+      filter: brightness(1.15);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -10px #14b8c6;
+    }
+    .space-btn:active { transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .space-btn:hover { transform: none; }
+    }
   `,
 })
 export class PackagesSection {
