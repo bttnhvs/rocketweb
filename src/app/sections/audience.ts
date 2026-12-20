@@ -47,16 +47,17 @@ const THEMES: Record<string, { color: string; icon: string }> = {
   selector: 'app-audience',
   imports: [RevealDirective],
   template: `
-    <section class="border-y border-line bg-surface py-10 md:py-14">
+    <!-- Same look as "Az utam" on /rolam: dark band with star dots, translucent petrol cards. -->
+    <section class="space-dots bg-band py-10 text-[#eaf4f5] [--dots-size:560px_420px] md:py-14">
       <div class="mx-auto flex max-w-page flex-col gap-8 px-gutter pt-section">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div class="flex flex-col gap-2">
             <h2 appReveal class="m-0 text-4xl">Kinek szól?</h2>
-            <p class="m-0 text-muted">{{ items.length }} szakma, és még sok más – ha a tiéd nincs köztük, az se baj.</p>
+            <p class="m-0 text-[#c5dadf]">{{ items.length }} szakma, és még sok más – ha a tiéd nincs köztük, az se baj.</p>
           </div>
           <button
             type="button"
-            class="btn-icon grid size-11 place-items-center rounded-full motion-reduce:hidden"
+            class="grid size-11 place-items-center rounded-full border border-[#1b5361] bg-[#0f3540] text-[#eaf4f5] transition-colors hover:border-[#3fd0c4] motion-reduce:hidden"
             [attr.aria-label]="paused() ? 'Görgetés indítása' : 'Görgetés megállítása'"
             [attr.aria-pressed]="paused()"
             (click)="paused.set(!paused())"
@@ -81,7 +82,7 @@ const THEMES: Record<string, { color: string; icon: string }> = {
                   <a
                     [href]="'/' + item.slug"
                     [attr.tabindex]="copy === 1 ? -1 : null"
-                    class="tile space-dots relative flex h-full flex-col gap-2 overflow-hidden rounded-card p-7 pt-24 no-underline transition-transform hover:-translate-y-1"
+                    class="tile relative flex h-full flex-col gap-2 overflow-hidden rounded-card p-7 pt-24 no-underline transition-transform hover:-translate-y-1"
                     [style.--c]="theme(item.slug).color"
                   >
                     <!-- Planet with the trade's icon (decorative) -->
@@ -105,11 +106,10 @@ const THEMES: Record<string, { color: string; icon: string }> = {
     </section>
   `,
   styles: `
-    /* Space tile: always dark (both themes), like the featured package. --c = the trade's colour. */
+    /* Card like "Az utam": translucent petrol on the dotted band, so the stars show through. */
     .tile {
-      background-color: #0a1822;
-      border: 1px solid color-mix(in srgb, var(--c) 35%, #1b3a44);
-      --dots-size: 280px 240px;
+      background-color: rgb(15 53 64 / 0.7);
+      border: 1px solid #1b5361;
     }
     .tile > * { position: relative; }
     .planet {
