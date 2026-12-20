@@ -4,52 +4,36 @@ import { RevealDirective } from '../shared/reveal.directive';
 import works from '../data/works.json';
 import { Work } from '../models/content';
 
-/** Dots of the decorative quarter-circle arc in the card's top-right corner. */
-const ARC_DOTS = Array.from({ length: 7 }, (_, i) => {
-  const angle = (Math.PI / 2) * (i / 6); // 0 → 90°
-  return { x: 120 - 92 * Math.cos(angle), y: 92 * Math.sin(angle) };
-});
-
 /**
- * "Munkáim" – one case-study card per reference (data/works.json).
- * Left: browser frame with the desktop screenshot and a phone frame slightly
- * overlapping its right edge. Right: eyebrow, title (last word coloured), text,
- * feature chips and the live link. Every second card is mirrored on wide screens.
+ * "Munkáim" – references from data/works.json.
+ * Each card: a browser frame (address bar shows the live domain), the
+ * screenshot if `image` is set (1280×800, in /public/works), and a link to the
+ * live site when `url` is set.
+ * Detailed case studies live on the /munkaim page (sections/case-studies.ts).
  */
 @Component({
   selector: 'app-works',
   imports: [NgOptimizedImage, RevealDirective],
   template: `
-    <section id="munkaim" class="bg-soft">
+    <section id="munkaim" class="bg-band text-[#eaf4f5]">
       <div class="mx-auto flex max-w-page flex-col gap-10 px-gutter py-section">
-        <h2 appReveal class="m-0 text-4xl">Munkáim<span class="text-berry">.</span></h2>
-
-        @for (w of works; track w.name; let i = $index) {
-          <article
-            [appReveal]="i % 2 ? 'right' : 'left'"
-            class="relative grid items-center gap-10 overflow-hidden rounded-card border border-line bg-surface p-6 sm:p-10 md:grid-cols-[1.15fr_1fr] md:gap-14 lg:p-12"
-          >
-            <!-- Decorations (purely visual) -->
-            <span aria-hidden="true" class="absolute -bottom-24 size-64 rounded-full bg-soft" [class]="i % 2 ? '-right-20' : '-left-20'"></span>
-            <!-- Dotted arc in the corner on the text side (mirrored on every second card). -->
-            <svg
-              aria-hidden="true"
-              class="absolute top-0 hidden h-[120px] w-[120px] text-[#3fd0c4] sm:block"
-              [class]="i % 2 ? 'left-0 -scale-x-100' : 'right-0'"
-              viewBox="0 0 120 120"
-            >
-              @for (d of arcDots; track $index) {
-                <circle [attr.cx]="d.x" [attr.cy]="d.y" r="4.5" fill="currentColor" />
-              }
-            </svg>
-
-            <!-- Mockup: browser + phone -->
-            <div class="relative pb-8" [class]="i % 2 ? 'md:order-2' : ''">
-              <div class="w-[86%] overflow-hidden rounded-xl border border-line bg-surface shadow-[0_24px_50px_-20px_rgba(11,42,51,0.35)]">
-                <div class="flex h-6 items-center gap-1.5 bg-soft px-3" aria-hidden="true">
-                  <span class="size-2 rounded-full bg-line-strong"></span>
-                  <span class="size-2 rounded-full bg-line-strong"></span>
-                  <span class="size-2 rounded-full bg-line-strong"></span>
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <h2 appReveal class="m-0 text-4xl">Munkáim<span class="text-blush">.</span></h2>
+          <a href="/munkaim" class="font-semibold text-blush underline-offset-4 hover:underline">Részletesen a munkáimról →</a>
+        </div>
+        <div class="grid gap-8 md:grid-cols-2">
+          @for (w of works; track w.name; let i = $index) {
+            <article [appReveal]="i % 2 ? 'right' : 'left'" class="flex flex-col gap-4">
+              <!-- Browser frame, with the phone view next to it (not on top, so the screenshot stays visible) -->
+              <div class="flex items-end gap-3">
+              <div class="min-w-0 flex-1 overflow-hidden rounded-card border border-[#1b5361] bg-[#12404b]">
+                <div class="flex h-[30px] items-center gap-1.5 bg-[#1b5361] px-3" aria-hidden="true">
+                  <span class="size-[9px] rounded-full bg-[#557078]"></span>
+                  <span class="size-[9px] rounded-full bg-[#557078]"></span>
+                  <span class="size-[9px] rounded-full bg-[#557078]"></span>
+                  @if (w.url) {
+                    <span class="ml-3 truncate rounded bg-[#12404b] px-2 py-0.5 text-xs text-[#c5dadf]">{{ host(w.url) }}</span>
+                  }
                 </div>
                 @if (w.image) {
                   <img
@@ -60,75 +44,55 @@ const ARC_DOTS = Array.from({ length: 7 }, (_, i) => {
                     class="block aspect-[16/10] h-auto w-full object-cover object-top"
                   />
                 } @else {
-                  <div class="grid aspect-[16/10] place-items-center text-sm text-subtle">[Képernyőkép: {{ w.name }}]</div>
+                  <div class="grid aspect-[16/10] place-items-center text-sm text-[#8fb3bb]">[Képernyőkép: {{ w.name }}]</div>
                 }
               </div>
 
               @if (w.mobileImage) {
-                <!-- Phone: 390×800 CSS px screenshot at 2×; only the browser's right edge is covered. -->
-                <div class="absolute right-0 bottom-0 w-[24%] rounded-[20px] border-[5px] border-[#0b2a33] bg-[#0b2a33] shadow-[0_20px_40px_-14px_rgba(11,42,51,0.55)]">
+                <!-- Phone frame: same site on a 390px-wide screen (390×800 CSS px at 2×), to show it's
+                     responsive. ~24% wide makes it about as tall as the browser frame beside it. -->
+                <div
+                  class="w-[24%] shrink-0 rounded-[18px] border-[3px] border-[#0b2a33] bg-[#0b2a33] p-[3px] shadow-[0_18px_40px_-12px_rgba(0,0,0,0.6)]"
+                >
                   <img
                     [ngSrc]="w.mobileImage"
                     width="780"
                     height="1600"
                     [alt]="'A ' + w.name + ' weboldal telefonon'"
-                    class="block h-auto w-full rounded-[15px]"
+                    class="block h-auto w-full rounded-[14px]"
                   />
                 </div>
               }
-              <span aria-hidden="true" class="absolute -bottom-1 left-[52%] size-5 rotate-45 rounded-[3px] bg-primary"></span>
-            </div>
-
-            <!-- Text -->
-            <div class="relative flex flex-col gap-5">
-              <p class="m-0 flex items-center gap-3 text-xs font-bold tracking-[0.18em] text-berry uppercase">
-                <span aria-hidden="true" class="h-1.5 w-8 rounded-full bg-[#3fd0c4]"></span>
-                Esettanulmány
-              </p>
-              <div class="flex flex-col gap-1.5">
-                <h3 class="m-0 text-4xl leading-tight">
-                  {{ head(w.name) }} <span class="text-primary">{{ last(w.name) }}</span>
-                </h3>
-                <p class="m-0 text-sm text-subtle">{{ w.tag }}</p>
               </div>
-              <p class="m-0 text-[15px] leading-relaxed text-muted">{{ w.text }}</p>
 
-              @if (w.features?.length) {
-                <ul class="m-0 flex list-none flex-wrap gap-2 p-0" aria-label="Funkciók">
-                  @for (f of w.features; track f) {
-                    <li class="rounded-md bg-soft px-3 py-1.5 text-sm font-semibold text-primary">{{ f }}</li>
-                  }
-                </ul>
-              }
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="m-0 text-[22px]">{{ w.name }}</h3>
+                <span class="text-sm text-blush">{{ w.tag }}</span>
+              </div>
+              <p class="m-0 text-[15px] text-[#c5dadf]">{{ w.text }}</p>
 
               @if (w.url) {
                 <a
                   [href]="w.url"
                   target="_blank"
                   rel="noopener"
-                  class="self-start font-semibold text-primary no-underline underline-offset-4 hover:underline"
+                  class="self-start font-semibold text-blush underline-offset-4 hover:underline"
                 >
-                  Megnézem az oldalt ↗<span class="sr-only"> ({{ w.name }}, új lapon nyílik)</span>
+                  Megnézem az élő oldalt →<span class="sr-only"> ({{ w.name }}, új lapon nyílik)</span>
                 </a>
               }
-            </div>
-          </article>
-        }
+            </article>
+          }
+        </div>
       </div>
     </section>
   `,
 })
 export class WorksSection {
   protected readonly works: Work[] = works;
-  protected readonly arcDots = ARC_DOTS;
 
-  /** "Endrődy Hajművek" → "Endrődy" (the part in normal colour). */
-  protected head(name: string): string {
-    return name.slice(0, name.lastIndexOf(' ') + 1).trim();
-  }
-
-  /** "Endrődy Hajművek" → "Hajművek" (the coloured last word). */
-  protected last(name: string): string {
-    return name.slice(name.lastIndexOf(' ') + 1);
+  /** "https://e-hajmuvek.netlify.app/" → "e-hajmuvek.netlify.app" for the address bar. */
+  protected host(url: string): string {
+    return new URL(url).hostname;
   }
 }

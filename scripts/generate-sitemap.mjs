@@ -12,6 +12,7 @@ const today = new Date().toISOString().slice(0, 10);
 const pages = [
   { path: '/', priority: '1.0', alternates: { hu: '/', en: '/en' } },
   { path: '/arak', priority: '0.9' },
+  { path: '/munkaim', priority: '0.8' },
   ...audience.map((a) => ({ path: `/${a.slug}`, priority: '0.8' })),
   { path: '/en', priority: '0.6', alternates: { hu: '/', en: '/en' } },
   { path: '/adatkezeles', priority: '0.2' },

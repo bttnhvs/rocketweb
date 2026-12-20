@@ -9,6 +9,7 @@ import audience from './data/audience.json';
 export const routes: Routes = [
   { path: '', loadComponent: () => import('./pages/home/home').then((m) => m.Home) },
   { path: 'arak', loadComponent: () => import('./pages/pricing/pricing').then((m) => m.Pricing) },
+  { path: 'munkaim', loadComponent: () => import('./pages/works/works-page').then((m) => m.WorksPage) },
   ...audience.map((a) => ({
     path: a.slug,
     data: { slug: a.slug },

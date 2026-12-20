@@ -1,0 +1,132 @@
+import { Component } from '@angular/core';
+import { NgOptimizedImage } from '@angular/common';
+import { RevealDirective } from '../shared/reveal.directive';
+import works from '../data/works.json';
+import { Work } from '../models/content';
+
+/** Dots of the decorative quarter-circle arc in the card's top-right corner. */
+const ARC_DOTS = Array.from({ length: 7 }, (_, i) => {
+  const angle = (Math.PI / 2) * (i / 6); // 0 → 90°
+  return { x: 120 - 92 * Math.cos(angle), y: 92 * Math.sin(angle) };
+});
+
+/**
+ * Case-study cards for the /munkaim page – one per reference (data/works.json).
+ * Left: browser frame with the desktop screenshot and a phone frame slightly
+ * overlapping its right edge. Right: eyebrow, title (last word coloured), text,
+ * feature chips and the live link. Every second card is mirrored on wide screens.
+ */
+@Component({
+  selector: 'app-case-studies',
+  imports: [NgOptimizedImage, RevealDirective],
+  template: `
+    <section class="bg-soft">
+      <div class="mx-auto flex max-w-page flex-col gap-10 px-gutter py-section">
+        @for (w of works; track w.name; let i = $index) {
+          <article
+            [appReveal]="i % 2 ? 'right' : 'left'"
+            class="relative grid items-center gap-10 overflow-hidden rounded-card border border-line bg-surface p-6 sm:p-10 md:grid-cols-[1.15fr_1fr] md:gap-14 lg:p-12"
+          >
+            <!-- Decorations (purely visual) -->
+            <span aria-hidden="true" class="absolute -bottom-24 size-64 rounded-full bg-soft" [class]="i % 2 ? '-right-20' : '-left-20'"></span>
+            <!-- Dotted arc in the corner on the text side (mirrored on every second card). -->
+            <svg
+              aria-hidden="true"
+              class="absolute top-0 hidden h-[120px] w-[120px] text-[#3fd0c4] sm:block"
+              [class]="i % 2 ? 'left-0 -scale-x-100' : 'right-0'"
+              viewBox="0 0 120 120"
+            >
+              @for (d of arcDots; track $index) {
+                <circle [attr.cx]="d.x" [attr.cy]="d.y" r="4.5" fill="currentColor" />
+              }
+            </svg>
+
+            <!-- Mockup: browser + phone -->
+            <div class="relative pb-8" [class]="i % 2 ? 'md:order-2' : ''">
+              <div class="w-[86%] overflow-hidden rounded-xl border border-line bg-surface shadow-[0_24px_50px_-20px_rgba(11,42,51,0.35)]">
+                <div class="flex h-6 items-center gap-1.5 bg-soft px-3" aria-hidden="true">
+                  <span class="size-2 rounded-full bg-line-strong"></span>
+                  <span class="size-2 rounded-full bg-line-strong"></span>
+                  <span class="size-2 rounded-full bg-line-strong"></span>
+                </div>
+                @if (w.image) {
+                  <img
+                    [ngSrc]="w.image"
+                    width="1280"
+                    height="800"
+                    [alt]="'A ' + w.name + ' weboldal kezdőlapja'"
+                    class="block aspect-[16/10] h-auto w-full object-cover object-top"
+                  />
+                } @else {
+                  <div class="grid aspect-[16/10] place-items-center text-sm text-subtle">[Képernyőkép: {{ w.name }}]</div>
+                }
+              </div>
+
+              @if (w.mobileImage) {
+                <!-- Phone: 390×800 CSS px screenshot at 2×; only the browser's right edge is covered. -->
+                <div class="absolute right-0 bottom-0 w-[24%] rounded-[20px] border-[5px] border-[#0b2a33] bg-[#0b2a33] shadow-[0_20px_40px_-14px_rgba(11,42,51,0.55)]">
+                  <img
+                    [ngSrc]="w.mobileImage"
+                    width="780"
+                    height="1600"
+                    [alt]="'A ' + w.name + ' weboldal telefonon'"
+                    class="block h-auto w-full rounded-[15px]"
+                  />
+                </div>
+              }
+              <span aria-hidden="true" class="absolute -bottom-1 left-[52%] size-5 rotate-45 rounded-[3px] bg-primary"></span>
+            </div>
+
+            <!-- Text -->
+            <div class="relative flex flex-col gap-5">
+              <p class="m-0 flex items-center gap-3 text-xs font-bold tracking-[0.18em] text-berry uppercase">
+                <span aria-hidden="true" class="h-1.5 w-8 rounded-full bg-[#3fd0c4]"></span>
+                Esettanulmány
+              </p>
+              <div class="flex flex-col gap-1.5">
+                <h2 class="m-0 text-4xl leading-tight">
+                  {{ head(w.name) }} <span class="text-primary">{{ last(w.name) }}</span>
+                </h2>
+                <p class="m-0 text-sm text-subtle">{{ w.tag }}</p>
+              </div>
+              <p class="m-0 text-[15px] leading-relaxed text-muted">{{ w.text }}</p>
+
+              @if (w.features?.length) {
+                <ul class="m-0 flex list-none flex-wrap gap-2 p-0" aria-label="Funkciók">
+                  @for (f of w.features; track f) {
+                    <li class="rounded-md bg-soft px-3 py-1.5 text-sm font-semibold text-primary">{{ f }}</li>
+                  }
+                </ul>
+              }
+
+              @if (w.url) {
+                <a
+                  [href]="w.url"
+                  target="_blank"
+                  rel="noopener"
+                  class="self-start font-semibold text-primary no-underline underline-offset-4 hover:underline"
+                >
+                  Megnézem az oldalt ↗<span class="sr-only"> ({{ w.name }}, új lapon nyílik)</span>
+                </a>
+              }
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+  `,
+})
+export class CaseStudiesSection {
+  protected readonly works: Work[] = works;
+  protected readonly arcDots = ARC_DOTS;
+
+  /** "Endrődy Hajművek" → "Endrődy" (the part in normal colour). */
+  protected head(name: string): string {
+    return name.slice(0, name.lastIndexOf(' ') + 1).trim();
+  }
+
+  /** "Endrődy Hajművek" → "Hajművek" (the coloured last word). */
+  protected last(name: string): string {
+    return name.slice(name.lastIndexOf(' ') + 1);
+  }
+}

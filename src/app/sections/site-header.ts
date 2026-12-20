@@ -121,7 +121,7 @@ const HU = {
   navLabel: 'Fő navigáció',
   nav: [
     { href: '/#csomagok', label: 'Csomagok' },
-    { href: '/#munkaim', label: 'Munkáim' },
+    { href: '/munkaim', label: 'Munkáim' },
     { href: '/#folyamat', label: 'Hogyan dolgozom' },
     { href: '/#gyik', label: 'GYIK' },
     { href: '/#kapcsolat', label: 'Kapcsolat' },
