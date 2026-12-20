@@ -3,6 +3,36 @@ import { RevealDirective } from '../shared/reveal.directive';
 import audience from '../data/audience.json';
 import { Audience } from '../models/content';
 
+const DEFAULT_THEME = { color: '#3fd0c4', icon: 'M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z' };
+
+/** Site palette colours, rotated so neighbours differ. Icons drawn for a 24×24 box. */
+const THEMES: Record<string, { color: string; icon: string }> = {
+  // scissors
+  'weboldal-fodrasznak': { color: '#f472b6', icon: 'M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM8.1 7.9 20 20M8.1 16.1 20 4' },
+  // dumbbell
+  'weboldal-edzonek': { color: '#3fd0c4', icon: 'M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12' },
+  // hammer
+  'weboldal-szakiparosnak': { color: '#facc15', icon: 'M14 4l6 6-3 3-6-6ZM11 7 3 15l3 3 8-8M15 3l2-1 5 5-1 2' },
+  // yarn ball + needle
+  'weboldal-kezmuvesnek': { color: '#f87171', icon: 'M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM5 9c4 0 8 3 10 10M8 5c3 2 6 7 6 15M19 15c-4-1-9-1-14 2' },
+  // coffee cup
+  'weboldal-etteremnek': { color: '#7fd6df', icon: 'M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5ZM17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 2v3M12 2v3' },
+  // bed
+  'weboldal-szallashelynek': { color: '#facc15', icon: 'M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11.5a1.5 1.5 0 1 0 0-.01' },
+  // heart
+  'weboldal-terapeutanak': { color: '#f472b6', icon: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10ZM8 11h2l1-2 2 4 1-2h2' },
+  // briefcase
+  'weboldal-tanacsadonak': { color: '#3fd0c4', icon: 'M3 8h18v11H3ZM9 8V5h6v3M3 13h18' },
+  // book
+  'weboldal-tanarnak': { color: '#39ff14', icon: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2ZM4 21V5M8 7h7' },
+  // camera
+  'weboldal-fotosnak': { color: '#f87171', icon: 'M3 8h4l2-3h6l2 3h4v11H3ZM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z' },
+  // wrench
+  'weboldal-autoszerviznek': { color: '#7fd6df', icon: 'M15 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 0-2-5Z' },
+  // party balloon
+  'weboldal-rendezvenyszervezonek': { color: '#facc15', icon: 'M12 15c3 0 5-3 5-6.5A5 5 0 0 0 7 8.5C7 12 9 15 12 15ZM12 15l-1 2h2ZM12 17c0 2-2 2-2 4' },
+};
+
 /**
  * "Kinek szól?" – an endless, slowly scrolling row (marquee) of audience cards.
  * How it works: the list is rendered twice in one track and the track moves by
@@ -51,12 +81,19 @@ import { Audience } from '../models/content';
                   <a
                     [href]="'/' + item.slug"
                     [attr.tabindex]="copy === 1 ? -1 : null"
-                    class="flex h-full flex-col gap-2 rounded-card border p-7 no-underline transition-transform hover:-translate-y-1"
-                    [class]="i % 2 ? 'border-berry/25 bg-berry/5' : 'border-primary/25 bg-primary/5'"
+                    class="tile space-dots relative flex h-full flex-col gap-2 overflow-hidden rounded-card p-7 pt-24 no-underline transition-transform hover:-translate-y-1"
+                    [style.--c]="theme(item.slug).color"
                   >
-                    <span class="font-display text-xl font-semibold text-text">{{ item.title }}</span>
-                    <span class="text-[15px] text-muted">{{ item.text }}</span>
-                    <span class="mt-auto pt-2 text-sm font-semibold" [class]="i % 2 ? 'text-berry' : 'text-primary'">{{ item.link }} →</span>
+                    <!-- Planet with the trade's icon (decorative) -->
+                    <span aria-hidden="true" class="planet">
+                      <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path [attr.d]="theme(item.slug).icon" />
+                      </svg>
+                    </span>
+                    <span aria-hidden="true" class="ring"></span>
+                    <span class="font-display text-xl font-semibold text-white">{{ item.title }}</span>
+                    <span class="text-[15px] text-[#c5dadf]">{{ item.text }}</span>
+                    <span class="mt-auto pt-2 text-sm font-semibold text-(--c)">{{ item.link }} →</span>
                   </a>
                 </li>
               }
@@ -68,6 +105,37 @@ import { Audience } from '../models/content';
     </section>
   `,
   styles: `
+    /* Space tile: always dark (both themes), like the featured package. --c = the trade's colour. */
+    .tile {
+      background-color: #0a1822;
+      border: 1px solid color-mix(in srgb, var(--c) 35%, #1b3a44);
+      --dots-size: 280px 240px;
+    }
+    .tile > * { position: relative; }
+    .planet {
+      position: absolute !important;
+      top: -18px;
+      right: -18px;
+      display: grid;
+      place-items: center;
+      width: 112px;
+      height: 112px;
+      padding: 18px 18px 0 0;
+      border-radius: 50%;
+      color: #0a1822;
+      background: var(--c);
+    }
+    .ring {
+      position: absolute !important;
+      top: 34px;
+      right: -30px;
+      width: 150px;
+      height: 26px;
+      border: 2px solid color-mix(in srgb, var(--c) 55%, #ffffff);
+      border-radius: 50%;
+      transform: rotate(-18deg);
+      opacity: 0.6;
+    }
     .marquee {
       /* Fade the cards in and out at the two ends. */
       mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
@@ -100,6 +168,11 @@ import { Audience } from '../models/content';
   `,
 })
 export class AudienceSection {
+  /** Colour and icon (24×24 stroke path) per trade; unknown slugs fall back to the default. */
+  protected theme(slug: string): { color: string; icon: string } {
+    return THEMES[slug] ?? DEFAULT_THEME;
+  }
+
   protected readonly items = audience as Audience[];
   protected readonly paused = signal(false);
 }
