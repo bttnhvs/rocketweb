@@ -10,8 +10,8 @@ import { SocialLinks } from '../../shared/social-links';
  * length on every card. Only facts Bettina gave – no invented years or company names.
  */
 const PATH = [
-  { kind: 'Tanulmányok', title: 'Üzleti informatika', where: 'BSc · Magyarország', text: 'Hogyan szolgálja a technológia egy vállalkozás céljait.' },
-  { kind: 'Tanulmányok', title: 'Digital design', where: 'MSc · Anglia', text: 'Átlátható, szép és könnyen használható felületek tervezése.' },
+  { kind: 'Tanulmányok', title: 'Üzleti informatika', where: 'Alapdiploma (BSc) · Magyarország', text: 'Hogyan szolgálja a technológia egy vállalkozás céljait.' },
+  { kind: 'Tanulmányok', title: 'Digital design', where: 'Mesterdiploma (MSc) · Anglia', text: 'Átlátható, szép és könnyen használható felületek tervezése.' },
   { kind: 'Munkatapasztalat', title: 'Tanácsadó cég', where: 'Webdesigner és fejlesztő · Itthon és külföldön', text: 'A megrendelő fejével gondolkodni: mi hozza a legtöbbet.' },
   { kind: 'Munkatapasztalat', title: 'Szoftverfejlesztő cég', where: 'Szoftverfejlesztő · Magyarország', text: 'Stabil, gyors és hosszú távon is megbízható webes rendszerek.' },
 ];
