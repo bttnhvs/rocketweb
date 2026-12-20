@@ -87,6 +87,8 @@ export interface BlogPost {
   date: string;
   readingMinutes: number;
   tag: string;
+  /** Illustrated cover theme (pages/blog/blog-cover.ts). */
+  cover: 'prices' | 'seo' | 'design' | 'mobile';
   intro: string;
   sections: { heading: string; paragraphs: string[] }[];
 }

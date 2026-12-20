@@ -1,3 +1,4 @@
+import { BlogCover } from './blog-cover';
 import { Component, OnInit, computed, inject, input } from '@angular/core';
 import { formatHuDate } from '../../shared/format';
 import { PageIntro } from '../../shared/page-intro';
@@ -15,7 +16,7 @@ const POSTS = blog as BlogPost[];
  */
 @Component({
   selector: 'app-blog-post',
-  imports: [PageIntro, ContactSection],
+  imports: [PageIntro, ContactSection, BlogCover],
   template: `
     <app-page-intro eyebrow="Blog" [title]="post().title" [intro]="post().intro" narrow>
       <p class="m-0 text-sm text-subtle">
@@ -26,6 +27,7 @@ const POSTS = blog as BlogPost[];
 
     <div class="bg-soft">
       <article class="legal mx-auto flex max-w-[780px] flex-col gap-4 px-gutter py-section">
+        <div class="overflow-hidden rounded-card border border-line"><app-blog-cover [theme]="post().cover" /></div>
         @for (s of post().sections; track s.heading) {
           <h2>{{ s.heading }}</h2>
           @for (p of s.paragraphs; track $index) {

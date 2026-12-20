@@ -6,6 +6,7 @@
     "date": "2026-12-20",
     "readingMinutes": 4,
     "tag": "Árak",
+    "cover": "prices",
     "intro": "Ez az egyik első kérdés, amit kapok – és jogos. Ebben a cikkben megmutatom, mitől függ egy weboldal ára, mi van benne a díjban, és hogyan dönts a havidíj és az egyszeri fizetés között.",
     "sections": [
       {
