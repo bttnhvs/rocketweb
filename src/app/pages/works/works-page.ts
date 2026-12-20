@@ -28,6 +28,7 @@ export class WorksPage {
       description:
         'Elkészült weboldalak: színházi parókakészítő műhely és szegedi pénzügyi tanácsadó. Asztali és mobil nézet, élő linkkel.',
       path: '/munkaim',
+      alternates: { hu: '/munkaim', en: '/en/work' },
     });
   }
 }

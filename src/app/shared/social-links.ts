@@ -29,7 +29,7 @@ import { SITE } from '../core/site';
           [href]="site.linkedin"
           target="_blank"
           rel="noopener"
-          aria-label="LinkedIn-profilom (új lapon nyílik)"
+          [attr.aria-label]="lang() === 'en' ? 'My LinkedIn profile (opens in a new tab)' : 'LinkedIn-profilom (új lapon nyílik)'"
           class="brand linkedin"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -44,7 +44,7 @@ import { SITE } from '../core/site';
           [href]="whatsapp"
           target="_blank"
           rel="noopener"
-          aria-label="Írj nekem WhatsAppon (új lapon nyílik)"
+          [attr.aria-label]="lang() === 'en' ? 'Message me on WhatsApp (opens in a new tab)' : 'Írj nekem WhatsAppon (új lapon nyílik)'"
           class="brand whatsapp"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
@@ -94,6 +94,7 @@ import { SITE } from '../core/site';
 })
 export class SocialLinks {
   readonly tone = input<'light' | 'dark'>('light');
+  readonly lang = input<'hu' | 'en'>('hu');
 
   protected readonly site = SITE;
   protected readonly whatsapp = `https://wa.me/${SITE.phone.replace(/\D/g, '')}`;

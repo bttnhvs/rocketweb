@@ -49,7 +49,7 @@ import { ThemeService } from '../core/theme.service';
             }
           </button>
           <!-- Language switch: round like the theme toggle; shows the code ("EN"), the label is read out. -->
-          <a [href]="t().otherLang.href" [attr.hreflang]="t().otherLang.code" [attr.lang]="t().otherLang.code"
+          <a [href]="otherHref()" [attr.hreflang]="t().otherLang.code" [attr.lang]="t().otherLang.code"
              [attr.aria-label]="t().otherLang.label"
              class="grid size-11 place-items-center rounded-full btn-icon text-[13px] font-bold tracking-wide no-underline uppercase">{{ t().otherLang.code }}</a>
           <a [href]="t().cta.href" class="hidden rounded-full btn-primary px-5 py-3 text-[15px] font-semibold no-underline sm:inline-block">
@@ -84,7 +84,7 @@ import { ThemeService } from '../core/theme.service';
                  class="border-b border-line py-3.5 text-lg text-text no-underline hover:text-primary">{{ item.label }}</a>
             }
             <div class="flex flex-wrap items-center justify-between gap-4 py-4">
-              <a [href]="t().otherLang.href" [attr.hreflang]="t().otherLang.code" [attr.lang]="t().otherLang.code"
+              <a [href]="otherHref()" [attr.hreflang]="t().otherLang.code" [attr.lang]="t().otherLang.code"
                  class="text-subtle no-underline">{{ t().otherLang.label }}</a>
               <a [href]="t().cta.href" (click)="menuOpen.set(false)"
                  class="rounded-full btn-primary px-5 py-3 font-semibold no-underline">{{ t().cta.label }}</a>
@@ -113,7 +113,22 @@ export class SiteHeader {
 
   /** All header texts for the current language. */
   protected readonly t = computed(() => (this.isEn() ? EN : HU));
+
+  /** The language switch leads to the same page in the other language when it has a pair. */
+  protected readonly otherHref = computed(() => {
+    const path = this.url().split(/[?#]/)[0] || '/';
+    const pair = this.isEn() ? LANG_PAIRS.find(([, en]) => en === path) : LANG_PAIRS.find(([hu]) => hu === path);
+    return pair ? pair[this.isEn() ? 0 : 1] : this.t().otherLang.href;
+  });
 }
+
+/** Hungarian ↔ English page pairs (keep in sync with the SEO alternates of the pages). */
+const LANG_PAIRS: [string, string][] = [
+  ['/', '/en'],
+  ['/arak', '/en/pricing'],
+  ['/munkaim', '/en/work'],
+  ['/rolam', '/en/about'],
+];
 
 const HU = {
   home: '/',
@@ -139,9 +154,9 @@ const EN: typeof HU = {
   homeLabel: 'RocketWeb – home',
   navLabel: 'Main navigation',
   nav: [
-    { href: '/en#packages', label: 'Packages' },
-    { href: '/en#work', label: 'Work' },
-    { href: '/en#process', label: 'How I work' },
+    { href: '/en/pricing', label: 'Pricing' },
+    { href: '/en/work', label: 'References' },
+    { href: '/en/about', label: 'About me' },
     { href: '/en#contact', label: 'Contact' },
   ],
   cta: { href: '/en#contact', label: 'Free consultation' },

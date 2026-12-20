@@ -1,0 +1,17 @@
+[
+  {
+    "id": "start", "name": "Start", "description": "A one-page site, if you are just starting out.",
+    "monthly": 6900, "oneTime": 59000, "delivery": "1–2 weeks", "featured": false,
+    "features": ["One page, custom design", "Mobile-friendly, very fast (Lighthouse 95+)", "Basic SEO + Google Search Console", "Contact form with GDPR consent", "Hosting, SSL, daily backups*", "30 minutes of changes a month*"]
+  },
+  {
+    "id": "uzleti", "name": "Business", "description": "For when you want your website to bring new clients.",
+    "monthly": 11900, "oneTime": 89000, "delivery": "2–3 weeks", "featured": true,
+    "features": ["3–6 pages", "Service pages with local SEO", "Google Business Profile + Maps setup", "Online booking", "Domain in your name*", "1 hour of changes a month + SEO report*"]
+  },
+  {
+    "id": "pro", "name": "Pro", "description": "For growing companies, in several languages.",
+    "monthly": 18900, "oneTime": 139000, "delivery": "3–4 weeks", "featured": false,
+    "features": ["Up to 15 pages", "Bilingual site (Hungarian + English)", "Edit texts and images yourself", "Up to 5 custom features", "2 hours of changes a month*", "Priority bug fixing*"]
+  }
+]

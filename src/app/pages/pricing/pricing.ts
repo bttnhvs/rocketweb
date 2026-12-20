@@ -87,6 +87,7 @@ export class Pricing {
       description:
         'Weboldal készítés fix áron: Start 6 900 Ft/hó, Üzleti 11 900 Ft/hó, Pro 18 900 Ft/hó, 0 Ft induló díjjal – vagy egyszeri díjjal. Részletes összehasonlítás.',
       path: '/arak',
+      alternates: { hu: '/arak', en: '/en/pricing' },
       jsonLd: [faqPageSchema(faq)],
     });
   }

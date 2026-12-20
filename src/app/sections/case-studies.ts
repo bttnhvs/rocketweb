@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { RevealDirective } from '../shared/reveal.directive';
 import works from '../data/works.json';
+import worksEn from '../data/works.en.json';
 import { Work } from '../models/content';
 
 /** Dots of the decorative quarter-circle arc in the card's top-right corner. */
@@ -9,6 +10,25 @@ const ARC_DOTS = Array.from({ length: 7 }, (_, i) => {
   const angle = (Math.PI / 2) * (i / 6); // 0 → 90°
   return { x: 120 - 92 * Math.cos(angle), y: 92 * Math.sin(angle) };
 });
+
+const TEXT = {
+  hu: {
+    eyebrow: 'Esettanulmány',
+    features: 'Funkciók',
+    visit: 'Megnézem az oldalt ↗',
+    newTab: 'új lapon nyílik',
+    altDesktop: (name: string) => `A ${name} weboldal kezdőlapja`,
+    altPhone: (name: string) => `A ${name} weboldal telefonon`,
+  },
+  en: {
+    eyebrow: 'Case study',
+    features: 'Features',
+    visit: 'Visit the site ↗',
+    newTab: 'opens in a new tab',
+    altDesktop: (name: string) => `The ${name} website home page`,
+    altPhone: (name: string) => `The ${name} website on a phone`,
+  },
+};
 
 /**
  * Case-study cards for the /munkaim page – one per reference (data/works.json).
@@ -22,7 +42,7 @@ const ARC_DOTS = Array.from({ length: 7 }, (_, i) => {
   template: `
     <section class="bg-soft">
       <div class="mx-auto flex max-w-page flex-col gap-10 px-gutter py-section">
-        @for (w of works; track w.name; let i = $index) {
+        @for (w of works(); track w.name; let i = $index) {
           <article
             [appReveal]="i % 2 ? 'right' : 'left'"
             class="relative grid items-center gap-10 overflow-hidden rounded-card border border-line bg-surface p-6 sm:p-10 md:grid-cols-[1.15fr_1fr] md:gap-14 lg:p-12"
@@ -55,7 +75,7 @@ const ARC_DOTS = Array.from({ length: 7 }, (_, i) => {
                     [priority]="i === 0"
                     width="1280"
                     height="800"
-                    [alt]="'A ' + w.name + ' weboldal kezdőlapja'"
+                    [alt]="tx().altDesktop(w.name)"
                     class="block aspect-[16/10] h-auto w-full object-cover object-top"
                   />
                 } @else {
@@ -70,7 +90,7 @@ const ARC_DOTS = Array.from({ length: 7 }, (_, i) => {
                     [ngSrc]="w.mobileImage"
                     width="780"
                     height="1600"
-                    [alt]="'A ' + w.name + ' weboldal telefonon'"
+                    [alt]="tx().altPhone(w.name)"
                     class="block h-auto w-full rounded-[15px]"
                   />
                 </div>
@@ -82,7 +102,7 @@ const ARC_DOTS = Array.from({ length: 7 }, (_, i) => {
             <div class="relative flex flex-col gap-5">
               <p class="m-0 flex items-center gap-3 text-xs font-bold tracking-[0.18em] text-berry uppercase">
                 <span aria-hidden="true" class="h-1.5 w-8 rounded-full bg-[#3fd0c4]"></span>
-                Esettanulmány
+                {{ tx().eyebrow }}
               </p>
               <div class="flex flex-col gap-1.5">
                 <h2 class="m-0 text-4xl leading-tight">
@@ -93,7 +113,7 @@ const ARC_DOTS = Array.from({ length: 7 }, (_, i) => {
               <p class="m-0 text-[15px] leading-relaxed text-muted">{{ w.text }}</p>
 
               @if (w.features?.length) {
-                <ul class="m-0 flex list-none flex-wrap gap-2 p-0" aria-label="Funkciók">
+                <ul class="m-0 flex list-none flex-wrap gap-2 p-0" [attr.aria-label]="tx().features">
                   @for (f of w.features; track f) {
                     <li class="rounded-md bg-soft px-3 py-1.5 text-sm font-semibold text-primary">{{ f }}</li>
                   }
@@ -107,7 +127,7 @@ const ARC_DOTS = Array.from({ length: 7 }, (_, i) => {
                   rel="noopener"
                   class="self-start font-semibold text-primary no-underline underline-offset-4 hover:underline"
                 >
-                  Megnézem az oldalt ↗<span class="sr-only"> ({{ w.name }}, új lapon nyílik)</span>
+                  {{ tx().visit }}<span class="sr-only"> ({{ w.name }}, {{ tx().newTab }})</span>
                 </a>
               }
             </div>
@@ -118,7 +138,10 @@ const ARC_DOTS = Array.from({ length: 7 }, (_, i) => {
   `,
 })
 export class CaseStudiesSection {
-  protected readonly works: Work[] = works;
+  /** Page language: /en/work passes lang="en". */
+  readonly lang = input<'hu' | 'en'>('hu');
+  protected readonly works = computed<Work[]>(() => (this.lang() === 'en' ? worksEn : works));
+  protected readonly tx = computed(() => TEXT[this.lang()]);
   protected readonly arcDots = ARC_DOTS;
 
   /** "Endrődy Hajművek" → "Endrődy" (the part in normal colour). */

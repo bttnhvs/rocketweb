@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Endrődy Wigs",
+    "tag": "Theatrical wig making · Szeged",
+    "text": "A bilingual website for a theatrical wig workshop in Szeged: rococo wigs, an Etsy shop and workshops in one place.",
+    "features": ["Bilingual (HU / EN)", "Gallery", "Workshops", "Mobile-friendly"],
+    "url": "https://e-hajmuvek.netlify.app/",
+    "image": "/works/hajmuvek.jpg",
+    "mobileImage": "/works/hajmuvek-mobile.jpg"
+  },
+  {
+    "name": "Financial Advisory",
+    "tag": "Szeged",
+    "text": "A website for a financial advisor in Szeged: services for individuals and businesses, an online car insurance quote request and a contact form.",
+    "features": ["Insurance quote request", "Contact form", "Mobile-friendly"],
+    "url": "https://d2fquywk7ptpx0.cloudfront.net/",
+    "image": "/works/babarczi.jpg",
+    "mobileImage": "/works/babarczi-mobile.jpg"
+  }
+]

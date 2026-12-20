@@ -26,5 +26,8 @@ export const routes: Routes = [
   { path: 'adatkezeles', loadComponent: () => import('./pages/legal/privacy').then((m) => m.Privacy) },
   { path: 'impresszum', loadComponent: () => import('./pages/legal/imprint').then((m) => m.Imprint) },
   { path: 'en', loadComponent: () => import('./pages/en/en-home').then((m) => m.EnHome) },
+  { path: 'en/pricing', loadComponent: () => import('./pages/en/en-pricing').then((m) => m.EnPricing) },
+  { path: 'en/work', loadComponent: () => import('./pages/en/en-work').then((m) => m.EnWork) },
+  { path: 'en/about', loadComponent: () => import('./pages/en/en-about').then((m) => m.EnAbout) },
   { path: '**', redirectTo: '' },
 ];

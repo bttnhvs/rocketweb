@@ -203,6 +203,7 @@ export class AboutPage {
       description:
         'Üzleti informatika (BSc), digital design (MSc, Anglia), tanácsadás itthon és külföldön, szoftverfejlesztés. Egyedi kóddal építek gyors, biztonságos, ügyfélszerző weboldalakat.',
       path: '/rolam',
+      alternates: { hu: '/rolam', en: '/en/about' },
     });
   }
 }

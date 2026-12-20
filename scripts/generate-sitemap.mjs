@@ -12,13 +12,16 @@ const today = new Date().toISOString().slice(0, 10);
 
 const pages = [
   { path: '/', priority: '1.0', alternates: { hu: '/', en: '/en' } },
-  { path: '/arak', priority: '0.9' },
-  { path: '/munkaim', priority: '0.8' },
-  { path: '/rolam', priority: '0.7' },
+  { path: '/arak', priority: '0.9', alternates: { hu: '/arak', en: '/en/pricing' } },
+  { path: '/munkaim', priority: '0.8', alternates: { hu: '/munkaim', en: '/en/work' } },
+  { path: '/rolam', priority: '0.7', alternates: { hu: '/rolam', en: '/en/about' } },
   { path: '/blog', priority: '0.7' },
   ...blog.map((p) => ({ path: `/blog/${p.slug}`, priority: '0.6' })),
   ...audience.map((a) => ({ path: `/${a.slug}`, priority: '0.8' })),
   { path: '/en', priority: '0.6', alternates: { hu: '/', en: '/en' } },
+  { path: '/en/pricing', priority: '0.5', alternates: { hu: '/arak', en: '/en/pricing' } },
+  { path: '/en/work', priority: '0.5', alternates: { hu: '/munkaim', en: '/en/work' } },
+  { path: '/en/about', priority: '0.5', alternates: { hu: '/rolam', en: '/en/about' } },
   { path: '/adatkezeles', priority: '0.2' },
   { path: '/impresszum', priority: '0.2' },
 ];
