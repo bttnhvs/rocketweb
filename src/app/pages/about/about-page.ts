@@ -1,3 +1,4 @@
+import { SITE } from '../../core/site';
 import { PageIntro } from '../../shared/page-intro';
 import { Component, inject } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
@@ -14,7 +15,7 @@ const PATH = [
   { kind: 'Tanulmányok', title: 'Üzleti informatika', where: 'Alapdiploma (BSc) · Magyarország', text: 'Hogyan szolgálja a technológia egy vállalkozás céljait.' },
   { kind: 'Tanulmányok', title: 'Digital design', where: 'Mesterdiploma (MSc) · Anglia', text: 'Átlátható, szép és könnyen használható felületek tervezése.' },
   { kind: 'Munkatapasztalat', title: 'Tanácsadó cég', where: 'Webdesigner és fejlesztő · Itthon és külföldön', text: 'A megrendelő fejével gondolkodni: mi hozza a legtöbbet.' },
-  { kind: 'Munkatapasztalat', title: 'Szoftverfejlesztő cég', where: 'Szoftverfejlesztő · Magyarország', text: 'Stabil, gyors és hosszú távon is megbízható webes rendszerek.' },
+  { kind: 'Munkatapasztalat', title: 'Szoftverfejlesztő cég', where: 'Szoftverfejlesztő · Magyarország', text: 'Stabil, gyors és hosszú távon is megbízható webes rendszerek.', link: SITE.portfolio },
 ];
 
 /** What matters to me in every project. */
@@ -72,7 +73,8 @@ const VALUES = [
       <div class="flex max-w-[640px] flex-col gap-5">
         <p class="m-0 text-[19px] text-muted">
           Szoftverfejlesztő vagyok. Üzleti informatikát tanultam itthon, digital designt Angliában. Tanácsadó cégnél
-          webdesignerként és fejlesztőként dolgoztam itthon és külföldön, majd szoftverfejlesztőként egy fejlesztőcégnél. Ezt a tudást hozom a te oldaladba is.
+          webdesignerként és fejlesztőként dolgoztam itthon és külföldön, majd szoftverfejlesztőként egy fejlesztőcégnél. Ezt a tudást hozom a te oldaladba is. Fejlesztői munkáimat a
+          <a [href]="site.portfolio" target="_blank" rel="noopener" class="font-semibold text-primary">hevesibettina.com</a> oldalon találod.
         </p>
         <!-- Two tag groups: what the client gets, and the professional toolkit. -->
         @for (group of tagGroups; track group.label) {
@@ -120,6 +122,11 @@ const VALUES = [
               <p class="m-0 mt-2 text-sm font-semibold tracking-wide text-blush">{{ step.where }}</p>
               <h3 class="m-0 text-xl">{{ step.title }}</h3>
               <p class="m-0 text-[15px] text-[#c5dadf]">{{ step.text }}</p>
+              @if (step.link) {
+                <a [href]="step.link" target="_blank" rel="noopener" class="mt-auto pt-2 text-sm font-semibold text-[#3fd0c4]">
+                  Fejlesztői portfólióm ↗<span class="sr-only"> (új lapon nyílik)</span>
+                </a>
+              }
             </li>
           }
         </ol>
@@ -186,6 +193,7 @@ export class AboutPage {
     },
     { label: 'Szakmai eszköztár', soft: false, tags: ['Angular', 'TypeScript', 'UI/UX design', 'Akadálymentesség'] },
   ];
+  protected readonly site = SITE;
   protected readonly path = PATH;
   protected readonly values = VALUES;
 

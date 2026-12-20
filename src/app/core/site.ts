@@ -15,6 +15,8 @@ export const SITE = {
   phoneDisplay: '[TELEFONSZÁM]',
   /** LinkedIn profile URL. WhatsApp uses `phone` (wa.me link), no separate number needed. */
   linkedin: 'https://www.linkedin.com/in/[PROFIL]',
+  /** Bettina's developer portfolio. */
+  portfolio: 'https://hevesibettina.com',
   /**
    * Cal.com booking link without the domain, e.g. "bettina/konzultacio".
    * Empty = the booking box shows a "write to me instead" fallback.
