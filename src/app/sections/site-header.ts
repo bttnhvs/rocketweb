@@ -48,8 +48,10 @@ import { ThemeService } from '../core/theme.service';
               </svg>
             }
           </button>
+          <!-- Language switch: round like the theme toggle; shows the code ("EN"), the label is read out. -->
           <a [href]="t().otherLang.href" [attr.hreflang]="t().otherLang.code" [attr.lang]="t().otherLang.code"
-             class="hidden text-sm text-subtle no-underline hover:text-primary xl:inline">{{ t().otherLang.label }}</a>
+             [attr.aria-label]="t().otherLang.label"
+             class="grid size-11 place-items-center rounded-full btn-icon text-[13px] font-bold tracking-wide no-underline uppercase">{{ t().otherLang.code }}</a>
           <a [href]="t().cta.href" class="hidden rounded-[10px] btn-primary px-5 py-3 text-[15px] font-semibold no-underline sm:inline-block">
             {{ t().cta.label }}
           </a>
