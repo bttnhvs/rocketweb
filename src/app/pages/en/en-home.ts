@@ -21,8 +21,8 @@ import { Package } from '../../models/content';
         Websites that <mark class="bg-blush/70 px-1 text-inherit">bring in clients</mark> for small businesses.
       </h1>
       <p class="m-0 max-w-[640px] text-[19px] text-muted">
-        Fast, mobile-friendly websites that Google can find – built by a software developer with experience in the UK and
-        Hungary. Fixed price, live in two weeks, in English and Hungarian.
+        Fast, mobile-friendly websites that Google can find – built by a software developer with a digital design MSc from the UK and consulting
+        experience in Hungary and abroad. Fixed price, live in two weeks, in English and Hungarian.
       </p>
       <div class="flex flex-wrap gap-3">
         <a href="#contact" class="rounded-full btn-primary px-6 py-4 font-semibold no-underline">Book a free call</a>
@@ -112,7 +112,7 @@ export class EnHome {
     inject(SeoService).set({
       title: 'Web design for small businesses in Budapest – RocketWeb',
       description:
-        'Fast, mobile-friendly websites for small businesses, built by a developer with UK experience. Fixed price, live in two weeks.',
+        'Fast, mobile-friendly websites for small businesses, built by a developer with a UK design degree. Fixed price, live in two weeks.',
       path: '/en',
       lang: 'en',
       alternates: { hu: '/', en: '/en' },

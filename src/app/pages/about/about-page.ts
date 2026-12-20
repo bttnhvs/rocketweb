@@ -6,10 +6,10 @@ import { SeoService } from '../../core/seo.service';
 
 /** Career path, oldest first. Only facts Bettina gave – no invented years or company names. */
 const PATH = [
-  { title: 'Üzleti informatika', where: 'Itthon', text: 'Itt tanultam meg, hogyan szolgálja a technológia egy vállalkozás céljait.' },
-  { title: 'Digital design', where: 'Külföldön', text: 'Ebből jön a szemem a jó dizájnhoz: átlátható, szép és könnyen használható felületek.' },
-  { title: 'Tanácsadó cég', where: 'Consulting', text: 'Megtanultam a megrendelő fejével gondolkodni: mi az üzleti cél, és mi hozza a legtöbbet.' },
-  { title: 'Szoftverfejlesztő', where: 'Magyarország és külföld', text: 'Szoftverfejlesztő cégeknél dolgoztam, itthon és külföldön is, nagy webes alkalmazásokon.' },
+  { title: 'Üzleti informatika', where: 'BSc · Magyarország', text: 'Itt tanultam meg, hogyan szolgálja a technológia egy vállalkozás céljait.' },
+  { title: 'Digital design', where: 'MSc · Anglia', text: 'Ebből jön a szemem a jó dizájnhoz: átlátható, szép és könnyen használható felületek.' },
+  { title: 'Tanácsadó cég', where: 'Itthon és külföldön', text: 'Megtanultam a megrendelő fejével gondolkodni: mi az üzleti cél, és mi hozza a legtöbbet.' },
+  { title: 'Szoftverfejlesztő cég', where: 'Magyarország', text: 'Fejlesztőként webes alkalmazásokat építettem – ezt a tudást hozom a te oldaladba is.' },
 ];
 
 /** What matters to me in every project. */
@@ -51,8 +51,8 @@ const VALUES = [
         <p class="m-0 text-sm font-semibold tracking-[0.08em] text-primary uppercase">Rólam</p>
         <h1 class="m-0 text-[clamp(2.25rem,3.5vw,3.25rem)] font-bold">Szia, Bettina vagyok<span class="text-berry">.</span></h1>
         <p class="m-0 text-[19px] text-muted">
-          Szoftverfejlesztő vagyok. Itthon és külföldön is dolgoztam fejlesztőként, most pedig ugyanezzel a tudással
-          építek weboldalakat kis- és középvállalkozásoknak – olyanokat, amelyek jól néznek ki, biztonságosak,
+          Szoftverfejlesztő vagyok. Üzleti informatikát tanultam itthon, digital designt Angliában, dolgoztam tanácsadó
+          cégnél itthon és külföldön, majd szoftverfejlesztőként. Ezzel a tudással építek weboldalakat kis- és középvállalkozásoknak – olyanokat, amelyek jól néznek ki, biztonságosak,
           és ügyfeleket hoznak.
         </p>
         <ul class="m-0 flex list-none flex-wrap gap-2.5 p-0 text-sm">
@@ -85,7 +85,7 @@ const VALUES = [
               <span class="grid size-9 place-items-center rounded-full bg-[#3fd0c4] font-display text-sm font-bold text-[#0b2a33]" aria-hidden="true">
                 {{ i + 1 }}
               </span>
-              <p class="m-0 mt-2 text-xs font-bold tracking-[0.14em] text-blush uppercase">{{ step.where }}</p>
+              <p class="m-0 mt-2 text-sm font-semibold tracking-wide text-blush">{{ step.where }}</p>
               <h3 class="m-0 text-xl">{{ step.title }}</h3>
               <p class="m-0 text-[15px] text-[#c5dadf]">{{ step.text }}</p>
             </li>
@@ -154,7 +154,7 @@ export class AboutPage {
     inject(SeoService).set({
       title: 'Rólam – Bettina, webfejlesztő – RocketWeb',
       description:
-        'Üzleti informatika, digital design, tanácsadó és szoftverfejlesztő cégek itthon és külföldön. Egyedi kóddal építek gyors, biztonságos, ügyfélszerző weboldalakat.',
+        'Üzleti informatika (BSc), digital design (MSc, Anglia), tanácsadás itthon és külföldön, szoftverfejlesztés. Egyedi kóddal építek gyors, biztonságos, ügyfélszerző weboldalakat.',
       path: '/rolam',
     });
   }

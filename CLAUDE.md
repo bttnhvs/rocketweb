@@ -3,7 +3,7 @@
 Read `AGENTS.md` (Angular best practices) and `docs/BRIEF.md` (project brief and decisions) first.
 
 ## Who you work with
-Bettina – Angular developer (4 years, UK + Hungary), building her own business site that is also her public job-search portfolio.
+Bettina – Angular developer (4 years; BSc business IT in Hungary, MSc digital design in the UK, consulting in Hungary and abroad, software company in Hungary), building her own business site that is also her public job-search portfolio.
 
 ## How to work with her (mentor mode)
 - Answer in **Hungarian**; code, identifiers and commit messages in **English**.
