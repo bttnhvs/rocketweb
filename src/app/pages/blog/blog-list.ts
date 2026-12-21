@@ -17,24 +17,24 @@ import { SeoService } from '../../core/seo.service';
     <app-page-intro [eyebrow]="t().eyebrow" [title]="t().title" [intro]="t().intro" />
 
     <section class="bg-soft">
-      <!-- One wide card per post (same width as the contact card): cover left, summary right. -->
-      <ul class="mx-auto m-0 flex max-w-page list-none flex-col gap-6 px-gutter py-section">
+      <!-- Two cards per row from md up: cover on top, summary below. -->
+      <ul class="mx-auto m-0 grid max-w-page list-none gap-6 px-gutter py-section md:grid-cols-2">
         @for (post of posts(); track post.slug) {
           <li>
             <a
               [href]="t().base + '/' + post.slug"
-              class="grid overflow-hidden rounded-[20px] border border-line bg-surface no-underline transition-transform hover:-translate-y-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]"
+              class="flex h-full flex-col overflow-hidden rounded-[20px] border border-line bg-surface no-underline transition-transform hover:-translate-y-1"
             >
-              <span class="block md:h-full [&_svg]:md:h-full"><app-blog-cover [theme]="post.cover" /></span>
-              <span class="flex flex-col justify-center gap-4 p-7 sm:p-10">
+              <span class="block"><app-blog-cover [theme]="post.cover" /></span>
+              <span class="flex grow flex-col gap-4 p-7 sm:p-8">
                 <span class="self-start rounded-full bg-soft px-3 py-1 text-xs font-semibold text-primary">{{ post.tag }}</span>
-                <span class="font-display text-[clamp(1.5rem,2.2vw,2rem)] leading-tight font-semibold text-text">{{ post.title }}</span>
+                <span class="font-display text-[clamp(1.35rem,1.8vw,1.65rem)] leading-tight font-semibold text-text">{{ post.title }}</span>
                 <span class="text-muted">{{ post.description }}</span>
                 <span class="text-sm text-subtle">
                   <time [attr.datetime]="post.date">{{ t().formatDate(post.date) }}</time>
                   · {{ t().minutes(post.readingMinutes) }}
                 </span>
-                <span class="font-semibold text-primary">{{ t().read }}</span>
+                <span class="mt-auto font-semibold text-primary">{{ t().read }}</span>
               </span>
             </a>
           </li>
