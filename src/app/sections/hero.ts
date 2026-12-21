@@ -99,7 +99,7 @@ const TEXT = {
   styles: `
     /* All colours are theme variables: a light poster by default, the dark space poster in .dark. */
     .hero {
-      --h-bg: #cde8ee;
+      --h-bg: linear-gradient(160deg, #e4f3f6 0%, #cde8ee 45%, #b3dbe4 100%);
       --h-glow-1: rgb(255 255 255 / 0.45);
       --h-glow-2: rgb(157 23 77 / 0.12);
       --h-text: #0b2a33;
