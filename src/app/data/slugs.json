@@ -1,0 +1,100 @@
+{
+  "audience": [
+    "weboldal-fodrasznak",
+    "weboldal-edzonek",
+    "weboldal-szakiparosnak",
+    "weboldal-kezmuvesnek",
+    "weboldal-etteremnek",
+    "weboldal-szallashelynek",
+    "weboldal-terapeutanak",
+    "weboldal-tanacsadonak",
+    "weboldal-tanarnak",
+    "weboldal-fotosnak",
+    "weboldal-autoszerviznek",
+    "weboldal-rendezvenyszervezonek"
+  ],
+  "blog": [
+    "mennyibe-kerul-egy-weboldal",
+    "weboldalepito-vagy-webfejleszto",
+    "google-terkep-helyi-talalatok",
+    "mi-keruljon-a-weboldalra",
+    "weboldal-megujitas-google-helyezes",
+    "domain-tarhely-ssl-erthetoen"
+  ],
+  "audienceEn": [
+    {
+      "slug": "website-for-hairdressers",
+      "huSlug": "weboldal-fodrasznak"
+    },
+    {
+      "slug": "website-for-trainers",
+      "huSlug": "weboldal-edzonek"
+    },
+    {
+      "slug": "website-for-tradespeople",
+      "huSlug": "weboldal-szakiparosnak"
+    },
+    {
+      "slug": "website-for-makers",
+      "huSlug": "weboldal-kezmuvesnek"
+    },
+    {
+      "slug": "website-for-restaurants",
+      "huSlug": "weboldal-etteremnek"
+    },
+    {
+      "slug": "website-for-guesthouses",
+      "huSlug": "weboldal-szallashelynek"
+    },
+    {
+      "slug": "website-for-therapists",
+      "huSlug": "weboldal-terapeutanak"
+    },
+    {
+      "slug": "website-for-consultants",
+      "huSlug": "weboldal-tanacsadonak"
+    },
+    {
+      "slug": "website-for-teachers",
+      "huSlug": "weboldal-tanarnak"
+    },
+    {
+      "slug": "website-for-photographers",
+      "huSlug": "weboldal-fotosnak"
+    },
+    {
+      "slug": "website-for-car-services",
+      "huSlug": "weboldal-autoszerviznek"
+    },
+    {
+      "slug": "website-for-event-planners",
+      "huSlug": "weboldal-rendezvenyszervezonek"
+    }
+  ],
+  "blogEn": [
+    {
+      "slug": "how-much-does-a-website-cost",
+      "huSlug": "mennyibe-kerul-egy-weboldal"
+    },
+    {
+      "slug": "website-builder-or-web-developer",
+      "huSlug": "weboldalepito-vagy-webfejleszto"
+    },
+    {
+      "slug": "show-up-on-google-maps",
+      "huSlug": "google-terkep-helyi-talalatok"
+    },
+    {
+      "slug": "what-should-a-small-business-website-include",
+      "huSlug": "mi-keruljon-a-weboldalra"
+    },
+    {
+      "slug": "website-redesign-without-losing-rankings",
+      "huSlug": "weboldal-megujitas-google-helyezes"
+    },
+    {
+      "slug": "domain-hosting-ssl-explained",
+      "huSlug": "domain-tarhely-ssl-erthetoen"
+    }
+  ]
+}

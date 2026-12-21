@@ -1,4 +1,7 @@
-// Generates public/sitemap.xml before every build (npm "prebuild" hook).
+// Generates public/sitemap.xml and src/app/data/slugs.json before every build (npm "prebuild" hook).
+// slugs.json keeps only the slugs of the trade pages and blog posts: the routes and the
+// language pairs need just these, and importing the full JSON files would put every
+// post's text into main.js (slower first load). A unit test checks it is up to date.
 // Trade pages and blog posts come from the *.en.json files (their huSlug is the
 // Hungarian pair), so a new entry automatically lands in the sitemap.
 // Keep the pair list in sync with src/app/core/lang-pairs.ts and SITE_URL with src/app/core/site.ts.
@@ -9,6 +12,16 @@ const root = new URL('../', import.meta.url);
 
 const audienceEn = JSON.parse(await readFile(new URL('src/app/data/audience.en.json', root), 'utf8'));
 const blogEn = JSON.parse(await readFile(new URL('src/app/data/blog.en.json', root), 'utf8'));
+const audienceHu = JSON.parse(await readFile(new URL('src/app/data/audience.json', root), 'utf8'));
+const blogHu = JSON.parse(await readFile(new URL('src/app/data/blog.json', root), 'utf8'));
+
+const slugs = {
+  audience: audienceHu.map((a) => a.slug),
+  blog: blogHu.map((p) => p.slug),
+  audienceEn: audienceEn.map((a) => ({ slug: a.slug, huSlug: a.huSlug })),
+  blogEn: blogEn.map((p) => ({ slug: p.slug, huSlug: p.huSlug })),
+};
+await writeFile(new URL('src/app/data/slugs.json', root), JSON.stringify(slugs, null, 2) + '\n');
 const today = new Date().toISOString().slice(0, 10);
 
 /** [Hungarian path, English path, priority of the Hungarian page] */
