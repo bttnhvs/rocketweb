@@ -113,8 +113,6 @@ const TEXT = {
         <div appReveal class="contact-card space-dots relative grid gap-10 overflow-hidden rounded-[20px] p-7 sm:p-10 md:grid-cols-[1fr_1.35fr] md:gap-12 lg:p-12">
           <!-- Decorations (purely visual) -->
           <span aria-hidden="true" class="deco deco-quarter"></span>
-          <span aria-hidden="true" class="deco deco-planet"><span class="deco-ring"></span></span>
-          <span aria-hidden="true" class="deco deco-moon"></span>
           <span aria-hidden="true" class="deco deco-dot"></span>
           <span aria-hidden="true" class="deco deco-bracket"></span>
 
@@ -235,16 +233,10 @@ const TEXT = {
       --dots-size: 520px 380px;
     }
     .deco { position: absolute; pointer-events: none; }
-    /* Pink quarter circle at the top edge. */
-    .deco-quarter { top: 0; left: 40%; width: 34px; height: 34px; background: #ff2ec4; border-radius: 0 0 0 100%; }
-    /* Yellow planet with a pink ring, peeking in at the top right. */
-    .deco-planet { top: -46px; right: 6%; width: 120px; height: 120px; border-radius: 50%; background: #eaff00; }
-    .deco-ring { position: absolute; left: -26px; top: 46px; width: 172px; height: 30px; border: 3px solid #ff2ec4; border-radius: 50%; transform: rotate(-14deg); }
-    /* Big teal circle bottom left + a small teal dot. */
-    .deco-moon { left: -70px; bottom: -90px; width: 220px; height: 220px; border-radius: 50%; background: #0e4a5a; }
-    .deco-dot { left: 30%; bottom: 36px; width: 14px; height: 14px; border-radius: 50%; background: #2dd4bf; }
-    /* Yellow bracket in the bottom right corner. */
-    .deco-bracket { right: 22px; bottom: 0; width: 48px; height: 64px; border-top: 4px solid #eaff00; border-left: 4px solid #eaff00; }
+    /* Only a few small, soft accents (no big planets): blush quarter circle, teal dot, light-teal corner. */
+    .deco-quarter { top: 0; left: 40%; width: 28px; height: 28px; background: #f4b6cc; border-radius: 0 0 0 100%; opacity: 0.85; }
+    .deco-dot { left: 30%; bottom: 36px; width: 10px; height: 10px; border-radius: 50%; background: #3fd0c4; }
+    .deco-bracket { right: 22px; bottom: 0; width: 40px; height: 52px; border-top: 3px solid #7fd6df; border-left: 3px solid #7fd6df; opacity: 0.7; }
 
     .form-card { background: #ffffff; color: #0b2a33; }
     .field { display: flex; flex-direction: column; gap: 6px; }
