@@ -5,13 +5,14 @@ import { SiteHeader } from './sections/site-header';
 import { SiteFooter } from './sections/site-footer';
 import { CookieBanner } from './shared/cookie-banner';
 import { ScrollUi } from './shared/scroll-ui';
+import { injectPageLang } from './core/page-lang';
 
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet, SiteHeader, SiteFooter, CookieBanner, ScrollUi],
   template: `
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-surface focus:px-4 focus:py-2">
-      Ugrás a tartalomhoz
+      {{ lang() === 'en' ? 'Skip to content' : 'Ugrás a tartalomhoz' }}
     </a>
     <app-site-header />
     <main id="main">
@@ -23,6 +24,8 @@ import { ScrollUi } from './shared/scroll-ui';
   `,
 })
 export class App {
+  protected readonly lang = injectPageLang();
+
   constructor() {
     // The router scrolls to #anchors itself (anchorScrolling) and ignores CSS
     // scroll-padding, so tell it to leave room for the sticky header (+8px air).

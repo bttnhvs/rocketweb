@@ -1,4 +1,5 @@
 import { Component, DestroyRef, afterNextRender, inject, signal } from '@angular/core';
+import { injectPageLang } from '../core/page-lang';
 
 /**
  * Scroll helpers, shown on every page:
@@ -20,7 +21,7 @@ import { Component, DestroyRef, afterNextRender, inject, signal } from '@angular
 
     <button
       type="button"
-      aria-label="Vissza az oldal tetejére"
+      [attr.aria-label]="lang() === 'en' ? 'Back to top' : 'Vissza az oldal tetejére'"
       (click)="toTop()"
       class="fixed right-5 bottom-5 z-30 grid size-12 place-items-center rounded-full btn-icon shadow-[0_8px_20px_-8px_rgba(11,42,51,0.45)] transition-[opacity,translate] duration-300"
       [class]="showTop() ? 'opacity-100' : 'pointer-events-none translate-y-3 opacity-0'"
@@ -35,6 +36,7 @@ import { Component, DestroyRef, afterNextRender, inject, signal } from '@angular
 })
 export class ScrollUi {
   /** 0 → 1: share of the page scrolled. */
+  protected readonly lang = injectPageLang();
   protected readonly progress = signal(0);
   protected readonly showTop = signal(false);
 

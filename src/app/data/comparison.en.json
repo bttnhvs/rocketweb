@@ -1,0 +1,34 @@
+[
+  {
+    "title": "The site",
+    "rows": [
+      { "label": "Number of pages", "values": ["1 page", "3–6 pages", "up to 15 pages"] },
+      { "label": "Delivery time", "values": ["1–2 weeks", "2–3 weeks", "3–4 weeks"] },
+      { "label": "Custom design", "values": [true, true, true] },
+      { "label": "Mobile-friendly, very fast (Lighthouse 95+)", "values": [true, true, true] },
+      { "label": "Contact form with GDPR consent", "values": [true, true, true] },
+      { "label": "Online booking", "values": [false, true, true] },
+      { "label": "Bilingual site (Hungarian + English)", "values": ["+29,000 HUF", "+29,000 HUF", true] },
+      { "label": "Change texts and images yourself", "values": [false, false, true] },
+      { "label": "Custom features", "values": [false, false, "up to 5"] }
+    ]
+  },
+  {
+    "title": "Findability (SEO)",
+    "rows": [
+      { "label": "Basic SEO + Google Search Console", "values": [true, true, true] },
+      { "label": "Service pages with local SEO", "values": [false, true, true] },
+      { "label": "Google Business Profile + Maps setup", "values": [false, true, true] }
+    ]
+  },
+  {
+    "title": "Included in the monthly plan",
+    "rows": [
+      { "label": "Hosting, SSL, daily backups", "values": [true, true, true] },
+      { "label": "Domain in your name", "values": [false, true, true] },
+      { "label": "Monthly change allowance", "values": ["30 minutes", "1 hour", "2 hours"] },
+      { "label": "Monthly SEO report", "values": [false, true, true] },
+      { "label": "Priority bug fixing", "values": [false, false, true] }
+    ]
+  }
+]

@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { PageIntro } from '../../shared/page-intro';
 import { SocialLinks } from '../../shared/social-links';
-import { EnContact } from './en-contact';
+import { ContactSection } from '../../sections/contact';
 import { SeoService } from '../../core/seo.service';
 import { SITE } from '../../core/site';
 
@@ -26,7 +26,7 @@ const VALUES = [
 /** /en/about – English pair of /rolam, same structure. */
 @Component({
   selector: 'app-en-about',
-  imports: [NgOptimizedImage, PageIntro, SocialLinks, EnContact],
+  imports: [NgOptimizedImage, PageIntro, SocialLinks, ContactSection],
   template: `
     <app-page-intro eyebrow="About me" title="Hi, I'm Bettina" intro="I build websites for small and medium-sized businesses – beautiful, secure and bringing in clients." />
 
@@ -108,7 +108,7 @@ const VALUES = [
       </div>
     </section>
 
-    <app-en-contact />
+    <app-contact lang="en" />
   `,
 })
 export class EnAbout {

@@ -1,6 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, input, signal } from '@angular/core';
 import { RevealDirective } from '../shared/reveal.directive';
 import audience from '../data/audience.json';
+import audienceEn from '../data/audience.en.json';
 import { Audience } from '../models/content';
 
 const DEFAULT_THEME = { color: '#3fd0c4', icon: 'M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z' };
@@ -33,6 +34,25 @@ const THEMES: Record<string, { color: string; icon: string }> = {
   'weboldal-rendezvenyszervezonek': { color: '#7fd6df', icon: 'M12 15c3 0 5-3 5-6.5A5 5 0 0 0 7 8.5C7 12 9 15 12 15ZM12 15l-1 2h2ZM12 17c0 2-2 2-2 4' },
 };
 
+const TEXT = {
+  hu: {
+    title: 'Kinek szól?',
+    subtitle: (n: number) => `${n} szakma, és még sok más – ha a tiéd nincs köztük, az se baj.`,
+    play: 'Görgetés indítása',
+    pause: 'Görgetés megállítása',
+    listLabel: 'Szakmák, akiknek weboldalt készítek',
+    base: '/',
+  },
+  en: {
+    title: 'Who is it for?',
+    subtitle: (n: number) => `${n} trades and many more – if yours is not among them, that is fine too.`,
+    play: 'Start scrolling',
+    pause: 'Stop scrolling',
+    listLabel: 'Trades I build websites for',
+    base: '/en/',
+  },
+};
+
 /**
  * "Kinek szól?" – an endless, slowly scrolling row (marquee) of audience cards.
  * How it works: the list is rendered twice in one track and the track moves by
@@ -52,13 +72,13 @@ const THEMES: Record<string, { color: string; icon: string }> = {
       <div class="mx-auto flex max-w-page flex-col gap-8 px-gutter pt-section">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div class="flex flex-col gap-2">
-            <h2 appReveal class="m-0 text-4xl">Kinek szól?</h2>
-            <p class="m-0 text-[#c5dadf]">{{ items.length }} szakma, és még sok más – ha a tiéd nincs köztük, az se baj.</p>
+            <h2 appReveal class="m-0 text-4xl">{{ tx().title }}</h2>
+            <p class="m-0 text-[#c5dadf]">{{ tx().subtitle(items().length) }}</p>
           </div>
           <button
             type="button"
             class="grid size-11 place-items-center rounded-full border border-[#1b5361] bg-[#0f3540] text-[#eaf4f5] transition-colors hover:border-[#3fd0c4] motion-reduce:hidden"
-            [attr.aria-label]="paused() ? 'Görgetés indítása' : 'Görgetés megállítása'"
+            [attr.aria-label]="paused() ? tx().play : tx().pause"
             [attr.aria-pressed]="paused()"
             (click)="paused.set(!paused())"
           >
@@ -76,19 +96,19 @@ const THEMES: Record<string, { color: string; icon: string }> = {
       <div class="marquee overflow-hidden" [class.paused]="paused()">
         <div class="track">
           @for (copy of [0, 1]; track copy) {
-            <ul class="m-0 flex list-none gap-5 p-0 pr-5" [attr.aria-hidden]="copy === 1 ? 'true' : null" [attr.aria-label]="copy === 0 ? 'Szakmák, akiknek weboldalt készítek' : null">
-              @for (item of items; track item.slug; let i = $index) {
+            <ul class="m-0 flex list-none gap-5 p-0 pr-5" [attr.aria-hidden]="copy === 1 ? 'true' : null" [attr.aria-label]="copy === 0 ? tx().listLabel : null">
+              @for (item of items(); track item.slug; let i = $index) {
                 <li class="w-[280px] shrink-0">
                   <a
-                    [href]="'/' + item.slug"
+                    [href]="tx().base + item.slug"
                     [attr.tabindex]="copy === 1 ? -1 : null"
                     class="tile relative flex h-full flex-col gap-2 overflow-hidden rounded-card p-7 pt-24 no-underline transition-transform hover:-translate-y-1"
-                    [style.--c]="theme(item.slug).color"
+                    [style.--c]="theme(item.huSlug ?? item.slug).color"
                   >
                     <!-- Planet with the trade's icon (decorative) -->
                     <span aria-hidden="true" class="planet">
                       <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path [attr.d]="theme(item.slug).icon" />
+                        <path [attr.d]="theme(item.huSlug ?? item.slug).icon" />
                       </svg>
                     </span>
                     <span aria-hidden="true" class="ring"></span>
@@ -175,6 +195,8 @@ export class AudienceSection {
     return THEMES[slug] ?? DEFAULT_THEME;
   }
 
-  protected readonly items = audience as Audience[];
+  readonly lang = input<'hu' | 'en'>('hu');
+  protected readonly tx = computed(() => TEXT[this.lang()]);
+  protected readonly items = computed(() => (this.lang() === 'en' ? audienceEn : audience) as Audience[]);
   protected readonly paused = signal(false);
 }

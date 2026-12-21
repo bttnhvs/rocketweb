@@ -2,15 +2,15 @@ import { Component, inject } from '@angular/core';
 import { PageIntro } from '../../shared/page-intro';
 import { BookingSection } from '../../sections/booking';
 import { SeoService } from '../../core/seo.service';
-import { EnContact } from './en-contact';
+import { ContactSection } from '../../sections/contact';
 
 /** /en/contact – English pair of /kapcsolat: contact details + online booking. */
 @Component({
   selector: 'app-en-contact-page',
-  imports: [PageIntro, EnContact, BookingSection],
+  imports: [PageIntro, ContactSection, BookingSection],
   template: `
     <app-page-intro eyebrow="Contact" title="Let's talk" intro="Send me a message, or book a free online consultation in my calendar." />
-    <app-en-contact />
+    <app-contact lang="en" />
     <app-booking lang="en" />
   `,
 })

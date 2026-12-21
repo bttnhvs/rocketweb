@@ -1,13 +1,15 @@
 import { Component, inject } from '@angular/core';
 import { PageIntro } from '../../shared/page-intro';
 import { PackagesSection } from '../../sections/packages';
-import { EnContact } from './en-contact';
+import { ComparisonSection } from '../../sections/comparison';
+import { FaqSection } from '../../sections/faq';
+import { ContactSection } from '../../sections/contact';
 import { SeoService } from '../../core/seo.service';
 
 /** /en/pricing – English pair of /arak. */
 @Component({
   selector: 'app-en-pricing',
-  imports: [PageIntro, PackagesSection, EnContact],
+  imports: [PageIntro, PackagesSection, ComparisonSection, FaqSection, ContactSection],
   template: `
     <app-page-intro
       eyebrow="Pricing"
@@ -15,6 +17,7 @@ import { SeoService } from '../../core/seo.service';
       intro="Three packages at a fixed price – pay monthly or once, with no hidden costs."
     />
     <div class="bg-soft"><app-packages lang="en" /></div>
+    <app-comparison lang="en" />
 
     <section class="mx-auto flex max-w-page flex-col gap-8 px-gutter py-section">
       <h2 class="m-0 text-4xl">Monthly or one-off?</h2>
@@ -28,7 +31,8 @@ import { SeoService } from '../../core/seo.service';
       </div>
     </section>
 
-    <app-en-contact />
+    <app-faq lang="en" />
+    <app-contact lang="en" />
   `,
 })
 export class EnPricing {

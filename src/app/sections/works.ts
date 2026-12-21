@@ -1,8 +1,32 @@
-import { Component } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { RevealDirective } from '../shared/reveal.directive';
 import works from '../data/works.json';
+import worksEn from '../data/works.en.json';
 import { Work } from '../models/content';
+
+const TEXT = {
+  hu: {
+    title: 'Munkáim',
+    more: 'Részletesen a munkáimról →',
+    moreHref: '/munkaim',
+    screenshot: 'Képernyőkép',
+    visit: 'Megnézem az élő oldalt →',
+    newTab: 'új lapon nyílik',
+    altHome: (name: string) => `A ${name} weboldal kezdőlapja`,
+    altPhone: (name: string) => `A ${name} weboldal telefonon`,
+  },
+  en: {
+    title: 'Work',
+    more: 'More about my work →',
+    moreHref: '/en/work',
+    screenshot: 'Screenshot',
+    visit: 'See the live site →',
+    newTab: 'opens in a new tab',
+    altHome: (name: string) => `Home page of the ${name} website`,
+    altPhone: (name: string) => `The ${name} website on a phone`,
+  },
+};
 
 /**
  * "Munkáim" – references from data/works.json.
@@ -15,14 +39,14 @@ import { Work } from '../models/content';
   selector: 'app-works',
   imports: [NgOptimizedImage, RevealDirective],
   template: `
-    <section id="munkaim" class="space-dots bg-band text-[#eaf4f5] [--dots-size:560px_420px]">
+    <section [id]="lang() === 'en' ? 'work' : 'munkaim'" class="space-dots bg-band text-[#eaf4f5] [--dots-size:560px_420px]">
       <div class="mx-auto flex max-w-page flex-col gap-10 px-gutter py-section">
         <div class="flex flex-wrap items-end justify-between gap-4">
-          <h2 appReveal class="m-0 text-4xl">Munkáim<span class="text-blush">.</span></h2>
-          <a href="/munkaim" class="font-semibold text-blush underline-offset-4 hover:underline">Részletesen a munkáimról →</a>
+          <h2 appReveal class="m-0 text-4xl">{{ tx().title }}<span class="text-blush">.</span></h2>
+          <a [href]="tx().moreHref" class="font-semibold text-blush underline-offset-4 hover:underline">{{ tx().more }}</a>
         </div>
         <div class="grid gap-8 md:grid-cols-2">
-          @for (w of works; track w.name; let i = $index) {
+          @for (w of works(); track w.name; let i = $index) {
             <article [appReveal]="i % 2 ? 'right' : 'left'" class="flex flex-col gap-4">
               <!-- Browser frame, with the phone view next to it (not on top, so the screenshot stays visible) -->
               <div class="flex items-end gap-3">
@@ -40,11 +64,11 @@ import { Work } from '../models/content';
                     [ngSrc]="w.image"
                     width="1280"
                     height="800"
-                    [alt]="'A ' + w.name + ' weboldal kezdőlapja'"
+                    [alt]="tx().altHome(w.name)"
                     class="block aspect-[16/10] h-auto w-full object-cover object-top"
                   />
                 } @else {
-                  <div class="grid aspect-[16/10] place-items-center text-sm text-[#8fb3bb]">[Képernyőkép: {{ w.name }}]</div>
+                  <div class="grid aspect-[16/10] place-items-center text-sm text-[#8fb3bb]">[{{ tx().screenshot }}: {{ w.name }}]</div>
                 }
               </div>
 
@@ -58,7 +82,7 @@ import { Work } from '../models/content';
                     [ngSrc]="w.mobileImage"
                     width="780"
                     height="1600"
-                    [alt]="'A ' + w.name + ' weboldal telefonon'"
+                    [alt]="tx().altPhone(w.name)"
                     class="block h-auto w-full rounded-[14px]"
                   />
                 </div>
@@ -78,7 +102,7 @@ import { Work } from '../models/content';
                   rel="noopener"
                   class="self-start font-semibold text-blush underline-offset-4 hover:underline"
                 >
-                  Megnézem az élő oldalt →<span class="sr-only"> ({{ w.name }}, új lapon nyílik)</span>
+                  {{ tx().visit }}<span class="sr-only"> ({{ w.name }}, {{ tx().newTab }})</span>
                 </a>
               }
             </article>
@@ -89,7 +113,9 @@ import { Work } from '../models/content';
   `,
 })
 export class WorksSection {
-  protected readonly works: Work[] = works;
+  readonly lang = input<'hu' | 'en'>('hu');
+  protected readonly tx = computed(() => TEXT[this.lang()]);
+  protected readonly works = computed<Work[]>(() => (this.lang() === 'en' ? worksEn : works));
 
   /** "https://e-hajmuvek.netlify.app/" → "e-hajmuvek.netlify.app" for the address bar. */
   protected host(url: string): string {

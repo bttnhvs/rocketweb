@@ -3,7 +3,6 @@ import { BlogCover } from './blog-cover';
 import { BLOG, Lang } from './blog-text';
 import { PageIntro } from '../../shared/page-intro';
 import { ContactSection } from '../../sections/contact';
-import { EnContact } from '../en/en-contact';
 import { SeoService } from '../../core/seo.service';
 import { SITE } from '../../core/site';
 
@@ -14,7 +13,7 @@ import { SITE } from '../../core/site';
  */
 @Component({
   selector: 'app-blog-post',
-  imports: [PageIntro, ContactSection, EnContact, BlogCover],
+  imports: [PageIntro, ContactSection, BlogCover],
   template: `
     <app-page-intro eyebrow="Blog" [title]="post().title" [intro]="post().intro" narrow>
       <p class="m-0 text-sm text-subtle">
@@ -39,11 +38,7 @@ import { SITE } from '../../core/site';
       </article>
     </div>
 
-    @if (lang() === 'en') {
-      <app-en-contact />
-    } @else {
-      <app-contact />
-    }
+    <app-contact [lang]="lang() === 'en' ? 'en' : 'hu'" />
   `,
 })
 export class BlogPostPage implements OnInit {

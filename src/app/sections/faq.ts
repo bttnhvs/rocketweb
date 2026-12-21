@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { RevealDirective } from '../shared/reveal.directive';
 import faq from '../data/faq.json';
+import faqEn from '../data/faq.en.json';
 import { FaqItem } from '../models/content';
 /**
  * FAQ – native <details>, already accessible (keyboard, screen readers, find-in-page).
@@ -67,11 +68,11 @@ import { FaqItem } from '../models/content';
     }
   `,
   template: `
-    <section id="gyik" class="border-t border-line bg-soft">
+    <section [id]="lang() === 'en' ? 'faq' : 'gyik'" class="border-t border-line bg-soft">
       <div class="mx-auto flex max-w-[860px] flex-col gap-8 px-gutter py-section">
-        <h2 appReveal class="m-0 text-4xl">Gyakori kérdések</h2>
+        <h2 appReveal class="m-0 text-4xl">{{ lang() === 'en' ? 'Frequently asked questions' : 'Gyakori kérdések' }}</h2>
         <div>
-          @for (q of items; track q.question) {
+          @for (q of items(); track q.question) {
             <details class="border-b border-line">
               <summary
                 class="flex items-center justify-between gap-6 py-5 font-display text-[19px] font-semibold transition-colors hover:text-primary"
@@ -91,5 +92,6 @@ import { FaqItem } from '../models/content';
   `,
 })
 export class FaqSection {
-  protected readonly items: FaqItem[] = faq;
+  readonly lang = input<'hu' | 'en'>('hu');
+  protected readonly items = computed<FaqItem[]>(() => (this.lang() === 'en' ? faqEn : faq));
 }

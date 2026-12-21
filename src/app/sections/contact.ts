@@ -1,4 +1,4 @@
-import { Component, ElementRef, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, computed, input, signal, viewChild } from '@angular/core';
 import { FormField, email, form, required, submit, validate } from '@angular/forms/signals';
 import { RevealDirective } from '../shared/reveal.directive';
 import { SITE } from '../core/site';
@@ -6,13 +6,90 @@ import { SocialLinks } from '../shared/social-links';
 
 type SendStatus = 'idle' | 'sending' | 'sent' | 'error';
 
-/** Values must match PACKAGES in server/contact.ts. */
-const PACKAGE_OPTIONS = [
-  { value: 'unsure', label: 'Még nem tudom' },
-  { value: 'start', label: 'Start' },
-  { value: 'uzleti', label: 'Üzleti' },
-  { value: 'pro', label: 'Pro' },
-];
+/** Values must match PACKAGES in server/contact.ts; only the labels are translated. */
+const PACKAGE_OPTIONS = {
+  hu: [
+    { value: 'unsure', label: 'Még nem tudom' },
+    { value: 'start', label: 'Start' },
+    { value: 'uzleti', label: 'Üzleti' },
+    { value: 'pro', label: 'Pro' },
+  ],
+  en: [
+    { value: 'unsure', label: 'Not sure yet' },
+    { value: 'start', label: 'Start' },
+    { value: 'uzleti', label: 'Business' },
+    { value: 'pro', label: 'Pro' },
+  ],
+};
+
+/** All visible texts per language. Validation messages are keyed by the Hungarian schema message. */
+const TEXT = {
+  hu: {
+    id: 'kapcsolat',
+    eyebrow: 'Kapcsolat',
+    title: 'Kezdjük el',
+    titleAccent: 'együtt!',
+    intro: 'Írd meg pár mondatban, mivel foglalkozol, és milyen weboldalt szeretnél. Hamarosan válaszolok, és küldök egy ingyenes árajánlatot.',
+    booking: 'Vagy foglalj időpontot a naptáramban →',
+    bookingHref: '/kapcsolat#idopont',
+    sentTitle: 'Köszönöm, megkaptam az üzeneted!',
+    sentText: 'Hamarosan jelentkezem a megadott elérhetőségeden.',
+    honeypot: 'Ezt hagyd üresen:',
+    name: 'Név',
+    namePh: 'Kovács Anna',
+    email: 'E-mail',
+    emailPh: 'anna@pelda.hu',
+    phone: 'Telefon',
+    optional: '(nem kötelező)',
+    package: 'Melyik csomag érdekel?',
+    message: 'Miben segíthetek?',
+    messagePh: 'pl. Fodrászszalonomnak szeretnék egy oldalt online időpontfoglalással. Kérek visszahívást.',
+    consentBefore: 'Elolvastam az',
+    consentLink: 'adatkezelési tájékoztatót',
+    consentHref: '/adatkezeles',
+    consentAfter: ', és hozzájárulok, hogy a megadott adataimat a kapcsolatfelvétel céljából kezeld.',
+    error: 'Nem sikerült elküldeni. Próbáld újra, vagy írj közvetlenül:',
+    sending: 'Küldés…',
+    submit: 'Ajánlatot kérek →',
+    errors: {} as Record<string, string>,
+  },
+  en: {
+    id: 'contact',
+    eyebrow: 'Contact',
+    title: "Let's start",
+    titleAccent: 'together!',
+    intro: 'Tell me in a few sentences what you do and what kind of website you would like. I will reply soon with a free quote.',
+    booking: 'Or book a time in my calendar →',
+    bookingHref: '/en/contact#booking',
+    sentTitle: 'Thank you, I got your message!',
+    sentText: 'I will get back to you soon at the contact details you gave.',
+    honeypot: 'Leave this empty:',
+    name: 'Name',
+    namePh: 'Anna Smith',
+    email: 'Email',
+    emailPh: 'anna@example.com',
+    phone: 'Phone',
+    optional: '(optional)',
+    package: 'Which package are you interested in?',
+    message: 'How can I help?',
+    messagePh: 'e.g. I would like a website for my hair salon with online booking. Please call me back.',
+    consentBefore: 'I have read the',
+    consentLink: 'privacy notice',
+    consentHref: '/en/privacy',
+    consentAfter: ' and agree that you handle my data to reply to my enquiry.',
+    error: 'Sending failed. Please try again or write to me directly:',
+    sending: 'Sending…',
+    submit: 'Ask for a quote →',
+    errors: {
+      'Add meg a neved.': 'Please enter your name.',
+      'Add meg az e-mail-címed.': 'Please enter your email address.',
+      'Ez nem tűnik érvényes e-mail-címnek.': 'This does not look like a valid email address.',
+      'Ez nem tűnik telefonszámnak.': 'This does not look like a phone number.',
+      'Írd meg röviden, miben segíthetek.': 'Please tell me briefly how I can help.',
+      'A küldéshez fogadd el az adatkezelési tájékoztatót.': 'Please accept the privacy notice to send the form.',
+    } as Record<string, string>,
+  },
+};
 
 /**
  * Contact – a dark "space" card (same look in both themes, like the featured
@@ -31,7 +108,7 @@ const PACKAGE_OPTIONS = [
   selector: 'app-contact',
   imports: [RevealDirective, FormField, SocialLinks],
   template: `
-    <section id="kapcsolat" class="bg-soft">
+    <section [id]="tx().id" class="bg-soft">
       <div class="mx-auto max-w-page px-gutter py-12 md:py-16">
         <div appReveal class="contact-card space-dots relative grid gap-10 overflow-hidden rounded-[20px] p-7 sm:p-10 md:grid-cols-[1fr_1.35fr] md:gap-12 lg:p-12">
           <!-- Decorations (purely visual) -->
@@ -45,15 +122,12 @@ const PACKAGE_OPTIONS = [
           <div class="relative flex flex-col gap-5">
             <p class="m-0 flex items-center gap-3 text-xs font-bold tracking-[0.18em] text-[#f472b6] uppercase">
               <span aria-hidden="true" class="h-1 w-8 rounded-full bg-[#f472b6]"></span>
-              Kapcsolat
+              {{ tx().eyebrow }}
             </p>
             <h2 class="m-0 text-[clamp(2rem,3vw,2.6rem)] leading-tight text-white">
-              Kezdjük el <span class="block text-[#3fd0c4]">együtt!</span>
+              {{ tx().title }} <span class="block text-[#3fd0c4]">{{ tx().titleAccent }}</span>
             </h2>
-            <p class="m-0 text-[#c5dadf]">
-              Írd meg pár mondatban, mivel foglalkozol, és milyen weboldalt szeretnél. Hamarosan válaszolok, és küldök egy
-              ingyenes árajánlatot.
-            </p>
+            <p class="m-0 text-[#c5dadf]">{{ tx().intro }}</p>
             <ul class="m-0 flex list-none flex-col gap-3 p-0">
               <li>
                 <a [href]="'mailto:' + site.email" class="flex items-center gap-3 font-semibold text-white no-underline hover:text-[#3fd0c4]">
@@ -72,46 +146,46 @@ const PACKAGE_OPTIONS = [
                 </a>
               </li>
             </ul>
-            <app-social-links tone="dark" />
-            <a href="/kapcsolat#idopont" class="self-start font-semibold text-[#3fd0c4]">Vagy foglalj időpontot a naptáramban →</a>
+            <app-social-links tone="dark" [lang]="lang()" />
+            <a [href]="tx().bookingHref" class="self-start font-semibold text-[#3fd0c4]">{{ tx().booking }}</a>
           </div>
 
           <!-- Form card: always light, also in dark theme (fixed colours, like the dark card around it). -->
           <div class="form-card relative rounded-[14px] p-6 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)] sm:p-7">
             @if (status() === 'sent') {
               <div role="status" class="flex min-h-[300px] flex-col justify-center gap-2 text-center">
-                <p class="m-0 font-display text-2xl font-semibold">Köszönöm, megkaptam az üzeneted!</p>
-                <p class="m-0 text-[#3d5a63]">Hamarosan jelentkezem a megadott elérhetőségeden.</p>
+                <p class="m-0 font-display text-2xl font-semibold">{{ tx().sentTitle }}</p>
+                <p class="m-0 text-[#3d5a63]">{{ tx().sentText }}</p>
               </div>
             } @else {
               <form novalidate (submit)="onSubmit($event)" class="flex flex-col gap-4">
                 <p class="hidden">
-                  <label>Ezt hagyd üresen: <input #botField tabindex="-1" autocomplete="off" /></label>
+                  <label>{{ tx().honeypot }} <input #botField tabindex="-1" autocomplete="off" /></label>
                 </p>
                 <!-- Placeholders are examples only; the labels stay visible. -->
                 <div class="grid gap-4 sm:grid-cols-2">
                   <div class="field">
-                    <label for="cf-name">Név</label>
-                    <input id="cf-name" autocomplete="name" placeholder="Kovács Anna" [formField]="contactForm.name"
+                    <label for="cf-name">{{ tx().name }}</label>
+                    <input id="cf-name" autocomplete="name" [placeholder]="tx().namePh" [formField]="contactForm.name"
                            [attr.aria-invalid]="showError(contactForm.name)" aria-describedby="cf-name-err" />
                     <span id="cf-name-err" class="err">{{ errorText(contactForm.name) }}</span>
                   </div>
                   <div class="field">
-                    <label for="cf-email">E-mail</label>
-                    <input id="cf-email" type="email" autocomplete="email" placeholder="anna@pelda.hu" [formField]="contactForm.email"
+                    <label for="cf-email">{{ tx().email }}</label>
+                    <input id="cf-email" type="email" autocomplete="email" [placeholder]="tx().emailPh" [formField]="contactForm.email"
                            [attr.aria-invalid]="showError(contactForm.email)" aria-describedby="cf-email-err" />
                     <span id="cf-email-err" class="err">{{ errorText(contactForm.email) }}</span>
                   </div>
                   <div class="field">
-                    <label for="cf-phone">Telefon <span class="hint">(nem kötelező)</span></label>
+                    <label for="cf-phone">{{ tx().phone }} <span class="hint">{{ tx().optional }}</span></label>
                     <input id="cf-phone" type="tel" autocomplete="tel" placeholder="+36 30 123 4567" [formField]="contactForm.phone"
                            [attr.aria-invalid]="showError(contactForm.phone)" aria-describedby="cf-phone-err" />
                     <span id="cf-phone-err" class="err">{{ errorText(contactForm.phone) }}</span>
                   </div>
                   <div class="field">
-                    <label for="cf-package">Melyik csomag érdekel?</label>
+                    <label for="cf-package">{{ tx().package }}</label>
                     <select id="cf-package" [formField]="contactForm.package">
-                      @for (o of packageOptions; track o.value) {
+                      @for (o of packageOptions(); track o.value) {
                         <option [value]="o.value">{{ o.label }}</option>
                       }
                     </select>
@@ -119,8 +193,8 @@ const PACKAGE_OPTIONS = [
                 </div>
 
                 <div class="field">
-                  <label for="cf-message">Meséld el a vállalkozásodról</label>
-                  <textarea id="cf-message" rows="3" placeholder="Mivel foglalkozol, és mit szeretnél a weboldaltól?" [formField]="contactForm.message"
+                  <label for="cf-message">{{ tx().message }}</label>
+                  <textarea id="cf-message" rows="3" [placeholder]="tx().messagePh" [formField]="contactForm.message"
                             [attr.aria-invalid]="showError(contactForm.message)" aria-describedby="cf-message-err"
                             class="field-sizing-content min-h-[5.5rem] max-h-64"></textarea>
                   <span id="cf-message-err" class="err">{{ errorText(contactForm.message) }}</span>
@@ -132,8 +206,7 @@ const PACKAGE_OPTIONS = [
                            [attr.aria-invalid]="showError(contactForm.consent)" aria-describedby="cf-consent-err"
                            class="mt-0.5 size-[18px] shrink-0 accent-[#0e7490]" />
                     <span>
-                      Elolvastam az <a href="/adatkezeles" class="font-semibold text-[#0e7490]">adatkezelési tájékoztatót</a>, és hozzájárulok,
-                      hogy a megadott adataimat a kapcsolatfelvétel céljából kezeld.
+                      {{ tx().consentBefore }} <a [href]="tx().consentHref" class="font-semibold text-[#0e7490]">{{ tx().consentLink }}</a>{{ tx().consentAfter }}
                     </span>
                   </label>
                   <span id="cf-consent-err" class="err">{{ errorText(contactForm.consent) }}</span>
@@ -141,12 +214,12 @@ const PACKAGE_OPTIONS = [
 
                 @if (status() === 'error') {
                   <p role="alert" class="m-0 text-sm text-[#9d174d]">
-                    Nem sikerült elküldeni. Próbáld újra, vagy írj közvetlenül: {{ site.email }}
+                    {{ tx().error }} {{ site.email }}
                   </p>
                 }
 
                 <button type="submit" [disabled]="status() === 'sending'" class="submit-btn rounded-full px-6 py-3.5 font-semibold disabled:opacity-60">
-                  {{ status() === 'sending' ? 'Küldés…' : 'Ajánlatot kérek →' }}
+                  {{ status() === 'sending' ? tx().sending : tx().submit }}
                 </button>
               </form>
             }
@@ -206,8 +279,10 @@ const PACKAGE_OPTIONS = [
   `,
 })
 export class ContactSection {
+  readonly lang = input<'hu' | 'en'>('hu');
+  protected readonly tx = computed(() => TEXT[this.lang()]);
+  protected readonly packageOptions = computed(() => PACKAGE_OPTIONS[this.lang()]);
   protected readonly site = SITE;
-  protected readonly packageOptions = PACKAGE_OPTIONS;
 
   private readonly botField = viewChild<ElementRef<HTMLInputElement>>('botField');
   protected readonly status = signal<SendStatus>('idle');
@@ -237,7 +312,9 @@ export class ContactSection {
   }
 
   protected errorText(field: typeof this.contactForm.name | typeof this.contactForm.consent): string {
-    return this.showError(field) ? (field().errors()[0]?.message ?? '') : '';
+    if (!this.showError(field)) return '';
+    const message = field().errors()[0]?.message ?? '';
+    return this.tx().errors[message] ?? message;
   }
 
   protected async onSubmit(event: Event): Promise<void> {

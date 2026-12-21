@@ -6,7 +6,7 @@ import { SeoService, professionalServiceSchema } from '../../core/seo.service';
 import audienceEn from '../../data/audience.en.json';
 import packagesEn from '../../data/packages.en.json';
 import { Audience, Package } from '../../models/content';
-import { EnContact } from './en-contact';
+import { ContactSection } from '../../sections/contact';
 
 const ITEMS = audienceEn as Audience[];
 const PACKAGES = packagesEn as Package[];
@@ -17,7 +17,7 @@ const PACKAGES = packagesEn as Package[];
  */
 @Component({
   selector: 'app-en-trade',
-  imports: [PageIntro, ProcessSection, EnContact],
+  imports: [PageIntro, ProcessSection, ContactSection],
   template: `
     <app-page-intro [eyebrow]="item().title" [title]="item().h1" [intro]="item().intro">
       <div class="mt-2 flex flex-wrap gap-3">
@@ -60,7 +60,7 @@ const PACKAGES = packagesEn as Package[];
       }
     </nav>
 
-    <app-en-contact />
+    <app-contact lang="en" />
   `,
 })
 export class EnTrade implements OnInit {
