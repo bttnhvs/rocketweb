@@ -93,7 +93,6 @@ const VALUES = [
         </div>
       </div>
       <div class="relative mx-auto w-full max-w-[340px]">
-        <div aria-hidden="true" class="absolute inset-0 translate-x-4 translate-y-4 rounded-card bg-gradient-to-br from-primary/25 to-berry/25"></div>
         <img
           ngSrc="/images/bettina.jpg"
           width="800"

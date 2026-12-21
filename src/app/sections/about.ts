@@ -25,7 +25,7 @@ const TEXT = {
 /**
  * "Szia, Bettina vagyok" – text and photo.
  * Photo: public/images/bettina.jpg (800×1000, light teal background to match
- * the palette), with an offset petrol → berry backdrop behind it.
+ * the palette).
  */
 @Component({
   selector: 'app-about',
@@ -36,11 +36,6 @@ const TEXT = {
         <!-- From md up the photo is taken out of the flow (absolute), so the row height comes
              from the text and the photo fills exactly that height (object-cover). -->
         <div appReveal="left" class="relative w-full max-w-[420px] justify-self-center md:aspect-[4/5] md:w-auto md:justify-self-start">
-          <!-- Decorative backdrop, offset behind the photo. -->
-          <div
-            class="absolute inset-0 translate-x-4 translate-y-4 rounded-card bg-gradient-to-br from-primary/25 to-berry/25"
-            aria-hidden="true"
-          ></div>
           <img
             ngSrc="/images/bettina.jpg"
             width="800"
