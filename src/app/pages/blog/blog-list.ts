@@ -25,11 +25,12 @@ import { SeoService } from '../../core/seo.service';
               [href]="t().base + '/' + post.slug"
               class="flex h-full flex-col overflow-hidden rounded-[20px] border border-line bg-surface no-underline transition-transform hover:-translate-y-1"
             >
-              <span class="block"><app-blog-cover [theme]="post.cover" /></span>
-              <span class="flex grow flex-col gap-4 p-7 sm:p-8">
+              <!-- Shorter cover (16:7) so a whole card fits on a 1536×730 laptop screen. -->
+              <span class="block aspect-[16/7] overflow-hidden [&_svg]:size-full"><app-blog-cover [theme]="post.cover" /></span>
+              <span class="flex grow flex-col gap-3 p-6">
                 <span class="self-start rounded-full bg-soft px-3 py-1 text-xs font-semibold text-primary">{{ post.tag }}</span>
                 <span class="font-display text-[clamp(1.35rem,1.8vw,1.65rem)] leading-tight font-semibold text-text">{{ post.title }}</span>
-                <span class="text-muted">{{ post.description }}</span>
+                <span class="line-clamp-2 text-muted">{{ post.description }}</span>
                 <span class="text-sm text-subtle">
                   <time [attr.datetime]="post.date">{{ t().formatDate(post.date) }}</time>
                   · {{ t().minutes(post.readingMinutes) }}
