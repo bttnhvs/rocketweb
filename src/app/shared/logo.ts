@@ -8,12 +8,12 @@ import { Component, input } from '@angular/core';
       <svg [attr.width]="size()" [attr.height]="size()" viewBox="0 0 64 64" aria-hidden="true">
         <rect width="64" height="64" rx="16" class="fill-primary" />
         <!-- Coloured "stars", same as public/favicon.svg -->
-        <circle cx="14" cy="14" r="3" fill="#eaff00" />
-        <circle cx="23" cy="9" r="1.8" fill="#8be9fd" />
-        <circle cx="9" cy="25" r="1.8" fill="#ff2ec4" />
-        <circle cx="51" cy="50" r="3" fill="#ff2ec4" />
-        <circle cx="42" cy="56" r="1.8" fill="#eaff00" />
-        <circle cx="56" cy="40" r="1.8" fill="#8be9fd" />
+        <circle cx="14" cy="14" r="3" fill="#facc15" />
+        <circle cx="23" cy="9" r="1.8" fill="#3fd0c4" />
+        <circle cx="9" cy="25" r="1.8" fill="#f472b6" />
+        <circle cx="51" cy="50" r="3" fill="#f472b6" />
+        <circle cx="42" cy="56" r="1.8" fill="#facc15" />
+        <circle cx="56" cy="40" r="1.8" fill="#3fd0c4" />
         <g transform="rotate(45 32 32)">
           <path d="M27 43 Q32 58 37 43 Z" class="fill-blush" />
           <path d="M24 35 L16 46 L25 43 Z M40 35 L48 46 L39 43 Z" fill="#fff" opacity=".75" />

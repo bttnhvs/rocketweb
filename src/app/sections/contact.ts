@@ -169,7 +169,7 @@ const PACKAGE_OPTIONS = [
     .deco-ring { position: absolute; left: -26px; top: 46px; width: 172px; height: 30px; border: 3px solid #ff2ec4; border-radius: 50%; transform: rotate(-14deg); }
     /* Big teal circle bottom left + a small teal dot. */
     .deco-moon { left: -70px; bottom: -90px; width: 220px; height: 220px; border-radius: 50%; background: #0e4a5a; }
-    .deco-dot { left: 30%; bottom: 36px; width: 14px; height: 14px; border-radius: 50%; background: #39ff14; }
+    .deco-dot { left: 30%; bottom: 36px; width: 14px; height: 14px; border-radius: 50%; background: #2dd4bf; }
     /* Yellow bracket in the bottom right corner. */
     .deco-bracket { right: 22px; bottom: 0; width: 48px; height: 64px; border-top: 4px solid #eaff00; border-left: 4px solid #eaff00; }
 
