@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://rocketweb.hu/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en" />
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/en</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en" />
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/arak</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/arak" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/pricing" />
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/en/pricing</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/arak" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/pricing" />
@@ -34,7 +34,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/munkaim</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/munkaim" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/work" />
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/en/work</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/munkaim" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/work" />
@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/rolam</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/rolam" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/about" />
@@ -58,7 +58,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/en/about</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/rolam" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/about" />
@@ -66,7 +66,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/kapcsolat</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/kapcsolat" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/contact" />
@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/en/contact</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/kapcsolat" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/contact" />
@@ -82,7 +82,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/blog</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/blog" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/blog" />
@@ -90,7 +90,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/en/blog</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/blog" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/blog" />
@@ -98,7 +98,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/blog/mennyibe-kerul-egy-weboldal</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/blog/mennyibe-kerul-egy-weboldal" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/blog/how-much-does-a-website-cost" />
@@ -106,7 +106,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/en/blog/how-much-does-a-website-cost</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/blog/mennyibe-kerul-egy-weboldal" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/blog/how-much-does-a-website-cost" />
@@ -114,7 +114,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/blog/weboldalepito-vagy-webfejleszto</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/blog/weboldalepito-vagy-webfejleszto" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/blog/website-builder-or-web-developer" />
@@ -122,7 +122,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/en/blog/website-builder-or-web-developer</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/blog/weboldalepito-vagy-webfejleszto" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/blog/website-builder-or-web-developer" />
@@ -130,7 +130,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/blog/google-terkep-helyi-talalatok</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/blog/google-terkep-helyi-talalatok" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/blog/show-up-on-google-maps" />
@@ -138,7 +138,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/en/blog/show-up-on-google-maps</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/blog/google-terkep-helyi-talalatok" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/blog/show-up-on-google-maps" />
@@ -146,7 +146,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/blog/mi-keruljon-a-weboldalra</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/blog/mi-keruljon-a-weboldalra" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/blog/what-should-a-small-business-website-include" />
@@ -154,7 +154,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/en/blog/what-should-a-small-business-website-include</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/blog/mi-keruljon-a-weboldalra" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/blog/what-should-a-small-business-website-include" />
@@ -162,7 +162,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/blog/weboldal-megujitas-google-helyezes</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/blog/weboldal-megujitas-google-helyezes" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/blog/website-redesign-without-losing-rankings" />
@@ -170,7 +170,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/en/blog/website-redesign-without-losing-rankings</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/blog/weboldal-megujitas-google-helyezes" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/blog/website-redesign-without-losing-rankings" />
@@ -178,7 +178,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/weboldal-fodrasznak</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/weboldal-fodrasznak" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/website-for-hairdressers" />
@@ -186,7 +186,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/en/website-for-hairdressers</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/weboldal-fodrasznak" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/website-for-hairdressers" />
@@ -194,7 +194,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/weboldal-edzonek</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/weboldal-edzonek" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/website-for-trainers" />
@@ -202,7 +202,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/en/website-for-trainers</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/weboldal-edzonek" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/website-for-trainers" />
@@ -210,7 +210,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/weboldal-szakiparosnak</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/weboldal-szakiparosnak" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/website-for-tradespeople" />
@@ -218,7 +218,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/en/website-for-tradespeople</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/weboldal-szakiparosnak" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/website-for-tradespeople" />
@@ -226,7 +226,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/weboldal-kezmuvesnek</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/weboldal-kezmuvesnek" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/website-for-makers" />
@@ -234,7 +234,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/en/website-for-makers</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/weboldal-kezmuvesnek" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/website-for-makers" />
@@ -242,7 +242,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/weboldal-etteremnek</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/weboldal-etteremnek" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/website-for-restaurants" />
@@ -250,7 +250,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/en/website-for-restaurants</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/weboldal-etteremnek" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/website-for-restaurants" />
@@ -258,7 +258,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/weboldal-szallashelynek</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/weboldal-szallashelynek" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/website-for-guesthouses" />
@@ -266,7 +266,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/en/website-for-guesthouses</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/weboldal-szallashelynek" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/website-for-guesthouses" />
@@ -274,7 +274,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/weboldal-terapeutanak</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/weboldal-terapeutanak" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/website-for-therapists" />
@@ -282,7 +282,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/en/website-for-therapists</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/weboldal-terapeutanak" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/website-for-therapists" />
@@ -290,7 +290,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/weboldal-tanacsadonak</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/weboldal-tanacsadonak" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/website-for-consultants" />
@@ -298,7 +298,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/en/website-for-consultants</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/weboldal-tanacsadonak" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/website-for-consultants" />
@@ -306,7 +306,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/weboldal-tanarnak</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/weboldal-tanarnak" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/website-for-teachers" />
@@ -314,7 +314,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/en/website-for-teachers</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/weboldal-tanarnak" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/website-for-teachers" />
@@ -322,7 +322,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/weboldal-fotosnak</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/weboldal-fotosnak" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/website-for-photographers" />
@@ -330,7 +330,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/en/website-for-photographers</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/weboldal-fotosnak" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/website-for-photographers" />
@@ -338,7 +338,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/weboldal-autoszerviznek</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/weboldal-autoszerviznek" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/website-for-car-services" />
@@ -346,7 +346,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/en/website-for-car-services</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/weboldal-autoszerviznek" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/website-for-car-services" />
@@ -354,7 +354,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/weboldal-rendezvenyszervezonek</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/weboldal-rendezvenyszervezonek" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/website-for-event-planners" />
@@ -362,7 +362,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/en/website-for-event-planners</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/weboldal-rendezvenyszervezonek" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/website-for-event-planners" />
@@ -370,7 +370,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/adatkezeles</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.2</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/adatkezeles" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/privacy" />
@@ -378,7 +378,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/en/privacy</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.1</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/adatkezeles" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/privacy" />
@@ -386,7 +386,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/impresszum</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.2</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/impresszum" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/imprint" />
@@ -394,7 +394,7 @@
   </url>
   <url>
     <loc>https://rocketweb.hu/en/imprint</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.1</priority>
     <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/impresszum" />
     <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/imprint" />

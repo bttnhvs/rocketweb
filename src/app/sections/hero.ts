@@ -64,12 +64,12 @@ const TEXT = {
           <span class="puff" style="--dx: -24px; --dy: 56px; animation-delay: -2s"></span>
           <svg class="rocket" viewBox="0 0 120 210">
             <g transform="rotate(38 60 105)">
-              <path class="flame" d="M44 150 Q60 212 76 150 Z" fill="#eaff00" />
-              <path class="flame inner" d="M51 150 Q60 188 69 150 Z" fill="#ff2ec4" />
-              <path d="M38 108 L12 162 L40 150 Z M82 108 L108 162 L80 150 Z" fill="#ff2ec4" />
+              <path class="flame" d="M44 150 Q60 212 76 150 Z" fill="#f4b6cc" />
+              <path class="flame inner" d="M51 150 Q60 188 69 150 Z" fill="#ffffff" />
+              <path d="M38 108 L12 162 L40 150 Z M82 108 L108 162 L80 150 Z" fill="#9d174d" />
               <rect x="43" y="140" width="34" height="12" rx="3" fill="#9fb6bc" />
               <path d="M60 8 C88 40 95 92 85 142 L35 142 C25 92 32 40 60 8 Z" fill="#ffffff" />
-              <circle cx="60" cy="72" r="15" fill="#0a1822" stroke="#ff2ec4" stroke-width="7" />
+              <circle cx="60" cy="72" r="15" fill="#0a1822" stroke="#9d174d" stroke-width="7" />
               <path d="M38 120 H82" stroke="#d6e6e9" stroke-width="3" />
             </g>
           </svg>
@@ -81,7 +81,7 @@ const TEXT = {
         <p class="rise m-0 text-sm font-semibold tracking-[0.22em] text-[#3fd0c4] uppercase">{{ t().eyebrow }}</p>
         <h1 class="rise m-0 font-display leading-[0.95] font-bold tracking-tight [animation-delay:0.1s]">
           <span class="block text-[clamp(2.6rem,6.2vw,5.75rem)]">{{ t().lead }}</span>
-          <span class="block text-[clamp(3rem,7.6vw,7rem)] text-[#ff2ec4]">{{ t().accent }}</span>
+          <span class="block text-[clamp(3rem,7.6vw,7rem)] text-[#f4b6cc]">{{ t().accent }}</span>
         </h1>
         <p class="rise m-0 max-w-[640px] text-[clamp(1.05rem,1.4vw,1.25rem)] text-[#c5dadf] [animation-delay:0.2s]">{{ t().intro }}</p>
         <div class="rise flex flex-wrap justify-center gap-3 [animation-delay:0.3s]">
@@ -102,16 +102,16 @@ const TEXT = {
       min-height: clamp(560px, calc(100svh - 81px), 820px);
       background:
         radial-gradient(ellipse 60% 50% at 85% 10%, rgb(63 208 196 / 0.16), transparent 70%),
-        radial-gradient(ellipse 50% 45% at 10% 95%, rgb(255 46 196 / 0.12), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 10% 95%, rgb(157 23 77 / 0.28), transparent 70%),
         #0a1822;
       --dots-size: 620px 460px;
     }
     .cta {
       color: #0a1822;
-      background: #39ff14;
+      background: #3fd0c4;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .cta:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -8px rgb(57 255 20 / 0.55); }
+    .cta:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -8px rgb(63 208 196 / 0.5); }
 
     .rise { animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 
@@ -132,7 +132,7 @@ const TEXT = {
       top: 104px;
       width: 340px;
       height: 54px;
-      border: 3px solid #ff2ec4;
+      border: 3px solid #f4b6cc;
       border-radius: 50%;
       opacity: 0.8;
       animation: orbit 9s ease-in-out infinite alternate;
@@ -212,11 +212,11 @@ export class Hero {
     ['22%', '30%', '#f4b6cc', '-0.6s'],
     ['31%', '9%', '#facc15', '-1.2s'],
     ['48%', '6%', '#ffffff', '-1.8s'],
-    ['62%', '18%', '#39ff14', '-0.3s'],
+    ['62%', '18%', '#7fd6df', '-0.3s'],
     ['74%', '62%', '#ffffff', '-0.9s'],
     ['88%', '74%', '#f4b6cc', '-1.5s'],
     ['93%', '48%', '#facc15', '-2.1s'],
-    ['14%', '58%', '#39ff14', '-1s'],
+    ['14%', '58%', '#7fd6df', '-1s'],
     ['40%', '88%', '#ffffff', '-0.4s'],
     ['58%', '84%', '#facc15', '-1.7s'],
   ];

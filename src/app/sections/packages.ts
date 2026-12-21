@@ -133,7 +133,7 @@ const TEXT = {
             [attr.aria-label]="p.name + tx().pkgSuffix"
           >
             @if (p.featured) {
-              <span class="self-start rounded-md bg-[#facc15] px-2.5 py-1 text-xs font-bold text-[#0b2a33]">
+              <span class="self-start rounded-md bg-[#9d174d] px-2.5 py-1 text-xs font-bold text-white">
                 {{ tx().popular }}
               </span>
             }

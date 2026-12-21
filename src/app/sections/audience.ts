@@ -3,34 +3,34 @@ import { RevealDirective } from '../shared/reveal.directive';
 import audience from '../data/audience.json';
 import { Audience } from '../models/content';
 
-const DEFAULT_THEME = { color: '#39ff14', icon: 'M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z' };
+const DEFAULT_THEME = { color: '#3fd0c4', icon: 'M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z' };
 
-/** Neon pink, neon yellow and neon green (as on bettinahevesi.com), rotated so neighbours differ. Icons drawn for a 24×24 box. */
+/** The colours of "Az utam" on /rolam (teal, blush, light teal), rotated so neighbours differ. */
 const THEMES: Record<string, { color: string; icon: string }> = {
   // scissors
-  'weboldal-fodrasznak': { color: '#ff2ec4', icon: 'M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM8.1 7.9 20 20M8.1 16.1 20 4' },
+  'weboldal-fodrasznak': { color: '#3fd0c4', icon: 'M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM8.1 7.9 20 20M8.1 16.1 20 4' },
   // dumbbell
-  'weboldal-edzonek': { color: '#eaff00', icon: 'M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12' },
+  'weboldal-edzonek': { color: '#f4b6cc', icon: 'M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12' },
   // hammer
-  'weboldal-szakiparosnak': { color: '#39ff14', icon: 'M14 4l6 6-3 3-6-6ZM11 7 3 15l3 3 8-8M15 3l2-1 5 5-1 2' },
+  'weboldal-szakiparosnak': { color: '#7fd6df', icon: 'M14 4l6 6-3 3-6-6ZM11 7 3 15l3 3 8-8M15 3l2-1 5 5-1 2' },
   // yarn ball + needle
-  'weboldal-kezmuvesnek': { color: '#ff2ec4', icon: 'M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM5 9c4 0 8 3 10 10M8 5c3 2 6 7 6 15M19 15c-4-1-9-1-14 2' },
+  'weboldal-kezmuvesnek': { color: '#3fd0c4', icon: 'M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM5 9c4 0 8 3 10 10M8 5c3 2 6 7 6 15M19 15c-4-1-9-1-14 2' },
   // coffee cup
-  'weboldal-etteremnek': { color: '#eaff00', icon: 'M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5ZM17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 2v3M12 2v3' },
+  'weboldal-etteremnek': { color: '#f4b6cc', icon: 'M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5ZM17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 2v3M12 2v3' },
   // bed
-  'weboldal-szallashelynek': { color: '#39ff14', icon: 'M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11.5a1.5 1.5 0 1 0 0-.01' },
+  'weboldal-szallashelynek': { color: '#7fd6df', icon: 'M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11.5a1.5 1.5 0 1 0 0-.01' },
   // heart
-  'weboldal-terapeutanak': { color: '#ff2ec4', icon: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10ZM8 11h2l1-2 2 4 1-2h2' },
+  'weboldal-terapeutanak': { color: '#3fd0c4', icon: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10ZM8 11h2l1-2 2 4 1-2h2' },
   // briefcase
-  'weboldal-tanacsadonak': { color: '#eaff00', icon: 'M3 8h18v11H3ZM9 8V5h6v3M3 13h18' },
+  'weboldal-tanacsadonak': { color: '#f4b6cc', icon: 'M3 8h18v11H3ZM9 8V5h6v3M3 13h18' },
   // book
-  'weboldal-tanarnak': { color: '#39ff14', icon: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2ZM4 21V5M8 7h7' },
+  'weboldal-tanarnak': { color: '#7fd6df', icon: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2ZM4 21V5M8 7h7' },
   // camera
-  'weboldal-fotosnak': { color: '#ff2ec4', icon: 'M3 8h4l2-3h6l2 3h4v11H3ZM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z' },
+  'weboldal-fotosnak': { color: '#3fd0c4', icon: 'M3 8h4l2-3h6l2 3h4v11H3ZM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z' },
   // wrench
-  'weboldal-autoszerviznek': { color: '#eaff00', icon: 'M15 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 0-2-5Z' },
+  'weboldal-autoszerviznek': { color: '#f4b6cc', icon: 'M15 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 0-2-5Z' },
   // party balloon
-  'weboldal-rendezvenyszervezonek': { color: '#39ff14', icon: 'M12 15c3 0 5-3 5-6.5A5 5 0 0 0 7 8.5C7 12 9 15 12 15ZM12 15l-1 2h2ZM12 17c0 2-2 2-2 4' },
+  'weboldal-rendezvenyszervezonek': { color: '#7fd6df', icon: 'M12 15c3 0 5-3 5-6.5A5 5 0 0 0 7 8.5C7 12 9 15 12 15ZM12 15l-1 2h2ZM12 17c0 2-2 2-2 4' },
 };
 
 /**
