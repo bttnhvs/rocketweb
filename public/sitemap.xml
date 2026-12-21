@@ -177,6 +177,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rocketweb.hu/blog/weboldal-megujitas-google-helyezes" />
   </url>
   <url>
+    <loc>https://rocketweb.hu/blog/domain-tarhely-ssl-erthetoen</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/blog/domain-tarhely-ssl-erthetoen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/blog/domain-hosting-ssl-explained" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rocketweb.hu/blog/domain-tarhely-ssl-erthetoen" />
+  </url>
+  <url>
+    <loc>https://rocketweb.hu/en/blog/domain-hosting-ssl-explained</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/blog/domain-tarhely-ssl-erthetoen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/blog/domain-hosting-ssl-explained" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rocketweb.hu/blog/domain-tarhely-ssl-erthetoen" />
+  </url>
+  <url>
     <loc>https://rocketweb.hu/weboldal-fodrasznak</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>

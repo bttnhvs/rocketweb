@@ -191,5 +191,45 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "domain-tarhely-ssl-erthetoen",
+    "title": "Domain, tárhely, SSL – érthetően, mielőtt weboldalt csináltatsz",
+    "description": "Mi a különbség a domain és a tárhely között, miért kell a lakat a címsorba, és miért fontos, hogy minden a te nevedre kerüljön.",
+    "date": "2026-12-21",
+    "readingMinutes": 4,
+    "tag": "Alapok",
+    "cover": "design",
+    "intro": "Amikor weboldalt csináltatsz, három szó biztosan előkerül: domain, tárhely és SSL. Nem kell informatikusnak lenned ahhoz, hogy értsd őket – de érdemes tudni, mit jelentenek, mert ezeken múlik, hogy az oldalad valóban a tiéd-e.",
+    "sections": [
+      {
+        "heading": "A domain: a címed",
+        "paragraphs": [
+          "A domain az oldalad címe, például pekseg-kovacs.hu. Olyan, mint egy cégtábla: ezt írják be az emberek, ezt nyomtatod a névjegyre, és ehhez kapcsolódik az e-mail-címed is.",
+          "Rövid, könnyen kimondható és leírható nevet válassz, ékezetek nélkül. Magyar vállalkozásnak a .hu a legtermészetesebb, ha külföldi ügyfeleid is vannak, a .com is szóba jöhet."
+        ]
+      },
+      {
+        "heading": "A tárhely: ahol az oldal lakik",
+        "paragraphs": [
+          "A tárhely egy szerver, ahol az oldalad fájljai vannak, és ahonnan a látogatók gépére eljutnak. Ha a domain a cím, a tárhely maga az épület.",
+          "Egy kisvállalkozás bemutatkozó oldalának nem kell drága tárhely. Ami számít: legyen gyors, legyen rendszeres mentés, és legyen valaki, aki figyel rá, ha valami nem működik."
+        ]
+      },
+      {
+        "heading": "Az SSL: a lakat a címsorban",
+        "paragraphs": [
+          "Az SSL-tanúsítvány titkosítja a kapcsolatot a látogató és az oldalad között. Ettől lesz a cím elején https, és ettől jelenik meg a kis lakat a böngészőben.",
+          "Ma ez alapkövetelmény: nélküle a böngészők „nem biztonságos” figyelmeztetést mutatnak, ami elriasztja a látogatókat, és a Google is hátrébb sorolja az oldalt. A jó hír, hogy ingyenes is lehet."
+        ]
+      },
+      {
+        "heading": "A legfontosabb: minden a te nevedre kerüljön",
+        "paragraphs": [
+          "A domaint mindig a saját nevedre vagy a cégedére regisztráltasd, és legyen hozzáférésed a fiókhoz. Ha a fejlesztő nevén van, egy későbbi váltásnál nehéz – vagy lehetetlen – visszaszerezni.",
+          "Kérdezd meg előre azt is, mi történik, ha egyszer máshoz vinnéd az oldalt: megkapod-e a fájlokat és a belépési adatokat. Egy korrekt együttműködésnél erre a válasz egyértelműen igen."
+        ]
+      }
+    ]
   }
 ]
