@@ -112,7 +112,8 @@ const TEXT = {
       <div class="mx-auto max-w-page px-gutter py-12 md:py-16">
         <div appReveal class="contact-card space-dots relative grid gap-10 overflow-hidden rounded-[20px] p-7 sm:p-10 md:grid-cols-[1fr_1.35fr] md:gap-12 lg:p-12">
           <!-- Decorations (purely visual) -->
-          <span aria-hidden="true" class="deco deco-quarter"></span>
+          <span aria-hidden="true" class="deco deco-moon"></span>
+          <span aria-hidden="true" class="deco deco-moon-small"></span>
           <span aria-hidden="true" class="deco deco-dot"></span>
           <span aria-hidden="true" class="deco deco-bracket"></span>
 
@@ -149,7 +150,7 @@ const TEXT = {
           </div>
 
           <!-- Form card: always light, also in dark theme (fixed colours, like the dark card around it). -->
-          <div class="form-card relative rounded-[14px] p-6 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)] sm:p-7">
+          <div class="form-card relative rounded-[14px] p-6 sm:p-7">
             @if (status() === 'sent') {
               <div role="status" class="flex min-h-[300px] flex-col justify-center gap-2 text-center">
                 <p class="m-0 font-display text-2xl font-semibold">{{ tx().sentTitle }}</p>
@@ -233,8 +234,10 @@ const TEXT = {
       --dots-size: 520px 380px;
     }
     .deco { position: absolute; pointer-events: none; }
-    /* Only a few small, soft accents (no big planets): blush quarter circle, teal dot, light-teal corner. */
-    .deco-quarter { top: 0; left: 40%; width: 28px; height: 28px; background: #f4b6cc; border-radius: 0 0 0 100%; opacity: 0.85; }
+    /* A few soft accents: a big light-teal sphere bottom left, a smaller blush one top right,
+       a teal dot and a light-teal corner. Low opacity, so they stay in the background. */
+    .deco-moon { left: -80px; bottom: -100px; width: 240px; height: 240px; border-radius: 50%; background: #7fd6df; opacity: 0.5; }
+    .deco-moon-small { top: -50px; right: 8%; width: 110px; height: 110px; border-radius: 50%; background: #f4b6cc; opacity: 0.75; }
     .deco-dot { left: 30%; bottom: 36px; width: 10px; height: 10px; border-radius: 50%; background: #3fd0c4; }
     .deco-bracket { right: 22px; bottom: 0; width: 40px; height: 52px; border-top: 3px solid #7fd6df; border-left: 3px solid #7fd6df; opacity: 0.7; }
 
