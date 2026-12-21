@@ -149,7 +149,7 @@ const EN: typeof HU = {
   nav: [
     { href: '/en/pricing', label: 'Pricing' },
     { href: '/en/work', label: 'References' },
-    { href: '/en/about', label: 'About me' },
+    { href: '/en/about', label: 'About' },
     { href: '/en/blog', label: 'Blog' },
     { href: '/en/contact', label: 'Contact' },
   ],

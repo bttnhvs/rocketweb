@@ -28,7 +28,7 @@ const VALUES = [
   selector: 'app-en-about',
   imports: [NgOptimizedImage, PageIntro, SocialLinks, ContactSection],
   template: `
-    <app-page-intro eyebrow="About me" title="Hi, I'm Bettina" intro="I build websites for small and medium-sized businesses – beautiful, secure and bringing in clients." />
+    <app-page-intro eyebrow="About" title="Hi, I'm Bettina" intro="I build websites for small and medium-sized businesses – beautiful, secure and bringing in clients." />
 
     <section class="bg-soft">
       <div class="mx-auto grid max-w-page items-center gap-12 px-gutter py-section md:grid-cols-[1fr_auto]">
@@ -121,7 +121,7 @@ export class EnAbout {
 
   constructor() {
     inject(SeoService).set({
-      title: 'About me – Bettina, web developer – RocketWeb',
+      title: 'About – Bettina, web developer – RocketWeb',
       description: 'Business IT (BSc), digital design (MSc, UK), web design and development. I build fast, secure websites that bring in clients.',
       path: '/en/about',
       lang: 'en',
