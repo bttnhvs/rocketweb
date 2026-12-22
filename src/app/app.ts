@@ -11,11 +11,11 @@ import { injectPageLang } from './core/page-lang';
   selector: 'app-root',
   imports: [RouterOutlet, SiteHeader, SiteFooter, CookieBanner, ScrollUi],
   template: `
-    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-surface focus:px-4 focus:py-2">
+    <a href="#main" (click)="skipToMain($event)" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-surface focus:px-4 focus:py-2">
       {{ lang() === 'en' ? 'Skip to content' : 'Ugrás a tartalomhoz' }}
     </a>
     <app-site-header />
-    <main id="main">
+    <main id="main" tabindex="-1" class="outline-none">
       <router-outlet />
     </main>
     <app-site-footer />
@@ -25,6 +25,12 @@ import { injectPageLang } from './core/page-lang';
 })
 export class App {
   protected readonly lang = injectPageLang();
+
+  /** <base href="/"> would turn a plain "#main" link into "/#main" (the home page), so move the focus here. */
+  protected skipToMain(event: Event): void {
+    event.preventDefault();
+    document.getElementById('main')?.focus();
+  }
 
   constructor() {
     // The router scrolls to #anchors itself (anchorScrolling) and ignores CSS

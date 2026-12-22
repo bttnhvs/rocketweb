@@ -7,8 +7,8 @@ const TEXT = {
     lead: 'Weboldal, ami',
     accent: 'ügyfelet hoz.',
     intro: 'Gyors, mobilbarát és a Google-ben is megtalálható oldalak kis- és középvállalkozásoknak. Fix ár, két hét alatt élesben.',
-    primary: { label: 'Foglalj konzultációt', href: '#kapcsolat' },
-    secondary: { label: 'Csomagok és árak', href: '#csomagok' },
+    primary: { label: 'Foglalj konzultációt', href: '/#kapcsolat' },
+    secondary: { label: 'Csomagok és árak', href: '/#csomagok' },
     call: 'Vagy hívj:',
   },
   en: {
@@ -16,8 +16,8 @@ const TEXT = {
     lead: 'Websites that',
     accent: 'bring in clients.',
     intro: 'Fast, mobile-friendly websites that Google can find – for small businesses. Fixed price, live in two weeks, in English and Hungarian.',
-    primary: { label: 'Book a free call', href: '#contact' },
-    secondary: { label: 'Packages & prices', href: '#packages' },
+    primary: { label: 'Book a free call', href: '/en#contact' },
+    secondary: { label: 'Packages & prices', href: '/en#packages' },
     call: 'Or call me:',
   },
 };

@@ -22,7 +22,7 @@ const PACKAGES = packages as Package[];
   template: `
     <app-page-intro [eyebrow]="item().title" [title]="item().h1" [intro]="item().intro">
       <div class="mt-2 flex flex-wrap gap-3">
-        <a href="#kapcsolat" class="rounded-full btn-primary px-6 py-4 font-semibold no-underline">Foglalj konzultációt</a>
+        <a [href]="'/' + item().slug + '#kapcsolat'" class="rounded-full btn-primary px-6 py-4 font-semibold no-underline">Foglalj konzultációt</a>
         <a href="/arak" class="rounded-full btn-outline px-6 py-[15px] font-semibold no-underline">Csomagok és árak</a>
       </div>
     </app-page-intro>

@@ -88,7 +88,7 @@ const VALUES = [
           </div>
         }
         <div class="flex flex-wrap items-center gap-4">
-          <a href="#kapcsolat" class="self-start rounded-full btn-primary px-6 py-3.5 font-semibold no-underline">Beszéljünk!</a>
+          <a href="/rolam#kapcsolat" class="self-start rounded-full btn-primary px-6 py-3.5 font-semibold no-underline">Beszéljünk!</a>
           <app-social-links />
         </div>
       </div>

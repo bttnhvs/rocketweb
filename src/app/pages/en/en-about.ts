@@ -50,7 +50,7 @@ const VALUES = [
             </div>
           }
           <div class="flex flex-wrap items-center gap-4">
-            <a href="#contact" class="self-start rounded-full btn-primary px-6 py-3.5 font-semibold no-underline">Let's talk!</a>
+            <a href="/en/about#contact" class="self-start rounded-full btn-primary px-6 py-3.5 font-semibold no-underline">Let's talk!</a>
             <app-social-links lang="en" />
           </div>
         </div>
