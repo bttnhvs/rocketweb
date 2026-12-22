@@ -38,7 +38,7 @@ const TEXT = {
       >
         <div class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-4 px-gutter py-4">
           <p class="m-0 max-w-[720px] text-sm text-muted">
-            {{ t().text }} <a [href]="t().href" class="text-primary">{{ t().link }}</a>.
+            {{ t().text }} <a [href]="t().href" class="text-primary underline underline-offset-2">{{ t().link }}</a>.
           </p>
           <div class="flex gap-3">
             <button type="button" (click)="consent.decline()"

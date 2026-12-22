@@ -205,7 +205,7 @@ const TEXT = {
                            [attr.aria-invalid]="showError(contactForm.consent)" aria-describedby="cf-consent-err"
                            class="mt-0.5 size-[18px] shrink-0 accent-[#0e7490]" />
                     <span>
-                      {{ tx().consentBefore }} <a [href]="tx().consentHref" class="font-semibold text-[#0e7490]">{{ tx().consentLink }}</a>{{ tx().consentAfter }}
+                      {{ tx().consentBefore }} <a [href]="tx().consentHref" class="font-semibold text-[#0e7490] underline underline-offset-2">{{ tx().consentLink }}</a>{{ tx().consentAfter }}
                     </span>
                   </label>
                   <span id="cf-consent-err" class="err">{{ errorText(contactForm.consent) }}</span>
