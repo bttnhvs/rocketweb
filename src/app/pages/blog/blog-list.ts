@@ -16,8 +16,8 @@ import { SeoService } from '../../core/seo.service';
     <app-page-intro [eyebrow]="t().eyebrow" [title]="t().title" [intro]="t().intro" />
 
     <section class="bg-soft">
-      <!-- Two cards per row from md up: cover on top, summary below. -->
-      <ul class="mx-auto m-0 grid max-w-page list-none gap-6 px-gutter py-section md:grid-cols-2">
+      <!-- Two cards per row from md, three from lg: cover on top, summary below. -->
+      <ul class="mx-auto m-0 grid max-w-page list-none gap-6 px-gutter py-section md:grid-cols-2 lg:grid-cols-3">
         @for (post of posts(); track post.slug) {
           <li>
             <a
@@ -28,7 +28,7 @@ import { SeoService } from '../../core/seo.service';
               <span class="block aspect-[16/7] overflow-hidden [&_svg]:size-full"><app-blog-cover [theme]="post.cover" /></span>
               <span class="flex grow flex-col gap-3 p-6">
                 <span class="self-start rounded-full bg-soft px-3 py-1 text-xs font-semibold text-primary">{{ post.tag }}</span>
-                <span class="font-display text-[clamp(1.35rem,1.8vw,1.65rem)] leading-tight font-semibold text-text">{{ post.title }}</span>
+                <span class="font-display text-[1.35rem] leading-tight font-semibold text-text">{{ post.title }}</span>
                 <span class="line-clamp-2 text-muted">{{ post.description }}</span>
                 <span class="text-sm text-subtle">
                   <time [attr.datetime]="post.date">{{ t().formatDate(post.date) }}</time>
