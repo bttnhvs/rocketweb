@@ -37,11 +37,11 @@ import { SITE } from '../../core/site';
           </li>
           <li><strong>Retention:</strong> [e.g. 1 year after the enquiry is closed], or until you withdraw your consent.</li>
         </ul>
-        <h3>Booking (Cal.com)</h3>
+        <h3>Booking (Google Calendar)</h3>
         <ul>
           <li><strong>Data:</strong> name, e-mail address, the chosen time slot, optionally a note.</li>
           <li><strong>Purpose:</strong> arranging the free consultation.</li>
-          <li><strong>Legal basis:</strong> consent; the booking widget only loads if you allow it.</li>
+          <li><strong>Legal basis:</strong> consent; the booking calendar only loads on the page if you allow it, or if you open it in a new tab yourself.</li>
         </ul>
         <h3>Contracts and invoicing</h3>
         <p>
@@ -56,7 +56,7 @@ import { SITE } from '../../core/site';
             (Lambda, SES), in the EU region (Stockholm). [CÍM – see aws.amazon.com/privacy]
           </li>
           <li><strong>Google</strong> (Gmail) – my mailbox, where form messages arrive. [See policies.google.com/privacy]</li>
-          <li><strong>Cal.com, Inc.</strong> – booking, only after consent. [CÍM – see cal.com/privacy]</li>
+          <li><strong>Google</strong> (Google Calendar) – booking, only after consent. [See policies.google.com/privacy]</li>
           <li><strong>Google</strong> – loading the fonts (Google Fonts); your IP address is sent to Google in the process. [See policies.google.com/privacy]</li>
         </ul>
         <p>For providers based in the USA, the transfer is based on [the EU–US Data Privacy Framework / standard contractual clauses].</p>
@@ -64,7 +64,7 @@ import { SITE } from '../../core/site';
         <h2>4. Cookies</h2>
         <p>
           The site does not use tracking or advertising cookies. Only your theme (light/dark) and your cookie choice are stored in
-          your browser (localStorage). The Cal.com booking widget uses its own cookies, so it only loads after consent. You can
+          your browser (localStorage). The Google Calendar booking page uses its own cookies, so it only loads after consent. You can
           change your choice at any time with the “Cookie settings” button in the footer.
         </p>
 

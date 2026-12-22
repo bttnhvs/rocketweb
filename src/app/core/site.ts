@@ -23,7 +23,8 @@ export const SITE = {
    * (https://cal.com/…). Shown embedded on /kapcsolat after third-party consent.
    * Empty = the booking box says "coming soon" and points to the form.
    */
-  bookingUrl: '',
+  bookingUrl:
+    'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0g0iAzV3foC27vB8Z-T4T1FxJqnqQNL67sVNTUtAOVk7WwbbF_iWeobqEYpaaQeqipzVcWrDv2?gv=true',
   /** Default social share image (1200×630) in /public. */
   ogImage: '/og-image.png',
 } as const;

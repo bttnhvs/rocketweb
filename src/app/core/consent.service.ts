@@ -7,7 +7,7 @@ const STORAGE_KEY = 'rw-consent';
 /**
  * Cookie / third-party consent.
  * The site itself sets no tracking cookies. Consent is only about third-party
- * embeds (Cal.com booking), which load only after `accepted`.
+ * embeds (Google Calendar booking), which load only after `accepted`.
  * - `choice` is null until the visitor decides → the banner is shown.
  * - `reopen()` (footer "Süti-beállítások") shows the banner again.
  */
