@@ -27,9 +27,9 @@ import { SITE } from '../../core/site';
 
       <h2>Tárhelyszolgáltató</h2>
       <p>
-        Netlify, Inc.<br />
-        Cím: [A NETLIFY HIVATALOS CÍME – lásd netlify.com]<br />
-        Web: netlify.com
+        Amazon Web Services EMEA SARL<br />
+        Cím: 38 Avenue John F. Kennedy, L-1855 Luxembourg<br />
+        Web: aws.amazon.com
       </p>
 
       <h2>Szerzői jog</h2>

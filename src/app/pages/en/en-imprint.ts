@@ -26,9 +26,9 @@ import { SITE } from '../../core/site';
 
         <h2>Hosting provider</h2>
         <p>
-          Netlify, Inc.<br />
-          Address: [A NETLIFY HIVATALOS CÍME – see netlify.com]<br />
-          Web: netlify.com
+          Amazon Web Services EMEA SARL<br />
+          Address: 38 Avenue John F. Kennedy, L-1855 Luxembourg<br />
+          Web: aws.amazon.com
         </p>
 
         <h2>Copyright</h2>
