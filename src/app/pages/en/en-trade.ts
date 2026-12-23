@@ -1,5 +1,6 @@
 import { Component, OnInit, computed, inject, input } from '@angular/core';
 import { PageIntro } from '../../shared/page-intro';
+import { RevealDirective } from '../../shared/reveal.directive';
 import { formatHuf } from '../../shared/format';
 import { ProcessSection } from '../../sections/process';
 import { SeoService, professionalServiceSchema } from '../../core/seo.service';
@@ -17,7 +18,7 @@ const PACKAGES = packagesEn as Package[];
  */
 @Component({
   selector: 'app-en-trade',
-  imports: [PageIntro, ProcessSection, ContactSection],
+  imports: [PageIntro, ProcessSection, ContactSection, RevealDirective],
   template: `
     <app-page-intro [eyebrow]="item().title" [title]="item().h1" [intro]="item().intro">
       <div class="mt-2 flex flex-wrap gap-3">
@@ -29,7 +30,7 @@ const PACKAGES = packagesEn as Package[];
     <section class="bg-soft">
       <div class="mx-auto grid max-w-page gap-12 px-gutter py-section md:grid-cols-2">
         <div class="flex flex-col gap-5">
-          <h2 class="m-0 text-4xl">What you get</h2>
+          <h2 appReveal class="m-0 text-4xl">What you get</h2>
           <ul class="m-0 flex list-none flex-col gap-3 p-0">
             @for (b of item().benefits; track b; let i = $index) {
               <li class="flex items-start gap-3">
@@ -39,7 +40,7 @@ const PACKAGES = packagesEn as Package[];
             }
           </ul>
         </div>
-        <aside class="flex flex-col gap-4 rounded-card border-2 border-primary bg-surface p-8" aria-labelledby="rec-title">
+        <aside appReveal="right" class="flex flex-col gap-4 rounded-card border-2 border-primary bg-surface p-8" aria-labelledby="rec-title">
           <span class="self-start rounded-full bg-berry px-2.5 py-1 text-xs font-semibold text-on-primary">My recommendation</span>
           <h2 id="rec-title" class="m-0 text-[26px]">{{ pkg().name }} package</h2>
           <p class="m-0 text-muted">{{ pkg().description }}</p>

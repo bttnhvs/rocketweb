@@ -1,6 +1,7 @@
 import { Component, ElementRef, Injector, afterNextRender, computed, inject, input, signal, viewChild } from '@angular/core';
 import { FormField, email, form, maxLength, required, submit, validate } from '@angular/forms/signals';
 import { TIME_ZONE, addMonths, dayKey, groupByDay, monthWeeks } from '../core/booking-calendar';
+import { RevealDirective } from '../shared/reveal.directive';
 import { SITE } from '../core/site';
 
 type LoadStatus = 'loading' | 'ready' | 'error';
@@ -103,13 +104,13 @@ const TEXT = {
  */
 @Component({
   selector: 'app-booking',
-  imports: [FormField],
+  imports: [FormField, RevealDirective],
   template: `
     <section [id]="t().id" class="bg-bg">
       <div class="mx-auto flex max-w-page flex-col gap-6 px-gutter py-section">
         <div class="flex flex-col gap-2">
-          <h2 class="m-0 text-4xl">{{ t().title }}<span class="text-berry">.</span></h2>
-          <p class="m-0 max-w-[640px] text-muted">{{ t().intro }}</p>
+          <h2 appReveal class="m-0 text-4xl">{{ t().title }}<span class="text-berry">.</span></h2>
+          <p appReveal class="m-0 max-w-[640px] text-muted delay-120">{{ t().intro }}</p>
         </div>
 
         <div class="overflow-hidden rounded-card border border-line bg-surface">

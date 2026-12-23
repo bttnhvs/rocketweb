@@ -101,7 +101,7 @@ const TEXT = {
       <div class="flex flex-wrap items-end justify-between gap-6">
         <div class="flex flex-col gap-3">
           <h2 appReveal class="m-0 text-4xl">{{ tx().title }}</h2>
-          <p class="m-0 max-w-[600px] text-muted">{{ tx().intro }}</p>
+          <p appReveal class="m-0 max-w-[600px] text-muted delay-120">{{ tx().intro }}</p>
           @if (detailsLink()) {
             <a [href]="tx().detailsHref" class="self-start font-semibold text-primary underline-offset-4 hover:underline">{{ tx().details }}</a>
           }
