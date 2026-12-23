@@ -46,7 +46,7 @@ import { injectPageLang } from '../core/page-lang';
     </button>
   `,
   styles: `
-    .bar { background: linear-gradient(90deg, #3fd0c4, #38bdf8 25%, #a78bfa 50%, #f472b6 75%, #db2777); }
+    .bar { background: linear-gradient(90deg, #38bdf8, #a78bfa 50%, #f472b6); }
 
     .rocket svg { transition: transform 0.3s ease; }
     .flame { transform-origin: 32px 44px; transform: scaleY(0.45); transition: transform 0.25s ease; }
