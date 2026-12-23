@@ -22,7 +22,7 @@ import { ThemeService } from '../core/theme.service';
   template: `
     <header class="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur-md supports-[backdrop-filter]:bg-bg/80">
       <div class="mx-auto flex max-w-page items-center justify-between gap-4 px-gutter py-4">
-        <a [href]="t().home" [attr.aria-label]="t().homeLabel" class="no-underline"><app-logo /></a>
+        <a [href]="t().home" [attr.aria-label]="t().homeLabel" [title]="t().homeTitle" class="no-underline"><app-logo /></a>
 
         <nav [attr.aria-label]="t().navLabel" class="hidden gap-x-5 text-[15px] xl:flex">
           @for (item of t().nav; track item.href) {
@@ -126,6 +126,7 @@ export class SiteHeader {
 const HU = {
   home: '/',
   homeLabel: 'RocketWeb – főoldal',
+  homeTitle: 'Vissza a főoldalra',
   navLabel: 'Fő navigáció',
   nav: [
     { href: '/arak', label: 'Árak' },
@@ -145,6 +146,7 @@ const HU = {
 const EN: typeof HU = {
   home: '/en',
   homeLabel: 'RocketWeb – home',
+  homeTitle: 'Back to the home page',
   navLabel: 'Main navigation',
   nav: [
     { href: '/en/pricing', label: 'Pricing' },
