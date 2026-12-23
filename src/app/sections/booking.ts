@@ -189,14 +189,14 @@ const TEXT = {
                   <p role="alert" class="m-0 font-semibold text-berry">{{ t().taken }}</p>
                 }
                 @if (slot()) {
-                  <div class="flex flex-wrap items-start justify-between gap-2">
+                  <div class="step-in flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <p class="m-0 font-display text-xl font-semibold first-letter:uppercase">{{ slotLabel() }}</p>
                       <p class="m-0 text-sm text-muted">{{ t().details }}</p>
                     </div>
                     <button type="button" (click)="pickSlot(null)" class="text-sm font-semibold text-primary underline underline-offset-2">{{ t().change }}</button>
                   </div>
-                  <form novalidate (submit)="onSubmit($event)" class="flex flex-col gap-4">
+                  <form novalidate (submit)="onSubmit($event)" class="steps flex flex-col gap-4">
                     <p class="hidden">
                       <label>{{ t().honeypot }} <input #botField tabindex="-1" autocomplete="off" /></label>
                     </p>
@@ -239,8 +239,9 @@ const TEXT = {
                     <p class="m-0 text-sm text-muted">{{ t().pickTime }}</p>
                   </div>
                   <ul class="m-0 grid list-none grid-cols-3 gap-2 p-0 sm:grid-cols-4">
-                    @for (s of daySlots(); track s) {
-                      <li><button type="button" class="time" (click)="pickSlot(s)">{{ timeLabel(s) }}</button></li>
+                    <!-- Every slot is unique, so another day means new <li>s and the animation plays again. -->
+                    @for (s of daySlots(); track s; let i = $index) {
+                      <li class="slot-in" [style.animation-delay]="i * 35 + 'ms'"><button type="button" class="time" (click)="pickSlot(s)">{{ timeLabel(s) }}</button></li>
                     }
                   </ul>
                 } @else {
@@ -266,6 +267,22 @@ const TEXT = {
     .day[aria-pressed='true'] { background: var(--primary); color: var(--on-primary); }
     .time { border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--text); }
     .time:hover { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
+
+    /*
+     * Step changes: times pop up one after the other, the form slides in from the right, field by
+     * field. The elements are created on each change, so plain CSS animations are enough. Fill
+     * mode "backwards", not "both": it would keep holding transform and block the button's hover lift.
+     * Reduced motion: switched off for the whole site in styles.css.
+     */
+    .slot-in { animation: slot-in 0.35s cubic-bezier(0.2, 0.75, 0.2, 1) backwards; }
+    .step-in, .steps > * { animation: step-in 0.45s cubic-bezier(0.2, 0.75, 0.2, 1) backwards; }
+    .steps > :nth-child(2) { animation-delay: 60ms; }
+    .steps > :nth-child(3) { animation-delay: 120ms; }
+    .steps > :nth-child(4) { animation-delay: 180ms; }
+    .steps > :nth-child(5) { animation-delay: 240ms; }
+    .steps > :last-child { animation-delay: 300ms; }
+    @keyframes slot-in { from { opacity: 0; transform: translateY(12px) scale(0.92); } }
+    @keyframes step-in { from { opacity: 0; transform: translateX(28px); } }
 
     .field { display: flex; flex-direction: column; gap: 6px; }
     .field label { font-size: 13px; font-weight: 700; }
