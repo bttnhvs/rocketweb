@@ -260,9 +260,58 @@
   .js .reveal[data-reveal='right'] {
     transform: translateX(28px);
   }
+  /* Slide only: painted from the start, faded only when it begins below the first screen. */
+  .js .reveal[data-reveal='rise'] {
+    opacity: 1;
+  }
+  .js .reveal[data-reveal='rise'].is-below:not(.is-visible) {
+    opacity: 0;
+    transition: none;
+  }
   .js .reveal.is-visible {
     opacity: 1;
     transform: none;
+  }
+}
+
+/*
+ * Blog motion. The small rocket in BlogCover rests next to the planet; here it is only
+ * decided when it flies there: on a list card on hover/focus, on a post once, when the
+ * cover scrolls into view. After that nothing moves, so reading stays undisturbed.
+ */
+@layer components {
+  .cover-rocket {
+    transition:
+      opacity 0.35s ease,
+      transform 0.9s cubic-bezier(0.2, 0.75, 0.2, 1);
+  }
+  .post-card .cover-rocket,
+  .js .post-cover:not(.is-visible) .cover-rocket {
+    opacity: 0;
+    transform: translate(-150px, 150px); /* SVG units: from the lower left, along its nose */
+  }
+  .post-card:is(:hover, :focus-visible) .cover-rocket {
+    opacity: 1;
+    transform: none;
+  }
+  .post-cover.is-visible .cover-rocket {
+    transition-duration: 0.5s, 1.6s;
+    transition-delay: 0.3s;
+  }
+}
+
+/*
+ * Title entrance (blog posts, about pages): <app-page-intro class="intro-rise">. No fade:
+ * the title is the largest text of the first screen and must paint at once.
+ */
+@layer components {
+  .intro-rise h1 {
+    animation: title-rise 0.8s cubic-bezier(0.2, 0.75, 0.2, 1);
+  }
+}
+@keyframes title-rise {
+  from {
+    transform: translateY(16px);
   }
 }
 
@@ -270,10 +319,19 @@
   html {
     scroll-behavior: auto;
   }
-  .js .reveal {
+  .js .reveal,
+  .js .reveal[data-reveal='rise'].is-below:not(.is-visible) {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+  /* The rocket simply sits on the cover of a post, and shows without flying on a card. */
+  .cover-rocket {
+    transition: none !important;
+  }
+  .js .post-cover:not(.is-visible) .cover-rocket {
+    opacity: 1;
+    transform: none;
   }
   /* Keep the colour change on hover, drop the lift. */
   .btn-primary:hover,

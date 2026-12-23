@@ -50,6 +50,9 @@ Kontraszt: szöveg minimum 4,5:1. A `blush` csak kitöltés lehet, szövegszín 
 | Szekciók | beúsznak (24–28px) görgetéskor | `RevealDirective` + `.reveal` / `.is-visible` |
 | Hero laptop/telefon | enyhe parallax | `animation-timeline: scroll()` |
 | Hero rakéta | berepül, lebeg, láng villog, füst | `launch`, `hover`, `flick`, `puff` keyframe |
+| Blog kártyák | soronként, balról jobbra beúsznak; hover/fókusz: megemelkednek, kis rakéta repül a borítóra | `appReveal="rise"` (az első képernyőn csak csúszik, nem halványul) + `.cover-rocket` |
+| Blogcikk | a cím és a borító beúszik, a rakéta egyszer a bolygóhoz repül, utána semmi sem mozog | `title-rise` keyframe, `.post-cover` |
+| Rólam oldal | a cím és a fotó felcsúszik; „Az utam”: a rakéta egyszer végigrepül a kártyák fölött (lg-től), a kártyák sorban követik | `intro-rise`, `appReveal="rise"`, `PathFlight` |
 | Rólam rakéta | fel-le lebeg, füst „lélegzik” | `abob`, `asmoke` |
 
 Mindegyik ki van kapcsolva `prefers-reduced-motion: reduce` esetén.

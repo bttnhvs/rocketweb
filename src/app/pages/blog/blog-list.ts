@@ -1,6 +1,7 @@
 import { Component, OnInit, computed, inject, input } from '@angular/core';
 import { BlogCover } from './blog-cover';
 import { BLOG, Lang } from './blog-text';
+import { RevealDirective } from '../../shared/reveal.directive';
 import { PageIntro } from '../../shared/page-intro';
 import { ContactSection } from '../../sections/contact';
 import { SeoService } from '../../core/seo.service';
@@ -11,7 +12,7 @@ import { SeoService } from '../../core/seo.service';
  */
 @Component({
   selector: 'app-blog-list',
-  imports: [PageIntro, ContactSection, BlogCover],
+  imports: [PageIntro, ContactSection, BlogCover, RevealDirective],
   template: `
     <app-page-intro [eyebrow]="t().eyebrow" [title]="t().title" [intro]="t().intro" />
 
@@ -19,10 +20,11 @@ import { SeoService } from '../../core/seo.service';
       <!-- Two cards per row from md, three from lg: cover on top, summary below. -->
       <ul class="mx-auto m-0 grid max-w-page list-none gap-6 px-gutter py-section md:grid-cols-2 lg:grid-cols-3">
         @for (post of posts(); track post.slug) {
-          <li>
+          <!-- Delay per column (2 or 3 per row), so each row comes in from left to right. -->
+          <li appReveal="rise" class="md:max-lg:even:delay-120 lg:nth-[3n]:delay-240 lg:nth-[3n+2]:delay-120">
             <a
               [href]="t().base + '/' + post.slug"
-              class="flex h-full flex-col overflow-hidden rounded-[20px] border border-line bg-surface no-underline transition-transform hover:-translate-y-1"
+              class="post-card flex h-full flex-col overflow-hidden rounded-[20px] border border-line bg-surface no-underline transition-transform duration-300 motion-safe:hover:-translate-y-1 motion-safe:focus-visible:-translate-y-1"
             >
               <!-- Shorter cover (16:7) so a whole card fits on a 1536×730 laptop screen. -->
               <span class="block aspect-[16/7] overflow-hidden [&_svg]:size-full"><app-blog-cover [theme]="post.cover" /></span>

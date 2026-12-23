@@ -1,6 +1,7 @@
 import { Component, OnInit, computed, inject, input } from '@angular/core';
 import { BlogCover } from './blog-cover';
 import { BLOG, Lang } from './blog-text';
+import { RevealDirective } from '../../shared/reveal.directive';
 import { PageIntro } from '../../shared/page-intro';
 import { ContactSection } from '../../sections/contact';
 import { SeoService } from '../../core/seo.service';
@@ -13,9 +14,9 @@ import { SITE } from '../../core/site';
  */
 @Component({
   selector: 'app-blog-post',
-  imports: [PageIntro, ContactSection, BlogCover],
+  imports: [PageIntro, ContactSection, BlogCover, RevealDirective],
   template: `
-    <app-page-intro eyebrow="Blog" [title]="post().title" [intro]="post().intro" narrow>
+    <app-page-intro class="intro-rise" eyebrow="Blog" [title]="post().title" [intro]="post().intro" narrow>
       <p class="m-0 text-sm text-subtle">
         <time [attr.datetime]="post().date">{{ t().formatDate(post().date) }}</time>
         · {{ t().minutes(post().readingMinutes) }} · Bettina
@@ -24,7 +25,7 @@ import { SITE } from '../../core/site';
 
     <div class="bg-soft">
       <article class="legal mx-auto flex max-w-[780px] flex-col gap-4 px-gutter py-section">
-        <div class="overflow-hidden rounded-card border border-line"><app-blog-cover [theme]="post().cover" /></div>
+        <div appReveal="rise" class="post-cover overflow-hidden rounded-card border border-line"><app-blog-cover [theme]="post().cover" /></div>
         @for (s of post().sections; track s.heading) {
           <h2>{{ s.heading }}</h2>
           @for (p of s.paragraphs; track $index) {

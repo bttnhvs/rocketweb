@@ -1,6 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { PageIntro } from '../../shared/page-intro';
+import { PathFlight } from '../../shared/path-flight';
+import { RevealDirective } from '../../shared/reveal.directive';
 import { SocialLinks } from '../../shared/social-links';
 import { ContactSection } from '../../sections/contact';
 import { SeoService } from '../../core/seo.service';
@@ -26,9 +28,9 @@ const VALUES = [
 /** /en/about – English pair of /rolam, same structure. */
 @Component({
   selector: 'app-en-about',
-  imports: [NgOptimizedImage, PageIntro, SocialLinks, ContactSection],
+  imports: [NgOptimizedImage, PageIntro, SocialLinks, ContactSection, RevealDirective, PathFlight],
   template: `
-    <app-page-intro eyebrow="About" title="Hi, I'm Bettina" intro="I build websites for small and medium-sized businesses – beautiful, secure and bringing in clients." />
+    <app-page-intro class="intro-rise" eyebrow="About" title="Hi, I'm Bettina" intro="I build websites for small and medium-sized businesses – beautiful, secure and bringing in clients." />
 
     <section class="bg-soft">
       <div class="mx-auto grid max-w-page items-center gap-12 px-gutter py-section md:grid-cols-[1fr_auto]">
@@ -54,7 +56,7 @@ const VALUES = [
             <app-social-links lang="en" />
           </div>
         </div>
-        <div class="relative mx-auto w-full max-w-[340px]">
+        <div appReveal="rise" class="relative mx-auto w-full max-w-[340px]">
           <img ngSrc="/images/bettina.jpg" width="800" height="1000" priority alt="Bettina, web developer"
                class="relative block h-auto w-full rounded-card border border-line object-cover" />
         </div>
@@ -63,10 +65,11 @@ const VALUES = [
 
     <section class="space-dots bg-band text-[#eaf4f5] [--dots-size:560px_420px]">
       <div class="mx-auto flex max-w-page flex-col gap-10 px-gutter py-section">
-        <h2 class="m-0 text-4xl">My path<span class="text-blush">.</span></h2>
+        <h2 appReveal class="m-0 text-4xl">My path<span class="text-blush">.</span></h2>
+        <app-path-flight />
         <ol class="m-0 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
           @for (step of path; track step.title; let i = $index) {
-            <li class="relative flex flex-col gap-2 rounded-card border border-[#1b5361] bg-[#0f3540]/70 p-6">
+            <li appReveal class="sm:max-lg:even:delay-120 lg:nth-2:delay-200 lg:nth-3:delay-400 lg:nth-4:delay-600 relative flex flex-col gap-2 rounded-card border border-[#1b5361] bg-[#0f3540]/70 p-6">
               <div class="flex items-center justify-between gap-3">
                 <span class="grid size-9 place-items-center rounded-full bg-[#3fd0c4] font-display text-sm font-bold text-[#0b2a33]" aria-hidden="true">{{ i + 1 }}</span>
                 <span class="rounded-full border border-[#3fd0c4]/50 px-2.5 py-1 text-xs font-semibold text-[#7fd6df]">{{ step.kind }}</span>
@@ -87,12 +90,12 @@ const VALUES = [
 
     <section class="mx-auto flex max-w-page flex-col gap-10 px-gutter py-section">
       <div class="flex flex-col gap-3">
-        <h2 class="m-0 text-4xl">What matters to me</h2>
+        <h2 appReveal class="m-0 text-4xl">What matters to me</h2>
         <p class="m-0 max-w-[640px] text-muted">Six things I pay attention to on every site.</p>
       </div>
       <div class="grid gap-6 sm:grid-cols-2">
-        @for (v of values; track v.title) {
-          <article class="flex gap-5 rounded-card border border-line bg-surface p-7">
+        @for (v of values; track v.title; let i = $index) {
+          <article [appReveal]="i % 2 ? 'right' : 'left'" class="flex gap-5 rounded-card border border-line bg-surface p-7">
             <span class="grid size-12 shrink-0 place-items-center rounded-full bg-soft text-primary" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path [attr.d]="v.icon" />
