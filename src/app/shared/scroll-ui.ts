@@ -5,7 +5,8 @@ import { injectPageLang } from '../core/page-lang';
  * Scroll helpers, shown on every page:
  * - a colourful progress bar on top of the (sticky) header: how far down the page you are;
  * - a rocket as "back to top" button in the bottom-right corner after scrolling down. Its engine
- *   lights up on hover/focus, and on click it takes off while the page scrolls up.
+ *   lights up on hover/focus, and on click it takes off while the page scrolls up. On phones it
+ *   would cover the content (e.g. the FAQ arrows), so there it shows only while scrolling up.
  *
  * One passive scroll listener updates two signals; requestAnimationFrame makes
  * sure we do the work at most once per frame. The bar is always full
@@ -73,12 +74,16 @@ export class ScrollUi {
     const destroyRef = inject(DestroyRef);
 
     afterNextRender(() => {
+      const phone = window.matchMedia('(max-width: 639px)');
       let frame = 0;
+      let lastY = window.scrollY;
       const update = () => {
         frame = 0;
         const max = document.documentElement.scrollHeight - window.innerHeight;
         this.progress.set(max > 0 ? Math.min(1, window.scrollY / max) : 0);
-        this.showTop.set(window.scrollY > 600);
+        const up = window.scrollY < lastY;
+        lastY = window.scrollY;
+        this.showTop.set(window.scrollY > 600 && (!phone.matches || up));
       };
       const onScroll = () => (frame ||= requestAnimationFrame(update));
 
