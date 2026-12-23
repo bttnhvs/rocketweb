@@ -8,7 +8,7 @@ const TEXT = {
   en: { nav: 'Legal information', privacy: 'Privacy notice', privacyHref: '/en/privacy', imprint: 'Imprint', imprintHref: '/en/imprint' },
 };
 
-/** Footer: owner + contact, legal pages. Follows the page language. */
+/** Footer: brand + contact, legal pages. Follows the page language. */
 @Component({
   selector: 'app-site-footer',
   imports: [SocialLinks],
@@ -16,7 +16,7 @@ const TEXT = {
     <footer class="bg-band text-sm text-[#c5dadf]">
       <div class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-4 px-gutter py-10">
         <div class="flex flex-wrap items-center gap-4">
-          <span>© {{ year }} {{ site.owner }} · {{ site.name }} · {{ site.email }}</span>
+          <span>© {{ year }} {{ site.name }} · {{ site.email }}</span>
           <app-social-links tone="dark" [lang]="lang()" />
         </div>
         <nav [attr.aria-label]="t().nav" class="flex flex-wrap items-center gap-5">
