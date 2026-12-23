@@ -3,7 +3,7 @@ import { injectPageLang } from '../core/page-lang';
 
 /**
  * Scroll helpers, shown on every page:
- * - a petrol → berry progress bar on top of the (sticky) header: how far down the page you are;
+ * - a colourful progress bar on top of the (sticky) header: how far down the page you are;
  * - a rocket as "back to top" button in the bottom-right corner after scrolling down. Its engine
  *   lights up on hover/focus, and on click it takes off while the page scrolls up. On phones it
  *   would cover the content (e.g. the FAQ arrows), so there it shows only while scrolling up.
@@ -46,8 +46,7 @@ import { injectPageLang } from '../core/page-lang';
     </button>
   `,
   styles: `
-    /* The two colours of the home page rocket: petrol body, berry fins. oklab keeps the middle clean. */
-    .bar { background: linear-gradient(90deg in oklab, #005f73, #9d174d); }
+    .bar { background: linear-gradient(90deg, #3fd0c4, #38bdf8 25%, #a78bfa 50%, #f472b6 75%, #db2777); }
 
     .rocket svg { transition: transform 0.3s ease; }
     .flame { transform-origin: 32px 44px; transform: scaleY(0.45); transition: transform 0.25s ease; }

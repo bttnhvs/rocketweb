@@ -49,7 +49,7 @@ Kontraszt: szöveg minimum 4,5:1. A `blush` csak kitöltés lehet, szövegszín 
 |---|---|---|
 | Aloldalak eleje | címke, cím, mondat és gombok egymás után felcsúsznak (a cím nem halványul, hogy azonnal látszódjon) | `PageIntro` + `.page-intro` |
 | Szekciók | beúsznak (24–28px) görgetéskor, a cím alatti mondat kis késéssel követi | `RevealDirective` + `.reveal` / `.is-visible` |
-| Görgetés | kék → bordó haladásjelző csík felül (a hero rakéta színei); jobb lent rakéta visz a tetejére, kattintásra felszáll | `ScrollUi` |
+| Görgetés | színes haladásjelző csík felül; jobb lent rakéta visz a tetejére, kattintásra felszáll | `ScrollUi` |
 | Hero laptop/telefon | enyhe parallax | `animation-timeline: scroll()` |
 | Hero rakéta | berepül, lebeg, láng villog, füst | `launch`, `hover`, `flick`, `puff` keyframe |
 | Blog kártyák | soronként, balról jobbra beúsznak; hover/fókusz: megemelkednek, kis rakéta repül a borítóra | `appReveal="rise"` (az első képernyőn csak csúszik, nem halványul) + `.cover-rocket` |
