@@ -37,11 +37,16 @@ import { SITE } from '../../core/site';
           </li>
           <li><strong>Retention:</strong> [e.g. 1 year after the enquiry is closed], or until you withdraw your consent.</li>
         </ul>
-        <h3>Booking (Google Calendar)</h3>
+        <h3>Booking</h3>
         <ul>
           <li><strong>Data:</strong> name, e-mail address, the chosen time slot, optionally a note.</li>
           <li><strong>Purpose:</strong> arranging the free consultation.</li>
-          <li><strong>Legal basis:</strong> consent; the booking calendar only loads on the page if you allow it, or if you open it in a new tab yourself.</li>
+          <li><strong>Legal basis:</strong> your consent (GDPR Art. 6(1)(a)), given with the booking form's checkbox.</li>
+          <li>
+            <strong>How:</strong> the server puts the booking into my Google Calendar, and Google sends an invitation to your e-mail
+            address. I receive your note by e-mail. Your browser does not connect to Google Calendar.
+          </li>
+          <li><strong>Retention:</strong> [e.g. 1 year after the consultation], or until you withdraw your consent.</li>
         </ul>
         <h3>Contracts and invoicing</h3>
         <p>
@@ -52,20 +57,19 @@ import { SITE } from '../../core/site';
         <h2>3. Data processors</h2>
         <ul>
           <li>
-            <strong>Amazon Web Services EMEA SARL</strong> – hosting (S3, CloudFront) and forwarding form messages as e-mail
-            (Lambda, SES), in the EU region (Stockholm). [CÍM – see aws.amazon.com/privacy]
+            <strong>Amazon Web Services EMEA SARL</strong> – hosting (S3, CloudFront), forwarding form messages as e-mail and
+            processing bookings (Lambda, SES), in the EU region (Stockholm). [CÍM – see aws.amazon.com/privacy]
           </li>
-          <li><strong>Google</strong> (Gmail) – my mailbox, where form messages arrive. [See policies.google.com/privacy]</li>
-          <li><strong>Google</strong> (Google Calendar) – booking, only after consent. [See policies.google.com/privacy]</li>
+          <li><strong>Google</strong> (Gmail) – my mailbox, where form messages and booking notices arrive. [See policies.google.com/privacy]</li>
+          <li><strong>Google</strong> (Google Calendar) – the booked slots, the invitation and the online call (Google Meet). [See policies.google.com/privacy]</li>
           <li><strong>Google</strong> – loading the fonts (Google Fonts); your IP address is sent to Google in the process. [See policies.google.com/privacy]</li>
         </ul>
         <p>For providers based in the USA, the transfer is based on [the EU–US Data Privacy Framework / standard contractual clauses].</p>
 
         <h2>4. Cookies</h2>
         <p>
-          The site does not use tracking or advertising cookies. Only your theme (light/dark) and your cookie choice are stored in
-          your browser (localStorage). The Google Calendar booking page uses its own cookies, so it only loads after consent. You can
-          change your choice at any time with the “Cookie settings” button in the footer.
+          The site does not use tracking or advertising cookies. Only your chosen theme (light/dark) is stored in
+          your browser (localStorage), so it does not ask for cookie consent either.
         </p>
 
         <h2>5. Your rights</h2>

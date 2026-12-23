@@ -31,4 +31,4 @@ Bettina saját bemutatkozó oldala, amellyel magyar kis- és középvállalkozá
 - **Stílusgyakorlatok** (Neon, Gépezet, Gótikus, Űropera) a vásznon – később „Labor” aloldal lehet a portfólióban.
 
 ## Szolgáltatások
-Netlify (hosting + Forms), Cal.com (foglalás), GitHub (repó), Google Search Console.
+Netlify (hosting + Forms), saját foglaló Google Naptárral (AWS Lambda), GitHub (repó), Google Search Console.

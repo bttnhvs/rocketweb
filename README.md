@@ -13,7 +13,7 @@ A RocketWeb bemutatkozó oldala: gyors, mobilbarát weboldalakat kínál magyar 
 | Stílus | Tailwind CSS 4 + CSS-változós témák (világos / sötét) |
 | Tartalom | JSON-fájlok (`src/app/data`) |
 | Űrlap | Netlify Forms |
-| Időpontfoglalás | Cal.com beágyazás |
+| Időpontfoglalás | Saját naptár, AWS Lambda + Google Calendar API |
 | Hosting | Netlify, automatikus élesítés GitHubról |
 | Tesztek | Vitest |
 
@@ -55,7 +55,7 @@ A `netlify.toml` már be van állítva: a GitHub-repót összekötve a Netlify m
 
 ## Biztonság
 
-Titkos kulcs nem kerülhet a repóba. A Netlify Forms és a Cal.com beágyazás nem igényel kulcsot.
+Titkos kulcs nem kerülhet a repóba. A Google Naptár kulcsa titkosítva az AWS SSM Parameter Store-ban van.
 
 ## Licenc
 

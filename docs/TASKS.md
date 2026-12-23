@@ -23,7 +23,8 @@ Ha elakadsz: először a fájlban lévő `TODO` tippjeit nézd meg.
 - [x] Rólam: saját fotó
 - [x] Vélemények: csak valódi, engedélyezett vélemény – addig rejtve
 - [x] GYIK: válaszok megírva (vázlat – nézd át!)
-- [x] Kapcsolat: Netlify Forms űrlap + hozzájárulás checkbox, Cal.com beágyazás (a `calLink` még üres a `core/site.ts`-ben)
+- [x] Kapcsolat: Netlify Forms űrlap + hozzájárulás checkbox, saját időpontfoglaló
+- [ ] Google Naptár összekötése: `npm run google:connect` (lépések: `infra/README.md`)
 
 ## 3. SEO
 - [x] `SeoService`: title, meta description, canonical, Open Graph – oldalanként
@@ -33,7 +34,7 @@ Ha elakadsz: először a fájlban lévő `TODO` tippjeit nézd meg.
 
 ## 4. Jogi
 - [x] `/adatkezeles`, `/impresszum` – sablon kész, **a [SZÖGLETES] adatokat neked kell kitölteni**
-- [x] Süti-értesítés (Cal.com csak hozzájárulás után töltődjön be)
+- [x] Süti-értesítés: már nem kell, az oldal nem használ sütit és külső beágyazást
 
 ## 5. Angol változat
 - [x] Külön `/en` oldal, `hreflang` címkék

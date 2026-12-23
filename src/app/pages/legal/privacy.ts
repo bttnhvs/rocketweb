@@ -37,11 +37,16 @@ import { SITE } from '../../core/site';
         </li>
         <li><strong>Megőrzés:</strong> [pl. a megkeresés lezárásától számított 1 év], vagy a hozzájárulás visszavonásáig.</li>
       </ul>
-      <h3>Időpontfoglalás (Google Naptár)</h3>
+      <h3>Időpontfoglalás</h3>
       <ul>
         <li><strong>Adatok:</strong> név, e-mail-cím, a választott időpont, opcionálisan megjegyzés.</li>
         <li><strong>Cél:</strong> az ingyenes konzultáció egyeztetése.</li>
-        <li><strong>Jogalap:</strong> hozzájárulás; a foglaló csak akkor töltődik be az oldalon, ha engedélyezed, vagy ha te nyitod meg új lapon.</li>
+        <li><strong>Jogalap:</strong> a hozzájárulásod (GDPR 6. cikk (1) a)), amit a foglalás jelölőnégyzetével adsz meg.</li>
+        <li>
+          <strong>Hogyan:</strong> a foglalás a szerveren keresztül a Google Naptáramba kerül, a Google pedig meghívót küld az
+          e-mail-címedre. A megjegyzésed e-mailben kapom meg. A böngésződ közben nem kapcsolódik a Google Naptárhoz.
+        </li>
+        <li><strong>Megőrzés:</strong> [pl. a konzultációtól számított 1 év], vagy a hozzájárulás visszavonásáig.</li>
       </ul>
       <h3>Szerződéskötés, számlázás</h3>
       <p>
@@ -52,20 +57,19 @@ import { SITE } from '../../core/site';
       <h2>3. Adatfeldolgozók</h2>
       <ul>
         <li>
-          <strong>Amazon Web Services EMEA SARL</strong> – tárhely (S3, CloudFront) és az űrlapüzenet e-mailként való
-          továbbítása (Lambda, SES), EU-régióban (Stockholm). [CÍM – lásd aws.amazon.com/privacy]
+          <strong>Amazon Web Services EMEA SARL</strong> – tárhely (S3, CloudFront), az űrlapüzenet e-mailként való
+          továbbítása és a foglalás feldolgozása (Lambda, SES), EU-régióban (Stockholm). [CÍM – lásd aws.amazon.com/privacy]
         </li>
-        <li><strong>Google</strong> (Gmail) – a postafiókom, ahová az űrlapüzenetek érkeznek. [Lásd policies.google.com/privacy]</li>
-        <li><strong>Google</strong> (Google Naptár) – időpontfoglalás, csak hozzájárulás után. [Lásd policies.google.com/privacy]</li>
+        <li><strong>Google</strong> (Gmail) – a postafiókom, ahová az űrlapüzenetek és a foglalások értesítői érkeznek. [Lásd policies.google.com/privacy]</li>
+        <li><strong>Google</strong> (Google Naptár) – a lefoglalt időpontok, a meghívó és az online beszélgetés (Google Meet). [Lásd policies.google.com/privacy]</li>
         <li><strong>Google</strong> – a betűtípusok (Google Fonts) betöltése, ennek során az IP-címed a Google-höz kerül. [Lásd policies.google.com/privacy]</li>
       </ul>
       <p>Az USA-beli szolgáltatók esetében az adattovábbítás alapja [az EU–USA adatvédelmi keretrendszer / általános szerződési feltételek].</p>
 
       <h2>4. Sütik</h2>
       <p>
-        Az oldal nem használ követő vagy reklámcélú sütiket. A böngésződben csak a téma (világos/sötét) és a süti-döntésed
-        tárolódik (localStorage). A Google Naptár foglalója saját sütiket használ, ezért csak hozzájárulás után töltődik be. A döntésed
-        bármikor megváltoztathatod a lábléc „Süti-beállítások” gombjával.
+        Az oldal nem használ követő vagy reklámcélú sütiket. A böngésződben csak a választott téma (világos/sötét)
+        tárolódik (localStorage), ezért süti-hozzájárulást sem kér.
       </p>
 
       <h2>5. A jogaid</h2>

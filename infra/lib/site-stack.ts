@@ -1,7 +1,8 @@
 /**
  * RocketWeb on AWS: the prerendered static site in a private S3 bucket, served by CloudFront
  * on its own address (https://dxxxx.cloudfront.net), plus the contact-form API (/api/contact →
- * API Gateway → Lambda → SES). No own domain or certificate yet.
+ * API Gateway → Lambda → SES) and the booking API (/api/slots, /api/booking → Lambda → Google
+ * Calendar). No own domain or certificate yet.
  *
  * Why this shape:
  * - S3 stays private (BLOCK_ALL); only CloudFront may read it (Origin Access Control).
@@ -85,6 +86,47 @@ export class SiteStack extends cdk.Stack {
       methods: [apigw.HttpMethod.POST],
       integration: new integrations.HttpLambdaIntegration('ContactIntegration', contactFn),
     });
+
+    // ───────────── Booking: Lambda + Google Calendar ─────────────
+    // The Google key is an encrypted SSM parameter written by `npm run google:connect`. CDK only
+    // knows its name, so the secret is never in the template, the repo or an environment variable.
+    const googleParameter = '/rocketweb/google-calendar';
+    const bookingFn = new nodejs.NodejsFunction(this, 'BookingFn', {
+      functionName: 'rocketweb-booking',
+      entry: join(props.repoRoot, 'server', 'booking-lambda.ts'),
+      projectRoot: props.repoRoot,
+      depsLockFilePath: join(props.repoRoot, 'package-lock.json'),
+      runtime: lambda.Runtime.NODEJS_24_X,
+      architecture: lambda.Architecture.ARM_64,
+      memorySize: 256,
+      timeout: cdk.Duration.seconds(25), // several Google calls in a row; API Gateway stops at 30
+      environment: {
+        CONTACT_EMAIL: props.contactEmail,
+        ORIGIN_SECRET: props.originSecret,
+        GOOGLE_PARAMETER: googleParameter,
+      },
+      logGroup: new logs.LogGroup(this, 'BookingLogs', {
+        logGroupName: '/aws/lambda/rocketweb-booking',
+        retention: logs.RetentionDays.TWO_WEEKS,
+        removalPolicy: cdk.RemovalPolicy.DESTROY,
+      }),
+      bundling: { minify: true, sourceMap: false, target: 'node24', format: nodejs.OutputFormat.ESM },
+    });
+    bookingFn.addToRolePolicy(
+      new iam.PolicyStatement({
+        actions: ['ses:SendEmail'],
+        resources: [`arn:aws:ses:${this.region}:${this.account}:identity/${identity.emailIdentityName}`],
+      }),
+    );
+    bookingFn.addToRolePolicy(
+      new iam.PolicyStatement({
+        actions: ['ssm:GetParameter'],
+        resources: [`arn:aws:ssm:${this.region}:${this.account}:parameter${googleParameter}`],
+      }),
+    );
+    const bookingIntegration = new integrations.HttpLambdaIntegration('BookingIntegration', bookingFn);
+    api.addRoutes({ path: '/api/slots', methods: [apigw.HttpMethod.GET], integration: bookingIntegration });
+    api.addRoutes({ path: '/api/booking', methods: [apigw.HttpMethod.POST], integration: bookingIntegration });
 
     // The API only needs Content-Type – no cookies, no other headers.
     const apiRequests = new cloudfront.OriginRequestPolicy(this, 'ApiRequests', {

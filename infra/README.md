@@ -5,7 +5,7 @@ Saját domain és tanúsítvány még nincs.
 
 | Stack | Régió | Tartalom |
 |---|---|---|
-| `RocketWebSite` | eu-north-1 (ahová az `aws login` bejelentkezett) | privát S3 bucket, CloudFront, URL-átíró függvény, HTTP API + Lambda + SES (kapcsolati űrlap) |
+| `RocketWebSite` | eu-north-1 (ahová az `aws login` bejelentkezett) | privát S3 bucket, CloudFront, URL-átíró függvény, HTTP API + Lambda + SES (kapcsolati űrlap), Lambda + Google Naptár (időpontfoglalás) |
 
 **Költség:** ekkora forgalomnál az S3 és a CloudFront ingyenes keretén belül marad (gyakorlatilag 0 Ft).
 
@@ -40,8 +40,31 @@ Az üzenet **nem tárolódik**, csak egy levél megy belőle. A naplóba csak a 
 - **Védelem:** az API csak a CloudFronton át érkező kérést fogadja (titkos `x-origin-verify` fejléc, ezt az
   `infra/.local.json`-ba generálja az első futás); rejtett „botField” mező; API-fék (2 kérés/mp).
 - **Tesztek:** `npm run test:server`.
-- **Fejlesztés:** `npm start` alatt a `proxy.conf.json` az `/api` kéréseket az élő CloudFront-címre küldi, így
+- **Fejlesztés:** `npm start` alatt a `proxy.conf.json` az `/api/contact` kéréseket az élő CloudFront-címre küldi, így
   helyben is valódi levél megy ki.
+
+## Időpontfoglalás (Lambda + Google Naptár)
+
+`GET /api/slots` a szabad időpontokat adja, `POST /api/booking` lefoglal egyet. A szabályok (napok, órák, 24 óra
+előre, magyar ünnepnapok, szabadságok) a `server/slots.ts` `BOOKING_RULES` részében vannak. Ami a Google Naptár fő
+naptárában „Elfoglalt”, az nem foglalható. A vendég a Google-től kap meghívót Meet-linkkel.
+
+**Összekötés, egyszer kell:**
+
+1. https://console.cloud.google.com → új projekt (pl. „RocketWeb”).
+2. **APIs & Services → Library** → *Google Calendar API* → **Enable**.
+3. **Google Auth Platform** (OAuth consent screen) → app neve, saját e-mail, típus: **External**.
+4. **Audience → Publish app** (*In production*). „Testing” állapotban a kulcs 7 nap után lejár!
+5. **Clients → Create client** → típus: **Desktop app**. Megkapod a Client ID-t és a Client secretet.
+6. A gyökérmappában: `npm run google:connect`. Beírod a két adatot, majd a böngészőben engedélyezed. A Google
+   figyelmeztet, hogy az app nincs ellenőrizve: ez a saját appod, *Advanced → Go to RocketWeb*. Mindkét négyzetet pipáld be.
+7. `npm run deploy:aws`.
+
+A kulcs titkosítva az AWS SSM Parameter Store-ban van (`/rocketweb/google-calendar`); a gitbe és fájlba nem kerül.
+Visszavonás: https://myaccount.google.com/permissions. A `cdk destroy` a paramétert nem törli, azt külön kell.
+
+- **Helyben:** `npm run dev:booking` (kitalált naptár a memóriában, nem ír a Google-be) és mellette `npm start`.
+- **Tesztek:** `npm run test:server`.
 
 ## Saját domain később
 

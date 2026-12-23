@@ -36,24 +36,24 @@ export interface ContactDeps {
   send: (mail: ContactMail) => Promise<void>;
 }
 
-type ApiError = 'invalid' | 'forbidden' | 'server';
+type ApiError = 'invalid' | 'forbidden' | 'taken' | 'server';
 
 /**
  * CloudFront turns every 403 into the home page (missing S3 files, infra/lib/site-stack.ts),
  * so the API never answers 403: "forbidden" is 401.
  */
-const STATUS: Record<ApiError, number> = { invalid: 400, forbidden: 401, server: 500 };
+const STATUS: Record<ApiError, number> = { invalid: 400, forbidden: 401, taken: 409, server: 500 };
 
-const json = (statusCode: number, body: Record<string, unknown>): ApiResult => ({
+export const json = (statusCode: number, body: Record<string, unknown>): ApiResult => ({
   statusCode,
   headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
   body: JSON.stringify(body),
 });
-const ok = (): ApiResult => json(200, { ok: true });
-const fail = (error: ApiError): ApiResult => json(STATUS[error], { ok: false, error });
+export const ok = (): ApiResult => json(200, { ok: true });
+export const fail = (error: ApiError): ApiResult => json(STATUS[error], { ok: false, error });
 
 /** Same rule as the Angular form (Signal Forms `email` validator is looser, this is the server's last word). */
-const EMAIL = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
+export const EMAIL = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
 /** Optional phone: digits, spaces, +, -, /, ( ). Loose on purpose – people write numbers many ways. */
 const PHONE = /^\+?[\d\s()\/-]{6,30}$/;
 /** Optional "which package" select: only these values, shown with these labels in the e-mail. */
@@ -80,11 +80,17 @@ export function parseBody(event: ApiEvent, maxBytes = 10_000): Record<string, un
   }
 }
 
-function fromCloudFront(event: ApiEvent, secret: string): boolean {
+export function fromCloudFront(event: ApiEvent, secret: string): boolean {
   if (!secret) return true;
   const got = Buffer.from(event.headers?.['x-origin-verify'] ?? '');
   const want = Buffer.from(secret);
   return got.length === want.length && timingSafeEqual(got, want);
+}
+
+/** Only the error type goes to the log – the message itself could contain personal data. */
+export function logError(fn: string, error: unknown): void {
+  const e = error as { name?: string; $metadata?: { httpStatusCode?: number } };
+  console.error(JSON.stringify({ fn, error: e?.name ?? 'Error', status: e?.$metadata?.httpStatusCode }));
 }
 
 export function makeContactHandler(deps: ContactDeps) {
@@ -128,9 +134,7 @@ export function makeContactHandler(deps: ContactDeps) {
       });
       return ok();
     } catch (error) {
-      // Only the error type goes to the log – the message itself could contain personal data.
-      const e = error as { name?: string; $metadata?: { httpStatusCode?: number } };
-      console.error(JSON.stringify({ fn: 'contact', error: e?.name ?? 'Error', status: e?.$metadata?.httpStatusCode }));
+      logError('contact', error);
       return fail('server');
     }
   };

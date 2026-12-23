@@ -1,15 +1,14 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed } from '@angular/core';
 import { injectPageLang } from '../core/page-lang';
-import { ConsentService } from '../core/consent.service';
 import { SITE } from '../core/site';
 import { SocialLinks } from '../shared/social-links';
 
 const TEXT = {
-  hu: { nav: 'Jogi információk', privacy: 'Adatkezelési tájékoztató', privacyHref: '/adatkezeles', imprint: 'Impresszum', imprintHref: '/impresszum', cookies: 'Süti-beállítások' },
-  en: { nav: 'Legal information', privacy: 'Privacy notice', privacyHref: '/en/privacy', imprint: 'Imprint', imprintHref: '/en/imprint', cookies: 'Cookie settings' },
+  hu: { nav: 'Jogi információk', privacy: 'Adatkezelési tájékoztató', privacyHref: '/adatkezeles', imprint: 'Impresszum', imprintHref: '/impresszum' },
+  en: { nav: 'Legal information', privacy: 'Privacy notice', privacyHref: '/en/privacy', imprint: 'Imprint', imprintHref: '/en/imprint' },
 };
 
-/** Footer: owner + contact, legal pages and a button that reopens the cookie notice. Follows the page language. */
+/** Footer: owner + contact, legal pages. Follows the page language. */
 @Component({
   selector: 'app-site-footer',
   imports: [SocialLinks],
@@ -23,7 +22,6 @@ const TEXT = {
         <nav [attr.aria-label]="t().nav" class="flex flex-wrap items-center gap-5">
           <a [href]="t().privacyHref" class="text-blush">{{ t().privacy }}</a>
           <a [href]="t().imprintHref" class="text-blush">{{ t().imprint }}</a>
-          <button type="button" (click)="consent.reopen()" class="text-blush underline">{{ t().cookies }}</button>
         </nav>
       </div>
     </footer>
@@ -31,7 +29,6 @@ const TEXT = {
 })
 export class SiteFooter {
   protected readonly site = SITE;
-  protected readonly consent = inject(ConsentService);
   /** Prerender time = build time; fine for a © line, the site is rebuilt on every deploy. */
   protected readonly year = new Date().getFullYear();
 
