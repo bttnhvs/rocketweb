@@ -48,6 +48,7 @@ Kontraszt: szöveg minimum 4,5:1. A `blush` csak kitöltés lehet, szövegszín 
 | Elem | Mit csinál | Hogyan |
 |---|---|---|
 | Szekciók | beúsznak (24–28px) görgetéskor | `RevealDirective` + `.reveal` / `.is-visible` |
+| Görgetés | színes haladásjelző csík felül; jobb lent rakéta visz a tetejére, kattintásra felszáll | `ScrollUi` |
 | Hero laptop/telefon | enyhe parallax | `animation-timeline: scroll()` |
 | Hero rakéta | berepül, lebeg, láng villog, füst | `launch`, `hover`, `flick`, `puff` keyframe |
 | Blog kártyák | soronként, balról jobbra beúsznak; hover/fókusz: megemelkednek, kis rakéta repül a borítóra | `appReveal="rise"` (az első képernyőn csak csúszik, nem halványul) + `.cover-rocket` |
