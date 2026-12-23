@@ -58,11 +58,10 @@ import { SITE } from '../../core/site';
         <ul>
           <li>
             <strong>Amazon Web Services EMEA SARL</strong> – hosting (S3, CloudFront), forwarding form messages as e-mail and
-            processing bookings (Lambda, SES), in the EU region (Stockholm). [CÍM – see aws.amazon.com/privacy]
+            processing bookings (Lambda, SES), in the EU region (Stockholm). Address: 38 Avenue John F. Kennedy, L-1855 Luxembourg.
           </li>
           <li><strong>Google</strong> (Gmail) – my mailbox, where form messages and booking notices arrive. [See policies.google.com/privacy]</li>
           <li><strong>Google</strong> (Google Calendar) – the booked slots, the invitation and the online call (Google Meet). [See policies.google.com/privacy]</li>
-          <li><strong>Google</strong> – loading the fonts (Google Fonts); your IP address is sent to Google in the process. [See policies.google.com/privacy]</li>
         </ul>
         <p>For providers based in the USA, the transfer is based on [the EU–US Data Privacy Framework / standard contractual clauses].</p>
 

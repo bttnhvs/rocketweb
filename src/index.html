@@ -8,9 +8,9 @@
   <meta name="description" content="Gyors, mobilbarát weboldal kis- és középvállalkozásoknak Budapesten. Fix ár, két hét alatt élesben.">
   <meta name="theme-color" content="#005f73">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <!-- Own fonts (scripts/build-fonts.mjs, @font-face in styles.css). Preloaded, so the text doesn't wait for the CSS. -->
+  <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Applies the saved / OS theme before the first paint, so there is no light flash in dark mode. -->
   <script>
     // "js" class: scroll-reveal animations only hide content when JS can show it again.

@@ -58,11 +58,10 @@ import { SITE } from '../../core/site';
       <ul>
         <li>
           <strong>Amazon Web Services EMEA SARL</strong> – tárhely (S3, CloudFront), az űrlapüzenet e-mailként való
-          továbbítása és a foglalás feldolgozása (Lambda, SES), EU-régióban (Stockholm). [CÍM – lásd aws.amazon.com/privacy]
+          továbbítása és a foglalás feldolgozása (Lambda, SES), EU-régióban (Stockholm). Cím: 38 Avenue John F. Kennedy, L-1855 Luxembourg.
         </li>
         <li><strong>Google</strong> (Gmail) – a postafiókom, ahová az űrlapüzenetek és a foglalások értesítői érkeznek. [Lásd policies.google.com/privacy]</li>
         <li><strong>Google</strong> (Google Naptár) – a lefoglalt időpontok, a meghívó és az online beszélgetés (Google Meet). [Lásd policies.google.com/privacy]</li>
-        <li><strong>Google</strong> – a betűtípusok (Google Fonts) betöltése, ennek során az IP-címed a Google-höz kerül. [Lásd policies.google.com/privacy]</li>
       </ul>
       <p>Az USA-beli szolgáltatók esetében az adattovábbítás alapja [az EU–USA adatvédelmi keretrendszer / általános szerződési feltételek].</p>
 

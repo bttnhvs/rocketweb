@@ -6,6 +6,39 @@
  */
 @import 'tailwindcss';
 
+/*
+ * Self-hosted variable fonts (scripts/build-fonts.mjs). The browser downloads a file only when
+ * the page has a character from its unicode-range: ő and ű are in the small "-hu" files.
+ */
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0020-00FF, U+2010-2122, U+2190-2199, U+2212;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter-hu.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0150-0151, U+0170-0171;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/fonts/space-grotesk-latin.woff2') format('woff2');
+  font-weight: 500 700;
+  font-display: swap;
+  unicode-range: U+0020-00FF, U+2010-2122, U+2190-2199, U+2212;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/fonts/space-grotesk-hu.woff2') format('woff2');
+  font-weight: 500 700;
+  font-display: swap;
+  unicode-range: U+0150-0151, U+0170-0171;
+}
+
 /* `dark:` utilities follow the .dark class (set by ThemeService), not the OS. */
 @custom-variant dark (&:where(.dark, .dark *));
 
