@@ -21,6 +21,15 @@ export type CoverTheme = 'prices' | 'seo' | 'design' | 'mobile';
       <!-- planet + ring, shared by every theme -->
       <circle cx="560" cy="40" r="70" fill="#123f4a" />
       <circle cx="96" cy="330" r="90" fill="#0e4a5a" />
+      <!-- The logo's rocket; it flies behind the artwork. When it moves: .cover-rocket in styles.css. -->
+      <g class="cover-rocket">
+        <g transform="translate(545 135) rotate(45) scale(1.1) translate(-32 -32)">
+          <path d="M27 43 Q32 58 37 43 Z" fill="#f4b6cc" />
+          <path d="M24 35 L16 46 L25 43 Z M40 35 L48 46 L39 43 Z" fill="#fff" opacity=".75" />
+          <path d="M32 8 C41 17 43 30 40 43 L24 43 C21 30 23 17 32 8 Z" fill="#fff" />
+          <circle cx="32" cy="25" r="5" fill="#0e7490" />
+        </g>
+      </g>
 
       @switch (theme()) {
         @case ('prices') {

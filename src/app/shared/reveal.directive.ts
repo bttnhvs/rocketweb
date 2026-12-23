@@ -6,6 +6,10 @@ import { DestroyRef, Directive, ElementRef, afterNextRender, inject, input } fro
  * only applies when JavaScript runs (`html.js`), so without JS – or for a
  * crawler – every section is simply visible.
  *
+ * `rise` is for content that can be on the first screen (blog covers): it only
+ * slides and never waits for JavaScript to be painted. The fade is added
+ * (.is-below) only to elements that start below the viewport.
+ *
  * Why afterNextRender: the site is prerendered on the server, where there is
  * no IntersectionObserver. This hook only runs in the browser.
  */
@@ -17,7 +21,7 @@ import { DestroyRef, Directive, ElementRef, afterNextRender, inject, input } fro
   },
 })
 export class RevealDirective {
-  readonly appReveal = input<'up' | 'left' | 'right' | ''>('');
+  readonly appReveal = input<'up' | 'left' | 'right' | 'rise' | ''>('');
   private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly destroyRef = inject(DestroyRef);
 
@@ -29,6 +33,10 @@ export class RevealDirective {
       if (!('IntersectionObserver' in window)) {
         element.classList.add('is-visible');
         return;
+      }
+
+      if (this.appReveal() === 'rise' && element.getBoundingClientRect().top >= window.innerHeight) {
+        element.classList.add('is-below');
       }
 
       const observer = new IntersectionObserver(
