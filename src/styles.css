@@ -298,9 +298,14 @@
     transition-duration: 0.5s, 1.6s;
     transition-delay: 0.3s;
   }
+}
 
-  /* No fade: the title is the largest text of the first screen and must paint at once. */
-  .post-intro h1 {
+/*
+ * Title entrance (blog posts, about pages): <app-page-intro class="intro-rise">. No fade:
+ * the title is the largest text of the first screen and must paint at once.
+ */
+@layer components {
+  .intro-rise h1 {
     animation: title-rise 0.8s cubic-bezier(0.2, 0.75, 0.2, 1);
   }
 }

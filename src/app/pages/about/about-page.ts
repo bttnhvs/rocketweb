@@ -5,6 +5,7 @@ import { NgOptimizedImage } from '@angular/common';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { ContactSection } from '../../sections/contact';
 import { SeoService } from '../../core/seo.service';
+import { PathFlight } from '../../shared/path-flight';
 import { SocialLinks } from '../../shared/social-links';
 
 /**
@@ -59,9 +60,10 @@ const VALUES = [
  */
 @Component({
   selector: 'app-about-page',
-  imports: [NgOptimizedImage, RevealDirective, ContactSection, SocialLinks, PageIntro],
+  imports: [NgOptimizedImage, RevealDirective, ContactSection, SocialLinks, PageIntro, PathFlight],
   template: `
     <app-page-intro
+      class="intro-rise"
       eyebrow="Rólam"
       title="Szia, Bettina vagyok"
       intro="Weboldalakat építek kis- és középvállalkozásoknak – szépet, biztonságosat, ügyfélhozót."
@@ -92,7 +94,7 @@ const VALUES = [
           <app-social-links />
         </div>
       </div>
-      <div class="relative mx-auto w-full max-w-[340px]">
+      <div appReveal="rise" class="relative mx-auto w-full max-w-[340px]">
         <img
           ngSrc="/images/bettina.jpg"
           width="800"
@@ -109,9 +111,10 @@ const VALUES = [
     <section class="space-dots bg-band text-[#eaf4f5] [--dots-size:560px_420px]">
       <div class="mx-auto flex max-w-page flex-col gap-10 px-gutter py-section">
         <h2 appReveal class="m-0 text-4xl">Az utam<span class="text-blush">.</span></h2>
+        <app-path-flight />
         <ol class="m-0 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
           @for (step of path; track step.title; let i = $index) {
-            <li appReveal class="relative flex flex-col gap-2 rounded-card border border-[#1b5361] bg-[#0f3540]/70 p-6">
+            <li appReveal class="sm:max-lg:even:delay-120 lg:nth-2:delay-200 lg:nth-3:delay-400 lg:nth-4:delay-600 relative flex flex-col gap-2 rounded-card border border-[#1b5361] bg-[#0f3540]/70 p-6">
               <div class="flex items-center justify-between gap-3">
                 <span class="grid size-9 place-items-center rounded-full bg-[#3fd0c4] font-display text-sm font-bold text-[#0b2a33]" aria-hidden="true">
                   {{ i + 1 }}
