@@ -197,7 +197,7 @@ const TEXT = {
                     </div>
                     <button type="button" (click)="pickSlot(null)" class="text-sm font-semibold text-primary underline underline-offset-2">{{ t().change }}</button>
                   </div>
-                  <form novalidate (submit)="onSubmit($event)" class="steps flex flex-col gap-4">
+                  <form novalidate (submit)="onSubmit($event)" class="step-in flex flex-col gap-4">
                     <p class="hidden">
                       <label>{{ t().honeypot }} <input #botField tabindex="-1" autocomplete="off" /></label>
                     </p>
@@ -270,20 +270,17 @@ const TEXT = {
     .time:hover { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
 
     /*
-     * Step changes: times pop up one after the other, the form slides in from the right, field by
-     * field. The elements are created on each change, so plain CSS animations are enough. Fill
+     * Step changes: times pop up one after the other, the form rises and fades in as one block, with
+     * the same movement as the contact form (.reveal in styles.css). The elements are created on
+     * each change, so plain CSS animations are enough. Fill
      * mode "backwards", not "both": it would keep holding transform and block the button's hover lift.
      * Reduced motion: switched off for the whole site in styles.css.
      */
     .slot-in { animation: slot-in 0.35s cubic-bezier(0.2, 0.75, 0.2, 1) backwards; }
-    .step-in, .steps > * { animation: step-in 0.45s cubic-bezier(0.2, 0.75, 0.2, 1) backwards; }
-    .steps > :nth-child(2) { animation-delay: 60ms; }
-    .steps > :nth-child(3) { animation-delay: 120ms; }
-    .steps > :nth-child(4) { animation-delay: 180ms; }
-    .steps > :nth-child(5) { animation-delay: 240ms; }
-    .steps > :last-child { animation-delay: 300ms; }
+    .step-in { animation: step-fade 0.8s ease backwards, step-rise 1s cubic-bezier(0.2, 0.75, 0.2, 1) backwards; }
     @keyframes slot-in { from { opacity: 0; transform: translateY(12px) scale(0.92); } }
-    @keyframes step-in { from { opacity: 0; transform: translateX(28px); } }
+    @keyframes step-fade { from { opacity: 0; } }
+    @keyframes step-rise { from { transform: translateY(24px); } }
 
     .field { display: flex; flex-direction: column; gap: 6px; }
     .field label { font-size: 13px; font-weight: 700; }
