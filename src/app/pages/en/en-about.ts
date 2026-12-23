@@ -30,7 +30,7 @@ const VALUES = [
   selector: 'app-en-about',
   imports: [NgOptimizedImage, PageIntro, SocialLinks, ContactSection, RevealDirective, PathFlight],
   template: `
-    <app-page-intro class="intro-rise" eyebrow="About" title="Hi, I'm Bettina" intro="I build websites for small and medium-sized businesses – beautiful, secure and bringing in clients." />
+    <app-page-intro eyebrow="About" title="Hi, I'm Bettina" intro="I build websites for small and medium-sized businesses – beautiful, secure and bringing in clients." />
 
     <section class="bg-soft">
       <div class="mx-auto grid max-w-page items-center gap-12 px-gutter py-section md:grid-cols-[1fr_auto]">
@@ -91,7 +91,7 @@ const VALUES = [
     <section class="mx-auto flex max-w-page flex-col gap-10 px-gutter py-section">
       <div class="flex flex-col gap-3">
         <h2 appReveal class="m-0 text-4xl">What matters to me</h2>
-        <p class="m-0 max-w-[640px] text-muted">Six things I pay attention to on every site.</p>
+        <p appReveal class="m-0 max-w-[640px] text-muted delay-120">Six things I pay attention to on every site.</p>
       </div>
       <div class="grid gap-6 sm:grid-cols-2">
         @for (v of values; track v.title; let i = $index) {
@@ -107,6 +107,30 @@ const VALUES = [
             </div>
           </article>
         }
+      </div>
+    </section>
+
+    <section class="bg-soft">
+      <div class="mx-auto flex max-w-page flex-col gap-10 px-gutter py-section">
+        <h2 appReveal class="m-0 text-4xl">How do we work together?</h2>
+        <div class="grid gap-6 md:grid-cols-2">
+          <article appReveal="left" class="flex flex-col gap-3 rounded-card border border-line bg-surface p-8">
+            <p class="m-0 text-xs font-bold tracking-[0.14em] text-berry uppercase">If you are not sure yet</p>
+            <h3 class="m-0 text-2xl">We figure it out together</h3>
+            <p class="m-0 text-muted">
+              It is fine if you don't know exactly what you want. I help you work it out: I make suggestions, or we
+              brainstorm together until it is clear what would be best for your business.
+            </p>
+          </article>
+          <article appReveal="right" class="flex flex-col gap-3 rounded-card border border-line bg-surface p-8">
+            <p class="m-0 text-xs font-bold tracking-[0.14em] text-berry uppercase">If you have a clear idea</p>
+            <h3 class="m-0 text-2xl">I make it happen</h3>
+            <p class="m-0 text-muted">
+              Great! We talk it through and I build it. If I see something that could make the site even better – on Google
+              or on phones, for example – I suggest it, but the decision is always yours.
+            </p>
+          </article>
+        </div>
       </div>
     </section>
 

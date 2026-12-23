@@ -301,17 +301,35 @@
 }
 
 /*
- * Title entrance (blog posts, about pages): <app-page-intro class="intro-rise">. No fade:
- * the title is the largest text of the first screen and must paint at once.
+ * Start of every sub-page (PageIntro): label, title, sentence and buttons come in one after
+ * the other, like the home hero. The title only slides, without a fade: it is the largest text
+ * of the first screen and must paint at once. "backwards" keeps the hidden start only during
+ * the delay, so nothing blocks the hover lift of buttons afterwards.
  */
 @layer components {
-  .intro-rise h1 {
-    animation: title-rise 0.8s cubic-bezier(0.2, 0.75, 0.2, 1);
+  .page-intro > * {
+    animation: intro-rise 0.8s cubic-bezier(0.2, 0.75, 0.2, 1) 0.3s backwards;
+  }
+  .page-intro > p:first-child {
+    animation-delay: 0s;
+  }
+  .page-intro > h1 {
+    animation-name: title-rise;
+    animation-delay: 0s;
+  }
+  .page-intro > h1 + p {
+    animation-delay: 0.15s;
   }
 }
 @keyframes title-rise {
   from {
-    transform: translateY(16px);
+    transform: translateY(28px);
+  }
+}
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
   }
 }
 

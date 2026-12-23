@@ -1,6 +1,6 @@
 import { Hero } from '../../sections/hero';
 import { Component, inject } from '@angular/core';
-import { SeoService, professionalServiceSchema } from '../../core/seo.service';
+import { SeoService, faqPageSchema, professionalServiceSchema } from '../../core/seo.service';
 import { PackagesSection } from '../../sections/packages';
 import { AudienceSection } from '../../sections/audience';
 import { WorksSection } from '../../sections/works';
@@ -8,6 +8,7 @@ import { ProcessSection } from '../../sections/process';
 import { AboutSection } from '../../sections/about';
 import { FaqSection } from '../../sections/faq';
 import { ContactSection } from '../../sections/contact';
+import faqEn from '../../data/faq.en.json';
 
 /**
  * /en – English landing page (plus /en/pricing, /en/work, /en/about; hreflang pairs).
@@ -38,7 +39,7 @@ export class EnHome {
       path: '/en',
       lang: 'en',
       alternates: { hu: '/', en: '/en' },
-      jsonLd: [professionalServiceSchema()],
+      jsonLd: [professionalServiceSchema(), faqPageSchema(faqEn)],
     });
   }
 }

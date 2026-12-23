@@ -1,6 +1,7 @@
 import { Component, ElementRef, Injector, afterNextRender, computed, inject, input, signal, viewChild } from '@angular/core';
 import { FormField, email, form, maxLength, required, submit, validate } from '@angular/forms/signals';
 import { TIME_ZONE, addMonths, dayKey, groupByDay, monthWeeks } from '../core/booking-calendar';
+import { RevealDirective } from '../shared/reveal.directive';
 import { SITE } from '../core/site';
 
 type LoadStatus = 'loading' | 'ready' | 'error';
@@ -103,13 +104,13 @@ const TEXT = {
  */
 @Component({
   selector: 'app-booking',
-  imports: [FormField],
+  imports: [FormField, RevealDirective],
   template: `
     <section [id]="t().id" class="bg-bg">
       <div class="mx-auto flex max-w-page flex-col gap-6 px-gutter py-section">
         <div class="flex flex-col gap-2">
-          <h2 class="m-0 text-4xl">{{ t().title }}<span class="text-berry">.</span></h2>
-          <p class="m-0 max-w-[640px] text-muted">{{ t().intro }}</p>
+          <h2 appReveal class="m-0 text-4xl">{{ t().title }}<span class="text-berry">.</span></h2>
+          <p appReveal class="m-0 max-w-[640px] text-muted delay-120">{{ t().intro }}</p>
         </div>
 
         <div class="overflow-hidden rounded-card border border-line bg-surface">
@@ -189,14 +190,14 @@ const TEXT = {
                   <p role="alert" class="m-0 font-semibold text-berry">{{ t().taken }}</p>
                 }
                 @if (slot()) {
-                  <div class="flex flex-wrap items-start justify-between gap-2">
+                  <div class="step-in flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <p class="m-0 font-display text-xl font-semibold first-letter:uppercase">{{ slotLabel() }}</p>
                       <p class="m-0 text-sm text-muted">{{ t().details }}</p>
                     </div>
                     <button type="button" (click)="pickSlot(null)" class="text-sm font-semibold text-primary underline underline-offset-2">{{ t().change }}</button>
                   </div>
-                  <form novalidate (submit)="onSubmit($event)" class="flex flex-col gap-4">
+                  <form novalidate (submit)="onSubmit($event)" class="step-in flex flex-col gap-4">
                     <p class="hidden">
                       <label>{{ t().honeypot }} <input #botField tabindex="-1" autocomplete="off" /></label>
                     </p>
@@ -239,8 +240,9 @@ const TEXT = {
                     <p class="m-0 text-sm text-muted">{{ t().pickTime }}</p>
                   </div>
                   <ul class="m-0 grid list-none grid-cols-3 gap-2 p-0 sm:grid-cols-4">
-                    @for (s of daySlots(); track s) {
-                      <li><button type="button" class="time" (click)="pickSlot(s)">{{ timeLabel(s) }}</button></li>
+                    <!-- Every slot is unique, so another day means new <li>s and the animation plays again. -->
+                    @for (s of daySlots(); track s; let i = $index) {
+                      <li class="slot-in" [style.animation-delay]="i * 35 + 'ms'"><button type="button" class="time" (click)="pickSlot(s)">{{ timeLabel(s) }}</button></li>
                     }
                   </ul>
                 } @else {
@@ -266,6 +268,19 @@ const TEXT = {
     .day[aria-pressed='true'] { background: var(--primary); color: var(--on-primary); }
     .time { border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--text); }
     .time:hover { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
+
+    /*
+     * Step changes: times pop up one after the other, the form rises and fades in as one block, with
+     * the same movement as the contact form (.reveal in styles.css). The elements are created on
+     * each change, so plain CSS animations are enough. Fill
+     * mode "backwards", not "both": it would keep holding transform and block the button's hover lift.
+     * Reduced motion: switched off for the whole site in styles.css.
+     */
+    .slot-in { animation: slot-in 0.35s cubic-bezier(0.2, 0.75, 0.2, 1) backwards; }
+    .step-in { animation: step-fade 0.8s ease backwards, step-rise 1s cubic-bezier(0.2, 0.75, 0.2, 1) backwards; }
+    @keyframes slot-in { from { opacity: 0; transform: translateY(12px) scale(0.92); } }
+    @keyframes step-fade { from { opacity: 0; } }
+    @keyframes step-rise { from { transform: translateY(24px); } }
 
     .field { display: flex; flex-direction: column; gap: 6px; }
     .field label { font-size: 13px; font-weight: 700; }

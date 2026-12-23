@@ -63,7 +63,6 @@ const VALUES = [
   imports: [NgOptimizedImage, RevealDirective, ContactSection, SocialLinks, PageIntro, PathFlight],
   template: `
     <app-page-intro
-      class="intro-rise"
       eyebrow="Rólam"
       title="Szia, Bettina vagyok"
       intro="Weboldalakat építek kis- és középvállalkozásoknak – szépet, biztonságosat, ügyfélhozót."
@@ -139,7 +138,7 @@ const VALUES = [
     <section class="mx-auto flex max-w-page flex-col gap-10 px-gutter py-section">
       <div class="flex flex-col gap-3">
         <h2 appReveal class="m-0 text-4xl">Ami fontos nekem</h2>
-        <p class="m-0 max-w-[640px] text-muted">Hat dolog, amire minden oldalnál figyelek.</p>
+        <p appReveal class="m-0 max-w-[640px] text-muted delay-120">Hat dolog, amire minden oldalnál figyelek.</p>
       </div>
       <div class="grid gap-6 sm:grid-cols-2">
         @for (v of values; track v.title; let i = $index) {

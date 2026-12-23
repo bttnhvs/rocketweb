@@ -73,7 +73,7 @@ const TEXT = {
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div class="flex flex-col gap-2">
             <h2 appReveal class="m-0 text-4xl">{{ tx().title }}</h2>
-            <p class="m-0 text-[#c5dadf]">{{ tx().subtitle(items().length) }}</p>
+            <p appReveal class="m-0 text-[#c5dadf] delay-120">{{ tx().subtitle(items().length) }}</p>
           </div>
           <button
             type="button"

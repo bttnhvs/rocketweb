@@ -16,7 +16,7 @@ import { SITE } from '../../core/site';
   selector: 'app-blog-post',
   imports: [PageIntro, ContactSection, BlogCover, RevealDirective],
   template: `
-    <app-page-intro class="intro-rise" eyebrow="Blog" [title]="post().title" [intro]="post().intro" narrow>
+    <app-page-intro eyebrow="Blog" [title]="post().title" [intro]="post().intro" narrow>
       <p class="m-0 text-sm text-subtle">
         <time [attr.datetime]="post().date">{{ t().formatDate(post().date) }}</time>
         · {{ t().minutes(post().readingMinutes) }} · Bettina
