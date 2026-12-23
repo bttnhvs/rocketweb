@@ -12,6 +12,8 @@ import { FaqItem } from '../models/content';
  * - `interpolate-size: allow-keywords` lets `block-size` transition 0 → auto.
  * - `content-visibility ... allow-discrete` keeps the content rendered until
  *   the closing transition has finished.
+ * - The questions slide in one after the other on scroll (RevealDirective); in an opened answer
+ *   the sentences fade in one by one (--i = sentence number).
  * Browsers without `::details-content` (e.g. older Firefox) ignore these rules
  * and simply open instantly – progressive enhancement.
  */
@@ -47,22 +49,31 @@ import { FaqItem } from '../models/content';
       rotate: 180deg;
     }
 
-    .answer {
-      opacity: 0;
-      translate: 0 -6px;
-      transition:
-        opacity 0.3s ease,
-        translate 0.3s ease;
-    }
+    /*
+     * Keyframes, not transitions: a closed answer is not rendered (content-visibility), so on
+     * opening there is no previous state a transition could start from.
+     * Sentences only fade: inline text can't be moved with transform.
+     */
     details[open] .answer {
-      opacity: 1;
-      translate: 0 0;
+      animation: answer-in 0.4s ease;
+    }
+    details[open] .sentence {
+      animation: sentence-in 0.5s ease calc(0.1s + var(--i) * 0.22s) backwards;
+    }
+    @keyframes answer-in {
+      from {
+        transform: translateY(-6px);
+      }
+    }
+    @keyframes sentence-in {
+      from {
+        opacity: 0;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
       details::details-content,
-      .chevron,
-      .answer {
+      .chevron {
         transition: none;
       }
     }
@@ -72,8 +83,8 @@ import { FaqItem } from '../models/content';
       <div class="mx-auto flex max-w-[860px] flex-col gap-8 px-gutter py-section">
         <h2 appReveal class="m-0 text-4xl">{{ lang() === 'en' ? 'Frequently asked questions' : 'Gyakori kérdések' }}</h2>
         <div>
-          @for (q of items(); track q.question) {
-            <details class="border-b border-line">
+          @for (q of items(); track q.question; let i = $index) {
+            <details appReveal [style.transition-delay]="i * 90 + 'ms'" class="border-b border-line">
               <summary
                 class="flex items-center justify-between gap-6 py-5 font-display text-[19px] font-semibold transition-colors hover:text-primary"
               >
@@ -83,7 +94,9 @@ import { FaqItem } from '../models/content';
                   <path d="m6 9 6 6 6-6" />
                 </svg>
               </summary>
-              <p class="answer m-0 pb-5 text-muted">{{ q.answer }}</p>
+              <p class="answer m-0 pb-5 text-muted">
+                @for (s of q.sentences; track $index) {<span class="sentence" [style.--i]="$index">{{ s }}</span>}
+              </p>
             </details>
           }
         </div>
@@ -93,5 +106,11 @@ import { FaqItem } from '../models/content';
 })
 export class FaqSection {
   readonly lang = input<'hu' | 'en'>('hu');
-  protected readonly items = computed<FaqItem[]>(() => (this.lang() === 'en' ? faqEn : faq));
+  protected readonly items = computed(() =>
+    (this.lang() === 'en' ? faqEn : faq).map((q: FaqItem) => ({
+      question: q.question,
+      // Each piece keeps its closing punctuation and space, so together they are the exact answer.
+      sentences: q.answer.match(/[^.!?]+[.!?]*\s*/g) ?? [q.answer],
+    })),
+  );
 }

@@ -55,6 +55,7 @@ Kontraszt: szöveg minimum 4,5:1. A `blush` csak kitöltés lehet, szövegszín 
 | Blog kártyák | soronként, balról jobbra beúsznak; hover/fókusz: megemelkednek, kis rakéta repül a borítóra | `appReveal="rise"` (az első képernyőn csak csúszik, nem halványul) + `.cover-rocket` |
 | Blogcikk | a borító beúszik, a rakéta egyszer a bolygóhoz repül, utána semmi sem mozog | `.post-cover` |
 | Rólam oldal | a fotó felcsúszik; „Az utam”: a rakéta egyszer végigrepül a kártyák fölött (lg-től), a kártyák sorban követik | `appReveal="rise"`, `PathFlight` |
+| Gyakori kérdések | a kérdések egymás után felcsúsznak; a kinyitott válasz mondatai egyenként tűnnek elő | `appReveal`, `.sentence` (`faq.ts`) |
 | Időpontfoglaló | napválasztáskor az időpontok sorban felugranak; időpont után az űrlap egyben felcsúszik, mint a kapcsolati űrlap | `slot-in`, `step-fade`, `step-rise` keyframe (`booking.ts`) |
 | Rólam rakéta | fel-le lebeg, füst „lélegzik” | `abob`, `asmoke` |
 
