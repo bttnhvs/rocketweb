@@ -110,6 +110,30 @@ const VALUES = [
       </div>
     </section>
 
+    <section class="bg-soft">
+      <div class="mx-auto flex max-w-page flex-col gap-10 px-gutter py-section">
+        <h2 appReveal class="m-0 text-4xl">How do we work together?</h2>
+        <div class="grid gap-6 md:grid-cols-2">
+          <article appReveal="left" class="flex flex-col gap-3 rounded-card border border-line bg-surface p-8">
+            <p class="m-0 text-xs font-bold tracking-[0.14em] text-berry uppercase">If you are not sure yet</p>
+            <h3 class="m-0 text-2xl">We figure it out together</h3>
+            <p class="m-0 text-muted">
+              It is fine if you don't know exactly what you want. I help you work it out: I make suggestions, or we
+              brainstorm together until it is clear what would be best for your business.
+            </p>
+          </article>
+          <article appReveal="right" class="flex flex-col gap-3 rounded-card border border-line bg-surface p-8">
+            <p class="m-0 text-xs font-bold tracking-[0.14em] text-berry uppercase">If you have a clear idea</p>
+            <h3 class="m-0 text-2xl">I make it happen</h3>
+            <p class="m-0 text-muted">
+              Great! We talk it through and I build it. If I see something that could make the site even better – on Google
+              or on phones, for example – I suggest it, but the decision is always yours.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <app-contact lang="en" />
   `,
 })
