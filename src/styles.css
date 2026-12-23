@@ -126,7 +126,7 @@
  * Buttons – one place for colours + hover/focus, so every CTA behaves the same.
  * Hover colours mix with --text, so they work in light AND dark mode without
  * extra tokens (light: petrol gets darker; dark: light teal gets lighter).
- * The lift (translateY) is switched off for reduced motion further below.
+ * The lift on hover is shared by everything clickable: see "Hover lift" in the base layer.
  */
 @utility btn-primary {
   background-color: var(--primary);
@@ -134,15 +134,11 @@
   transition:
     background-color 0.2s ease,
     box-shadow 0.2s ease,
-    transform 0.2s ease;
+    translate 0.2s ease;
 
   &:hover:not(:disabled) {
     background-color: color-mix(in srgb, var(--primary) 78%, var(--text));
     box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--primary) 80%, transparent);
-    transform: translateY(-2px);
-  }
-  &:active:not(:disabled) {
-    transform: translateY(0);
   }
 }
 
@@ -152,15 +148,11 @@
   transition:
     background-color 0.2s ease,
     color 0.2s ease,
-    transform 0.2s ease;
+    translate 0.2s ease;
 
   &:hover {
     background-color: var(--text);
     color: var(--bg);
-    transform: translateY(-2px);
-  }
-  &:active {
-    transform: translateY(0);
   }
 }
 
@@ -198,7 +190,8 @@
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease,
-    color 0.2s ease;
+    color 0.2s ease,
+    translate 0.2s ease;
 
   &:hover {
     background-color: var(--soft);
@@ -229,6 +222,25 @@
   label,
   [role='button'] {
     cursor: url('/cursor-rocket.svg') 6 6, pointer;
+  }
+
+  /*
+   * Hover lift – everything clickable rises a little, in one place. It uses `translate`, not
+   * `transform`, so it adds up with entrance animations (reveal, hero) instead of fighting them.
+   * An element with its own `transition` must list `translate` there, or the lift jumps.
+   * Links inside a sentence are inline boxes, which can't move – text stays calm while reading.
+   * Only with a real pointer (on phones the hover would stick after a tap) and without
+   * reduced motion.
+   */
+  :where(a, button, summary) {
+    transition:
+      color 0.2s ease,
+      translate 0.2s ease;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :where(a, button, summary):hover:not(:disabled, :active) {
+      translate: 0 -3px;
+    }
   }
 
   body {
@@ -383,11 +395,6 @@
   .js .post-cover:not(.is-visible) .cover-rocket {
     opacity: 1;
     transform: none;
-  }
-  /* Keep the colour change on hover, drop the lift. */
-  .btn-primary:hover,
-  .btn-outline:hover {
-    transform: none !important;
   }
   *,
   *::before,

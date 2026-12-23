@@ -261,7 +261,7 @@ const TEXT = {
       height: 44px; /* comfortable touch target */
       border-radius: 10px;
       font-weight: 600;
-      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, translate 0.2s ease;
     }
     .day { background: var(--soft); color: var(--text); }
     .day:hover { background: color-mix(in srgb, var(--primary) 22%, var(--soft)); }

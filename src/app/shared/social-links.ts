@@ -74,11 +74,10 @@ import { SITE } from '../core/site';
       color: var(--c);
       background-color: color-mix(in srgb, var(--c) 12%, transparent);
       border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
-      transition: background-color 0.2s, transform 0.2s;
+      transition: background-color 0.2s, translate 0.2s;
     }
     .brand:hover {
       background-color: color-mix(in srgb, var(--c) 22%, transparent);
-      transform: translateY(-2px);
     }
     /* var(--berry) and var(--primary) already switch to lighter shades in dark theme. */
     .gmail { --c: var(--berry); }

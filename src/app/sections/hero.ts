@@ -156,13 +156,13 @@ const TEXT = {
     .cta {
       color: var(--h-cta-text);
       background: var(--h-cta-bg);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: translate 0.2s ease, box-shadow 0.2s ease;
     }
-    .cta:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -8px var(--h-cta-glow); }
+    .cta:hover { box-shadow: 0 10px 30px -8px var(--h-cta-glow); }
     .ghost {
       color: var(--h-text);
       border: 1.5px solid var(--h-ghost);
-      transition: border-color 0.2s ease, background-color 0.2s ease;
+      transition: border-color 0.2s ease, background-color 0.2s ease, translate 0.2s ease;
     }
     .ghost:hover { border-color: var(--h-text); background: var(--h-ghost-hover); }
 

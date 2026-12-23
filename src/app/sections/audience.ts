@@ -77,7 +77,7 @@ const TEXT = {
           </div>
           <button
             type="button"
-            class="grid size-11 place-items-center rounded-full border border-[#1b5361] bg-[#0f3540] text-[#eaf4f5] transition-colors hover:border-[#3fd0c4] motion-reduce:hidden"
+            class="grid size-11 place-items-center rounded-full border border-[#1b5361] bg-[#0f3540] text-[#eaf4f5] transition hover:border-[#3fd0c4] motion-reduce:hidden"
             [attr.aria-label]="paused() ? tx().play : tx().pause"
             [attr.aria-pressed]="paused()"
             (click)="paused.set(!paused())"

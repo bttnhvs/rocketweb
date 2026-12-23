@@ -113,7 +113,7 @@ const TEXT = {
               type="button"
               [attr.aria-pressed]="billing() === option.value"
               (click)="billing.set(option.value)"
-              class="rounded-full px-[18px] py-2.5 text-[15px] font-semibold transition-colors"
+              class="rounded-full px-[18px] py-2.5 text-[15px] font-semibold transition"
               [class]="billing() === option.value ? 'bg-primary text-on-primary' : 'bg-transparent text-text hover:bg-soft'"
             >
               {{ option.label }}
@@ -239,16 +239,10 @@ const TEXT = {
     .space-btn {
       color: #ffffff;
       background-color: #0e7490;
-      transition: background-color 0.2s ease, transform 0.2s ease;
+      transition: background-color 0.2s ease, translate 0.2s ease;
     }
     .space-btn:hover {
       background-color: #0b5f76;
-      transform: translateY(-2px);
-    }
-    .space-btn:active { transform: translateY(0); }
-
-    @media (prefers-reduced-motion: reduce) {
-      .space-btn:hover { transform: none; }
     }
   `,
 })

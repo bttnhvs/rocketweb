@@ -86,7 +86,7 @@ import { FaqItem } from '../models/content';
           @for (q of items(); track q.question; let i = $index) {
             <details appReveal [style.transition-delay]="i * 90 + 'ms'" class="border-b border-line">
               <summary
-                class="flex items-center justify-between gap-6 py-5 font-display text-[19px] font-semibold transition-colors hover:text-primary"
+                class="flex items-center justify-between gap-6 py-5 font-display text-[19px] font-semibold transition hover:text-primary"
               >
                 {{ q.question }}
                 <svg class="chevron size-5 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor"

@@ -58,7 +58,7 @@ const PACKAGES = packages as Package[];
 
     <nav aria-label="További szakmák" class="mx-auto flex max-w-page flex-wrap gap-3 px-gutter pb-16">
       @for (other of others(); track other.slug) {
-        <a [href]="'/' + other.slug" class="rounded-full bg-soft px-4 py-2 text-sm font-semibold text-primary no-underline transition-colors hover:bg-primary hover:text-on-primary">{{ other.link }}</a>
+        <a [href]="'/' + other.slug" class="rounded-full bg-soft px-4 py-2 text-sm font-semibold text-primary no-underline transition hover:bg-primary hover:text-on-primary">{{ other.link }}</a>
       }
     </nav>
 

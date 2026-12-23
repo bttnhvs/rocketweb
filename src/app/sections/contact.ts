@@ -267,10 +267,9 @@ const TEXT = {
     .submit-btn {
       color: #ffffff;
       background-color: #0e7490;
-      transition: background-color 0.2s ease, transform 0.2s ease;
+      transition: background-color 0.2s ease, translate 0.2s ease;
     }
-    .submit-btn:hover:not(:disabled) { background-color: #0b5f76; transform: translateY(-2px); }
-    @media (prefers-reduced-motion: reduce) { .submit-btn:hover { transform: none; } }
+    .submit-btn:hover:not(:disabled) { background-color: #0b5f76; }
   `,
 })
 export class ContactSection {
