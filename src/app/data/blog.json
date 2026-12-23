@@ -47,7 +47,7 @@
     "date": "2026-12-20",
     "readingMinutes": 4,
     "tag": "Döntés",
-    "cover": "design",
+    "cover": "builder",
     "intro": "Wix, Squarespace, ingyenes sablonok – sosem volt ilyen könnyű összerakni egy weboldalt. Akkor miért fizetne bárki fejlesztőnek? A válasz az, hogy mire kell az oldal.",
     "sections": [
       {
@@ -87,7 +87,7 @@
     "date": "2026-12-20",
     "readingMinutes": 5,
     "tag": "Google",
-    "cover": "seo",
+    "cover": "map",
     "intro": "Ha valaki rákeres, hogy „autószerelő Budapest” vagy „masszázs a közelben”, a Google először egy térképet és néhány vállalkozást mutat. Aki itt van, az kapja a hívások nagy részét.",
     "sections": [
       {
@@ -126,7 +126,7 @@
     "date": "2026-12-20",
     "readingMinutes": 4,
     "tag": "Tartalom",
-    "cover": "mobile",
+    "cover": "content",
     "intro": "Egy jó weboldal nem attól jó, hogy sok minden van rajta, hanem attól, hogy a látogató pár másodperc alatt megtalálja, amit keres – és tudja, mi a következő lépés.",
     "sections": [
       {
@@ -163,7 +163,7 @@
     "date": "2026-12-20",
     "readingMinutes": 4,
     "tag": "Google",
-    "cover": "seo",
+    "cover": "relaunch",
     "intro": "Egy elavult oldal lecserélése sokszor a legjobb döntés – de ha rosszul csinálod, a Google-ben hónapokig tartó visszaesés lehet az ára. Néhány egyszerű lépéssel ez elkerülhető.",
     "sections": [
       {
@@ -199,7 +199,7 @@
     "date": "2026-12-21",
     "readingMinutes": 4,
     "tag": "Alapok",
-    "cover": "design",
+    "cover": "domain",
     "intro": "Amikor weboldalt csináltatsz, három szó biztosan előkerül: domain, tárhely és SSL. Nem kell informatikusnak lenned ahhoz, hogy értsd őket – de érdemes tudni, mit jelentenek, mert ezeken múlik, hogy az oldalad valóban a tiéd-e.",
     "sections": [
       {

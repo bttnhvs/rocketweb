@@ -49,7 +49,7 @@
     "date": "2026-12-20",
     "readingMinutes": 4,
     "tag": "Decisions",
-    "cover": "design",
+    "cover": "builder",
     "intro": "Wix, Squarespace, free templates – it has never been this easy to put a website together. So why would anyone pay a developer? The answer depends on what the site is for.",
     "sections": [
       {
@@ -90,7 +90,7 @@
     "date": "2026-12-20",
     "readingMinutes": 5,
     "tag": "Google",
-    "cover": "seo",
+    "cover": "map",
     "intro": "When someone searches for “mechanic Budapest” or “massage near me”, Google first shows a map and a few businesses. Whoever is there gets most of the calls.",
     "sections": [
       {
@@ -130,7 +130,7 @@
     "date": "2026-12-20",
     "readingMinutes": 4,
     "tag": "Content",
-    "cover": "mobile",
+    "cover": "content",
     "intro": "A good website is not good because it has a lot on it, but because visitors find what they are looking for within seconds – and know what the next step is.",
     "sections": [
       {
@@ -168,7 +168,7 @@
     "date": "2026-12-20",
     "readingMinutes": 4,
     "tag": "Google",
-    "cover": "seo",
+    "cover": "relaunch",
     "intro": "Replacing an outdated site is often the best decision – but done badly, it can cost you months of lower Google rankings. A few simple steps prevent that.",
     "sections": [
       {
@@ -205,7 +205,7 @@
     "date": "2026-12-21",
     "readingMinutes": 4,
     "tag": "Basics",
-    "cover": "design",
+    "cover": "domain",
     "intro": "When you get a website built, three words will come up for sure: domain, hosting and SSL. You do not need to be an IT person to understand them – but it is worth knowing what they mean, because they decide whether your site is really yours.",
     "sections": [
       {

@@ -92,7 +92,7 @@ export interface BlogPost {
   readingMinutes: number;
   tag: string;
   /** Illustrated cover theme (pages/blog/blog-cover.ts). */
-  cover: 'prices' | 'seo' | 'design' | 'mobile';
+  cover: 'prices' | 'builder' | 'map' | 'content' | 'relaunch' | 'domain';
   intro: string;
   sections: { heading: string; paragraphs: string[] }[];
 }
