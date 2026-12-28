@@ -208,15 +208,31 @@ function handler(event) {
     if (!existsSync(dist)) {
       throw new Error(`No build found (${dist}). Run "npm run build" in the repository root first.`);
     }
-    new s3deploy.BucketDeployment(this, 'Upload', {
+    // JS and CSS files have a content hash in their name: a changed file is a new file, so browsers
+    // may keep them for a year. Old ones stay in the bucket (prune: false) for visitors who still
+    // have an older page open – its lazy chunks keep working after a deploy.
+    const hashed = ['*.js', '*.css'];
+    const upload = {
       sources: [s3deploy.Source.asset(dist)],
       destinationBucket: bucket,
       memoryLimit: 512,
-      // While the site changes often, every deploy should show up at once.
+    };
+    const assets = new s3deploy.BucketDeployment(this, 'UploadHashed', {
+      ...upload,
+      exclude: ['*'],
+      include: hashed,
+      prune: false,
+      cacheControl: [s3deploy.CacheControl.fromString('public, max-age=31536000, immutable')],
+    });
+    // Everything else (HTML, images, fonts) is checked on every visit, so a deploy shows up at once.
+    const pages = new s3deploy.BucketDeployment(this, 'Upload', {
+      ...upload,
+      exclude: hashed,
       cacheControl: [s3deploy.CacheControl.fromString('no-cache')],
       distribution,
       distributionPaths: ['/*'],
     });
+    pages.node.addDependency(assets); // first the files, then the pages that point to them
 
     new cdk.CfnOutput(this, 'Url', { value: `https://${distribution.distributionDomainName}` });
   }
