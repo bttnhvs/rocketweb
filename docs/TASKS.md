@@ -41,5 +41,5 @@ Ha elakadsz: először a fájlban lévő `TODO` tippjeit nézd meg.
 
 ## 6. Átadás
 - [ ] Lighthouse 95+ mobilon (Performance, Accessibility, Best Practices, SEO)
-- [ ] Képernyőképek a README-be
+- [x] Képernyőképek a README-be
 - [ ] Domain bekötése (rocketweb.hu)
