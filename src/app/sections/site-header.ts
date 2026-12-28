@@ -49,10 +49,11 @@ import { ThemeService } from '../core/theme.service';
               </svg>
             }
           </button>
-          <!-- Language switch: round like the theme toggle; shows the code ("EN"), the label is read out. -->
+          <!-- Language switch: round like the theme toggle; shows the code ("EN"), the label is read out.
+               No room on the narrowest phones: there it is only in the menu. -->
           <a [href]="otherHref()" [attr.hreflang]="t().otherLang.code" [attr.lang]="t().otherLang.code"
              [attr.aria-label]="t().otherLang.label"
-             class="grid size-11 place-items-center rounded-full btn-icon text-[13px] font-bold tracking-wide no-underline uppercase">{{ t().otherLang.code }}</a>
+             class="grid size-11 place-items-center rounded-full btn-icon text-[13px] font-bold max-[359px]:hidden tracking-wide no-underline uppercase">{{ t().otherLang.code }}</a>
           <a [href]="t().cta.href" class="hidden rounded-full btn-primary px-5 py-3 text-[15px] font-semibold no-underline sm:inline-block">
             {{ t().cta.label }}
           </a>

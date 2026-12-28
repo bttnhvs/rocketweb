@@ -259,7 +259,7 @@ const TEXT = {
       color: #0b2a33;
       padding: 10px 14px;
       font: inherit;
-      font-size: 15px;
+      font-size: 16px; /* below 16px iPhones zoom in on focus */
     }
     .field input::placeholder, .field textarea::placeholder { color: #7d959c; }
     .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible {

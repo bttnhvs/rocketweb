@@ -251,6 +251,11 @@
        page can't scroll sideways (and position: sticky would still work). */
     overflow-x: clip;
   }
+  /* The same once more on <main>: the browser hands body's value over to the viewport, and phones
+     would still widen the whole page by the width of a waiting animation. */
+  main {
+    overflow-x: clip;
+  }
 
   h1,
   h2,
