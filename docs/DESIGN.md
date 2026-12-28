@@ -53,7 +53,7 @@ Kontraszt: szöveg minimum 4,5:1. A `blush` csak kitöltés lehet, szövegszín 
 | Görgetés | színes haladásjelző csík felül; jobb lent rakéta visz a tetejére, kattintásra felszáll | `ScrollUi` |
 | Hero laptop/telefon | enyhe parallax | `animation-timeline: scroll()` |
 | Hero rakéta | berepül, lebeg, láng villog, füst | `launch`, `hover`, `flick`, `puff` keyframe |
-| Blog kártyák | soronként, balról jobbra beúsznak; hover/fókusz: megemelkednek, kis rakéta repül a borítóra | `appReveal="rise"` (az első képernyőn csak csúszik, nem halványul) + `.cover-rocket` |
+| Blog kártyák | soronként, balról jobbra beúsznak; hover/fókusz: megemelkednek, kis rakéta repül a borítóra, borítónként más útvonalon (kettő hurokkal, egy körberepüli az ábrát) | `appReveal="rise"` (az első képernyőn csak csúszik, nem halványul) + `.cover-rocket` |
 | Blogcikk | a borító beúszik, a rakéta egyszer a bolygóhoz repül, utána semmi sem mozog | `.post-cover` |
 | Rólam oldal | a fotó felcsúszik; „Az utam”: a rakéta egyszer végigrepül a kártyák fölött (lg-től), a kártyák sorban követik | `appReveal="rise"`, `PathFlight` |
 | Gyakori kérdések | a kérdések egymás után felcsúsznak; a kinyitott válasz mondatai egyenként tűnnek elő | `appReveal`, `.sentence` (`faq.ts`) |

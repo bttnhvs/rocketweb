@@ -326,21 +326,49 @@
  */
 @layer components {
   .cover-rocket {
+    --flight-time: 1.1s;
+    /* Paths in SVG units; the end is where the rocket stays. Default: swoop up to the right. */
+    offset-path: path('M380 330 Q480 235 545 135');
+    offset-distance: 100%;
     transition:
       opacity 0.35s ease,
-      transform 0.9s cubic-bezier(0.2, 0.75, 0.2, 1);
+      offset-distance var(--flight-time) cubic-bezier(0.35, 0.3, 0.2, 1);
+  }
+  /* up on the right with a loop */
+  .cover-rocket[data-flight='builder'] {
+    --flight-time: 1.8s;
+    offset-path: path('M505 345 C560 330 620 275 620 210 A45 45 0 0 0 530 210 A45 45 0 0 0 620 210 C620 175 595 150 562 137');
+  }
+  /* straight up on the left */
+  .cover-rocket[data-flight='map'] {
+    offset-path: path('M-40 250 C15 245 55 210 58 130');
+  }
+  /* in from the left with a loop */
+  .cover-rocket[data-flight='content'] {
+    --flight-time: 1.8s;
+    offset-path: path('M-40 190 C-10 190 20 190 48 190 A36 36 0 0 0 48 118 A36 36 0 0 0 48 190 C84 188 88 140 56 100');
+  }
+  /* a high arc over the artwork, down on the right */
+  .cover-rocket[data-flight='relaunch'] {
+    --flight-time: 1.5s;
+    offset-path: path('M-30 300 C90 0 420 0 570 195');
+  }
+  /* a full turn around the artwork */
+  .cover-rocket[data-flight='domain'] {
+    --flight-time: 2s;
+    offset-path: path('M670 300 C480 340 40 330 45 190 C50 50 380 30 568 165');
   }
   .post-card .cover-rocket,
   .js .post-cover:not(.is-visible) .cover-rocket {
     opacity: 0;
-    transform: translate(-150px, 150px); /* SVG units: from the lower left, along its nose */
+    offset-distance: 0%;
   }
   .post-card:is(:hover, :focus-visible) .cover-rocket {
     opacity: 1;
-    transform: none;
+    offset-distance: 100%;
   }
   .post-cover.is-visible .cover-rocket {
-    transition-duration: 0.5s, 1.6s;
+    transition-duration: 0.5s, calc(var(--flight-time) * 1.4);
     transition-delay: 0.3s;
   }
 }
@@ -394,7 +422,7 @@
   }
   .js .post-cover:not(.is-visible) .cover-rocket {
     opacity: 1;
-    transform: none;
+    offset-distance: 100%;
   }
   *,
   *::before,

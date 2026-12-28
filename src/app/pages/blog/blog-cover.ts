@@ -21,7 +21,7 @@ const SKY: Record<CoverTheme, { planet: string; band: string; hill: string }> = 
  * Purely decorative (aria-hidden): the post title next to it says the same.
  *
  * Drawing area: the list crops the top and bottom 40 units (16:7), and the rocket
- * lands at 545,135 – keep the artwork inside x 90–505, y 55–310.
+ * lands next to the artwork, left or right – keep the artwork inside x 90–505, y 55–310.
  */
 @Component({
   selector: 'app-blog-cover',
@@ -46,9 +46,10 @@ const SKY: Record<CoverTheme, { planet: string; band: string; hill: string }> = 
         <circle cx="60" cy="278" r="13" /><circle cx="112" cy="300" r="8" /><circle cx="34" cy="312" r="7" /><circle cx="86" cy="326" r="15" />
       </g>
 
-      <!-- The logo's rocket; it flies behind the artwork. When it moves: .cover-rocket in styles.css. -->
-      <g class="cover-rocket">
-        <g transform="translate(545 135) rotate(45) scale(1.1) translate(-32 -32)">
+      <!-- The logo's rocket; it flies behind the artwork, on every cover along another path: .cover-rocket in styles.css.
+           Drawn around 0,0 with its nose to the right, because that is the direction offset-path turns along the path. -->
+      <g class="cover-rocket" [attr.data-flight]="theme()">
+        <g transform="rotate(90) scale(1.1) translate(-32 -32)">
           <path d="M27 43 Q32 58 37 43 Z" fill="#f4b6cc" />
           <path d="M24 35 L16 46 L25 43 Z M40 35 L48 46 L39 43 Z" fill="#fff" opacity=".75" />
           <path d="M32 8 C41 17 43 30 40 43 L24 43 C21 30 23 17 32 8 Z" fill="#fff" />
