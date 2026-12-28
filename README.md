@@ -1,5 +1,7 @@
 # RocketWeb – weboldal készítés KKV-knak
 
+[![CI](https://github.com/bttnhvs/rocketweb/actions/workflows/ci.yml/badge.svg)](https://github.com/bttnhvs/rocketweb/actions/workflows/ci.yml)
+
 A RocketWeb bemutatkozó oldala: gyors, mobilbarát weboldalakat kínál magyar kis- és középvállalkozásoknak. A projekt egyben a fejlesztői portfólióm része, ezért a kód nyilvános.
 
 **Élő előzetes:** https://d852mtg35xrwk.cloudfront.net (saját domain még nincs)
@@ -68,7 +70,8 @@ src/
     models/content.ts     a JSON-ok típusai
 server/                   a két Lambda: kapcsolatfelvétel, foglalás (tesztekkel)
 infra/                    AWS CDK stack, leírás: infra/README.md
-scripts/                  sitemap, betűtípusok szűkítése, Google Naptár összekötése
+scripts/                  sitemap, betűtípusok szűkítése, megosztási kép, Google Naptár összekötése
+.github/workflows/        tesztek és build minden feltöltésnél
 public/                   ikonok, betűk, képek, robots.txt
 docs/                     DESIGN.md (színek, betűk, animációk), BRIEF.md, TASKS.md
 ```

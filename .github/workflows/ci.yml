@@ -1,0 +1,31 @@
+# Checks every push and pull request: tests, type check of the infrastructure code, production build.
+# It only checks. Deploying stays a manual step (npm run deploy:aws), so no AWS key is stored here.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test -- --watch=false
+      - run: npm run test:server
+      - run: npx tsc --noEmit -p infra
+      - run: npm run build
