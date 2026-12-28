@@ -435,17 +435,3 @@
     animation: none !important;
   }
 }
-
-/*
- * Home pages: skip layout and paint of the sections below the hero until they get
- * near the viewport, so the hero appears sooner on slow phones. The text stays in
- * the DOM (search engines, find-in-page, #anchors still work). The 800px is only a
- * height guess for sections not rendered yet. Only for the first paint: index.html adds
- * .settled after the load, because #anchor jumps need the real heights.
- */
-html:not(.settled) app-home > :not(app-hero, router-outlet),
-html:not(.settled) app-en-home > :not(app-hero, router-outlet) {
-  display: block; /* component hosts are inline by default */
-  content-visibility: auto;
-  contain-intrinsic-size: auto 800px;
-}

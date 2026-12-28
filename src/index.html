@@ -21,13 +21,6 @@
         document.documentElement.classList.add('dark');
       }
     } catch (e) {}
-    // "settled" ends the below-the-fold layout skipping (styles.css): after the load, or right
-    // away when the page opens at an #anchor – jumps need the real section heights.
-    (function () {
-      var settle = function () { document.documentElement.classList.add('settled'); };
-      if (location.hash) settle();
-      else addEventListener('load', function () { setTimeout(settle, 300); });
-    })();
   </script>
 </head>
 <body>
