@@ -1,10 +1,10 @@
 import { Component, OnInit, computed, inject, input } from '@angular/core';
 import { BlogCover } from './blog-cover';
-import { BLOG, Lang } from './blog-text';
+import { BLOG, Lang, postSeoTitle } from './blog-text';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { PageIntro } from '../../shared/page-intro';
 import { ContactSection } from '../../sections/contact';
-import { SeoService } from '../../core/seo.service';
+import { SeoService, breadcrumbSchema } from '../../core/seo.service';
 import { SITE } from '../../core/site';
 
 /**
@@ -37,6 +37,20 @@ import { SITE } from '../../core/site';
           <a [href]="t().base" class="rounded-full btn-outline px-6 py-[13px] font-semibold no-underline">{{ t().back }}</a>
         </p>
       </article>
+
+      <!-- Links between the posts: the reader stays, and Google finds every post from several places. -->
+      <nav aria-labelledby="more-posts" class="mx-auto flex max-w-[780px] flex-col gap-4 px-gutter pb-16">
+        <h2 id="more-posts" class="m-0 text-2xl">{{ t().more }}</h2>
+        <ul class="m-0 flex list-none flex-col gap-3 p-0">
+          @for (other of others(); track other.slug) {
+            <li>
+              <a [href]="t().base + '/' + other.slug" class="flex items-center justify-between gap-4 rounded-card border border-line bg-surface px-5 py-4 font-semibold text-text no-underline hover:text-primary">
+                {{ other.title }} <span aria-hidden="true" class="text-primary">→</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
     </div>
 
     <app-contact [lang]="lang() === 'en' ? 'en' : 'hu'" />
@@ -52,15 +66,23 @@ export class BlogPostPage implements OnInit {
     const posts = this.t().posts;
     return posts.find((p) => p.slug === this.slug()) ?? posts[0];
   });
+  /** The next three posts in the list, starting over at its end, so every post gets the same number of links. */
+  protected readonly others = computed(() => {
+    const posts = this.t().posts;
+    const index = posts.indexOf(this.post());
+    return [1, 2, 3].map((step) => posts[(index + step) % posts.length]);
+  });
   private readonly seo = inject(SeoService);
 
   ngOnInit(): void {
     const post = this.post();
+    const lang = this.lang() === 'en' ? 'en' : 'hu';
     const path = this.t().base + '/' + post.slug;
     this.seo.set({
-      title: `${post.title} – RocketWeb blog`,
+      title: postSeoTitle(post),
       description: post.description,
       path,
+      published: post.date,
       jsonLd: [
         {
           '@context': 'https://schema.org',
@@ -68,11 +90,17 @@ export class BlogPostPage implements OnInit {
           headline: post.title,
           description: post.description,
           datePublished: post.date,
-          inLanguage: this.lang() === 'en' ? 'en' : 'hu',
+          image: SITE.url + SITE.ogImage[lang],
+          inLanguage: lang,
           mainEntityOfPage: SITE.url + path,
-          author: { '@type': 'Person', name: 'Bettina' },
-          publisher: { '@type': 'Organization', name: SITE.name },
+          author: { '@type': 'Person', name: 'Bettina', url: SITE.url + (lang === 'en' ? '/en/about' : '/rolam') },
+          publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
         },
+        breadcrumbSchema([
+          { name: 'RocketWeb', path: lang === 'en' ? '/en' : '/' },
+          { name: 'Blog', path: this.t().base },
+          { name: post.title, path },
+        ]),
       ],
     });
   }

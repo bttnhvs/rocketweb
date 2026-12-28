@@ -202,7 +202,7 @@ export class AboutPage {
     inject(SeoService).set({
       title: 'Rólam – Bettina, webfejlesztő – RocketWeb',
       description:
-        'Üzleti informatika (BSc), digital design (MSc, Anglia), tanácsadás itthon és külföldön, szoftverfejlesztés. Egyedi kóddal építek gyors, biztonságos, ügyfélszerző weboldalakat.',
+        'Bettina vagyok, webfejlesztő: üzleti informatika (BSc), digital design (MSc, Anglia). Egyedi kóddal építek gyors, biztonságos, ügyfélszerző weboldalakat.',
       path: '/rolam',
       alternates: { hu: '/rolam', en: '/en/about' },
     });

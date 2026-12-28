@@ -4,7 +4,7 @@ import { RevealDirective } from '../../shared/reveal.directive';
 import { formatHuf } from '../../shared/format';
 import { ProcessSection } from '../../sections/process';
 import { ContactSection } from '../../sections/contact';
-import { SeoService, professionalServiceSchema } from '../../core/seo.service';
+import { SeoService, breadcrumbSchema, serviceSchema } from '../../core/seo.service';
 import audience from '../../data/audience.json';
 import packages from '../../data/packages.json';
 import { Audience, Package } from '../../models/content';
@@ -78,11 +78,18 @@ export class Trade implements OnInit {
   /** Route inputs are available from ngOnInit on (not yet in the constructor). */
   ngOnInit(): void {
     const item = this.item();
+    const path = '/' + item.slug;
     this.seo.set({
-      title: `${item.link} – RocketWeb`,
+      title: `${item.link} fix áron – RocketWeb`,
       description: item.metaDescription,
-      path: '/' + item.slug,
-      jsonLd: [professionalServiceSchema()],
+      path,
+      jsonLd: [
+        serviceSchema({ name: item.link, description: item.metaDescription, path, monthly: this.pkg().monthly, lang: 'hu' }),
+        breadcrumbSchema([
+          { name: 'RocketWeb', path: '/' },
+          { name: item.link, path },
+        ]),
+      ],
     });
   }
 

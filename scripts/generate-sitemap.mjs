@@ -22,9 +22,11 @@ const slugs = {
   blogEn: blogEn.map((p) => ({ slug: p.slug, huSlug: p.huSlug })),
 };
 await writeFile(new URL('src/app/data/slugs.json', root), JSON.stringify(slugs, null, 2) + '\n');
-const today = new Date().toISOString().slice(0, 10);
 
-/** [Hungarian path, English path, priority of the Hungarian page] */
+/**
+ * [Hungarian path, English path, priority of the Hungarian page, last change]
+ * Only posts have a date: Google ignores <lastmod> on a site where every page "changed today".
+ */
 const pairs = [
   ['/', '/en', '1.0'],
   ['/arak', '/en/pricing', '0.9'],
@@ -32,7 +34,7 @@ const pairs = [
   ['/rolam', '/en/about', '0.7'],
   ['/kapcsolat', '/en/contact', '0.8'],
   ['/blog', '/en/blog', '0.7'],
-  ...blogEn.map((p) => [`/blog/${p.huSlug}`, `/en/blog/${p.slug}`, '0.6']),
+  ...blogEn.map((p) => [`/blog/${p.huSlug}`, `/en/blog/${p.slug}`, '0.6', p.date]),
   ...audienceEn.map((a) => [`/${a.huSlug}`, `/en/${a.slug}`, '0.8']),
   ['/adatkezeles', '/en/privacy', '0.2'],
   ['/impresszum', '/en/imprint', '0.2'],
@@ -40,20 +42,20 @@ const pairs = [
 
 // Both language versions get their own <url>, each listing both alternates.
 // English pages get a slightly lower priority: the main audience is Hungarian.
-const pages = pairs.flatMap(([hu, en, priority]) => {
+const pages = pairs.flatMap(([hu, en, priority, date]) => {
   const alternates = { hu, en, 'x-default': hu };
   return [
-    { path: hu, priority, alternates },
-    { path: en, priority: Math.max(0.1, Number(priority) - 0.2).toFixed(1), alternates },
+    { path: hu, priority, date, alternates },
+    { path: en, priority: Math.max(0.1, Number(priority) - 0.2).toFixed(1), date, alternates },
   ];
 });
 
 const urls = pages
-  .map(({ path, priority, alternates }) => {
+  .map(({ path, priority, date, alternates }) => {
     const links = Object.entries(alternates)
       .map(([lang, href]) => `\n    <xhtml:link rel="alternate" hreflang="${lang}" href="${SITE_URL}${href}" />`)
       .join('');
-    return `  <url>\n    <loc>${SITE_URL}${path}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${priority}</priority>${links}\n  </url>`;
+    return `  <url>\n    <loc>${SITE_URL}${path}</loc>${date ? `\n    <lastmod>${date}</lastmod>` : ''}\n    <priority>${priority}</priority>${links}\n  </url>`;
   })
   .join('\n');
 

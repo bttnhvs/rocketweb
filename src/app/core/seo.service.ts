@@ -16,6 +16,8 @@ export interface SeoConfig {
   alternates?: Partial<Record<'hu' | 'en', string>>;
   /** schema.org objects, each rendered as its own JSON-LD <script>. */
   jsonLd?: object[];
+  /** Blog posts: og:type "article" with this date (ISO). Everything else is "website". */
+  published?: string;
   /** For pages that must not be in the search results (404): robots noindex, no canonical. */
   noindex?: boolean;
 }
@@ -46,7 +48,7 @@ export class SeoService {
     this.title.setTitle(config.title);
     this.meta.updateTag({ name: 'description', content: config.description });
 
-    this.meta.updateTag({ property: 'og:type', content: 'website' });
+    this.meta.updateTag({ property: 'og:type', content: config.published ? 'article' : 'website' });
     this.meta.updateTag({ property: 'og:site_name', content: SITE.name });
     this.meta.updateTag({ property: 'og:title', content: config.title });
     this.meta.updateTag({ property: 'og:description', content: config.description });
@@ -62,6 +64,9 @@ export class SeoService {
     if (config.noindex) {
       this.addToHead('meta', { name: 'robots', content: 'noindex' });
       return;
+    }
+    if (config.published) {
+      this.addToHead('meta', { property: 'article:published_time', content: config.published });
     }
     this.addLink({ rel: 'canonical', href: url });
     const alternates = config.alternates ?? alternatesFor(config.path) ?? {};
@@ -96,22 +101,71 @@ export class SeoService {
   }
 }
 
-/** schema.org ProfessionalService for the business (home page). */
-export function professionalServiceSchema(): object {
+/** Data that is still a placeholder in site.ts ("[TELJES NÉV]", "+3630 xxx xxxx") must not reach Google. */
+const isFilled = (value: string) => !/\[|xxx/i.test(value);
+
+/** schema.org ProfessionalService: the business itself (home pages). */
+export function professionalServiceSchema(lang: 'hu' | 'en' = 'hu'): object {
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
+    '@id': BUSINESS_ID,
     name: SITE.name,
     url: SITE.url,
-    image: SITE.url + SITE.ogImage.hu,
+    logo: SITE.url + '/apple-touch-icon.png',
+    image: SITE.url + SITE.ogImage[lang],
     email: SITE.email,
-    telephone: SITE.phone,
-    founder: { '@type': 'Person', name: SITE.owner },
+    ...(isFilled(SITE.phoneDisplay) && { telephone: SITE.phone }),
+    ...(isFilled(SITE.linkedin) && { sameAs: [SITE.linkedin] }),
+    founder: { '@type': 'Person', name: isFilled(SITE.owner) ? SITE.owner : 'Bettina' },
     areaServed: { '@type': 'Country', name: 'Hungary' },
     address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressCountry: 'HU' },
     priceRange: '6 900 Ft – 139 000 Ft',
     knowsLanguage: ['hu', 'en'],
-    description: 'Weboldal készítés kis- és középvállalkozásoknak: gyors, mobilbarát, SEO-ra optimalizált oldalak fix áron.',
+    description:
+      lang === 'hu'
+        ? 'Weboldal készítés kis- és középvállalkozásoknak: gyors, mobilbarát, SEO-ra optimalizált oldalak fix áron.'
+        : 'Websites for small businesses: fast, mobile-friendly and search-engine-friendly, at a fixed price.',
+  };
+}
+
+/** The same @id on every page tells Google that they all talk about one business. */
+const BUSINESS_ID = SITE.url + '/#business';
+
+/** schema.org Service: a website for one trade (trade pages), offered by the business. */
+export function serviceSchema(service: { name: string; description: string; path: string; monthly: number; lang: 'hu' | 'en' }): object {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.name,
+    description: service.description,
+    url: SITE.url + service.path,
+    serviceType: service.lang === 'hu' ? 'Weboldal készítés' : 'Web design',
+    areaServed: { '@type': 'Country', name: 'Hungary' },
+    provider: { '@type': 'ProfessionalService', '@id': BUSINESS_ID, name: SITE.name, url: SITE.url },
+    offers: {
+      '@type': 'Offer',
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: service.monthly,
+        priceCurrency: 'HUF',
+        unitCode: 'MON',
+      },
+    },
+  };
+}
+
+/** schema.org BreadcrumbList: Google can show "RocketWeb › Blog › …" instead of the bare address. */
+export function breadcrumbSchema(items: { name: string; path: string }[]): object {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.name,
+      item: SITE.url + item.path,
+    })),
   };
 }
 

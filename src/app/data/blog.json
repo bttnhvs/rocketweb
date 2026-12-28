@@ -159,6 +159,7 @@
   {
     "slug": "weboldal-megujitas-google-helyezes",
     "title": "Régi weboldal megújítása úgy, hogy a Google-helyezésed megmaradjon",
+    "seoTitle": "Régi weboldal megújítása a Google-helyezés megtartásával",
     "description": "Új dizájn, régi ügyfelek: mire figyelj, amikor lecseréled a régi honlapot, hogy ne essél vissza a keresőben.",
     "date": "2026-05-20",
     "readingMinutes": 4,
@@ -195,6 +196,7 @@
   {
     "slug": "domain-tarhely-ssl-erthetoen",
     "title": "Domain, tárhely, SSL – érthetően, mielőtt weboldalt csináltatsz",
+    "seoTitle": "Domain, tárhely, SSL érthetően",
     "description": "Mi a különbség a domain és a tárhely között, miért kell a lakat a címsorba, és miért fontos, hogy minden a te nevedre kerüljön.",
     "date": "2026-12-15",
     "readingMinutes": 4,

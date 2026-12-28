@@ -3,7 +3,7 @@ import { PageIntro } from '../../shared/page-intro';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { formatHuf } from '../../shared/format';
 import { ProcessSection } from '../../sections/process';
-import { SeoService, professionalServiceSchema } from '../../core/seo.service';
+import { SeoService, breadcrumbSchema, serviceSchema } from '../../core/seo.service';
 import audienceEn from '../../data/audience.en.json';
 import packagesEn from '../../data/packages.en.json';
 import { Audience, Package } from '../../models/content';
@@ -76,11 +76,18 @@ export class EnTrade implements OnInit {
 
   ngOnInit(): void {
     const item = this.item();
+    const path = '/en/' + item.slug;
     this.seo.set({
-      title: `${item.link} – RocketWeb`,
+      title: `${item.link}, fixed price – RocketWeb`,
       description: item.metaDescription,
-      path: '/en/' + item.slug,
-      jsonLd: [professionalServiceSchema()],
+      path,
+      jsonLd: [
+        serviceSchema({ name: item.link, description: item.metaDescription, path, monthly: this.pkg().monthly, lang: 'en' }),
+        breadcrumbSchema([
+          { name: 'RocketWeb', path: '/en' },
+          { name: item.link, path },
+        ]),
+      ],
     });
   }
 

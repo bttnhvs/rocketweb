@@ -85,6 +85,8 @@ export interface BlogPost {
   huSlug?: string;
   slug: string;
   title: string;
+  /** Shorter title for the search results, when `title` is over 60 characters. */
+  seoTitle?: string;
   /** Meta description and the card text on /blog. */
   description: string;
   /** ISO date, e.g. "2026-12-20". */

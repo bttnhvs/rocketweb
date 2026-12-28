@@ -5,6 +5,13 @@ import { BlogPost } from '../../models/content';
 
 export type Lang = 'hu' | 'en';
 
+/** <title> of a post: Google cuts it at about 60 characters, so the brand is only added when it fits. */
+export function postSeoTitle(post: BlogPost): string {
+  const title = post.seoTitle ?? post.title;
+  const withBrand = title + ' – RocketWeb';
+  return withBrand.length <= 60 ? withBrand : title;
+}
+
 /** Posts and UI texts of the blog pages per language (route data `lang`). */
 export const BLOG = {
   hu: {
@@ -21,6 +28,7 @@ export const BLOG = {
     cta: 'Kérj ajánlatot',
     ctaHref: '#kapcsolat',
     back: '← Vissza a bloghoz',
+    more: 'További cikkek',
   },
   en: {
     posts: blogEn as BlogPost[],
@@ -36,5 +44,6 @@ export const BLOG = {
     cta: 'Ask for a quote',
     ctaHref: '#contact',
     back: '← Back to the blog',
+    more: 'More articles',
   },
 } satisfies Record<Lang, unknown>;

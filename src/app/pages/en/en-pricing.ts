@@ -76,7 +76,7 @@ export class EnPricing {
   constructor() {
     inject(SeoService).set({
       title: 'Website prices for small businesses – RocketWeb',
-      description: 'Three website packages at a fixed price: Start, Business and Pro. Pay monthly with no setup fee, or once.',
+      description: 'Three website packages at a fixed price, from HUF 6,900 a month with no setup fee, or pay once. Compare Start, Business and Pro in detail.',
       path: '/en/pricing',
       lang: 'en',
       alternates: { hu: '/arak', en: '/en/pricing' },

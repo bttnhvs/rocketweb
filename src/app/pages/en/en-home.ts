@@ -41,7 +41,7 @@ export class EnHome {
       path: '/en',
       lang: 'en',
       alternates: { hu: '/', en: '/en' },
-      jsonLd: [professionalServiceSchema(), faqPageSchema(faqEn)],
+      jsonLd: [professionalServiceSchema('en'), faqPageSchema(faqEn)],
     });
   }
 }

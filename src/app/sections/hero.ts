@@ -78,10 +78,14 @@ const TEXT = {
 
       <!-- Content -->
       <div class="mx-auto flex min-h-[inherit] max-w-[1100px] flex-col items-center justify-center gap-7 px-gutter py-20 text-center">
-        <p class="rise m-0 text-sm font-semibold tracking-[0.22em] text-(--h-eyebrow) uppercase">{{ t().eyebrow }}</p>
-        <h1 class="rise m-0 font-display leading-[0.95] font-bold tracking-tight [animation-delay:0.1s]">
-          <span class="block text-[clamp(2.6rem,6.2vw,5.75rem)]">{{ t().lead }}</span>
-          <span class="block text-[clamp(3rem,7.6vw,7rem)] text-(--h-accent)">{{ t().accent }}</span>
+        <!-- The small label is part of the H1: it holds the main search phrase ("Weboldal készítés Budapest").
+             The {{ ' ' }} keep the lines apart as words for Google and screen readers. -->
+        <h1 class="m-0 flex flex-col gap-7">
+          <span class="rise block font-sans text-sm leading-5 font-semibold tracking-[0.22em] text-(--h-eyebrow) uppercase">{{ t().eyebrow }}</span>{{ ' ' }}
+          <span class="rise block leading-[0.95] font-bold tracking-tight [animation-delay:0.1s]">
+            <span class="block text-[clamp(2.6rem,6.2vw,5.75rem)]">{{ t().lead }}</span>{{ ' ' }}
+            <span class="block text-[clamp(3rem,7.6vw,7rem)] text-(--h-accent)">{{ t().accent }}</span>
+          </span>
         </h1>
         <p class="rise m-0 max-w-[640px] text-[clamp(1.05rem,1.4vw,1.25rem)] text-(--h-muted) [animation-delay:0.2s]">{{ t().intro }}</p>
         <div class="rise flex flex-wrap justify-center gap-3 [animation-delay:0.3s]">
