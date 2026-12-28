@@ -9,6 +9,7 @@ import { CaseStudy, Work } from '../../models/content';
 import { ContactSection } from '../../sections/contact';
 import { PageIntro } from '../../shared/page-intro';
 import { RevealDirective } from '../../shared/reveal.directive';
+import { DESKTOP_SRCSET, PHONE_SRCSET, provideWorkImages, withArticle } from '../../shared/work-image';
 
 const CONTENT = {
   hu: {
@@ -27,8 +28,8 @@ const CONTENT = {
     newTab: 'új lapon nyílik',
     back: '← Összes munkám',
     next: 'A másik esettanulmány',
-    altDesktop: (name: string) => `A ${name} weboldal kezdőlapja`,
-    altPhone: (name: string) => `A ${name} weboldal telefonon`,
+    altDesktop: (name: string) => `${withArticle(name)} weboldal kezdőlapja`,
+    altPhone: (name: string) => `${withArticle(name)} weboldal telefonon`,
   },
   en: {
     studies: caseStudiesEn as CaseStudy[],
@@ -60,6 +61,7 @@ const CONTENT = {
 @Component({
   selector: 'app-case-study',
   imports: [NgOptimizedImage, PageIntro, RevealDirective, ContactSection],
+  providers: [provideWorkImages()],
   template: `
     <app-page-intro [eyebrow]="t().eyebrow" [title]="study().title" [intro]="study().intro">
       <div class="mt-2 flex flex-wrap gap-3">
@@ -75,6 +77,8 @@ const CONTENT = {
         <div class="flex items-end gap-3 sm:gap-5">
           <img
             [ngSrc]="work().image!"
+            [ngSrcset]="desktopSrcset"
+            sizes="(min-width: 1024px) 461px, 66vw"
             priority
             width="1280"
             height="800"
@@ -83,6 +87,8 @@ const CONTENT = {
           />
           <img
             [ngSrc]="work().mobileImage!"
+            [ngSrcset]="phoneSrcset"
+            sizes="(min-width: 1024px) 144px, 22vw"
             width="780"
             height="1600"
             [alt]="t().altPhone(work().name)"
@@ -151,6 +157,8 @@ const CONTENT = {
   `,
 })
 export class CaseStudyPage implements OnInit {
+  protected readonly desktopSrcset = DESKTOP_SRCSET;
+  protected readonly phoneSrcset = PHONE_SRCSET;
   /** From the route's `data: { slug, lang }`; a missing `lang` arrives as undefined and means Hungarian. */
   readonly slug = input.required<string>();
   readonly lang = input<'hu' | 'en'>();

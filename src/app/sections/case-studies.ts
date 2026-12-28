@@ -1,6 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { RevealDirective } from '../shared/reveal.directive';
+import { DESKTOP_SRCSET, PHONE_SRCSET, provideWorkImages, withArticle } from '../shared/work-image';
 import works from '../data/works.json';
 import worksEn from '../data/works.en.json';
 import slugs from '../data/slugs.json';
@@ -19,8 +20,8 @@ const TEXT = {
     read: 'Elolvasom az esettanulmányt →',
     visit: 'Megnézem az oldalt ↗',
     newTab: 'új lapon nyílik',
-    altDesktop: (name: string) => `A ${name} weboldal kezdőlapja`,
-    altPhone: (name: string) => `A ${name} weboldal telefonon`,
+    altDesktop: (name: string) => `${withArticle(name)} weboldal kezdőlapja`,
+    altPhone: (name: string) => `${withArticle(name)} weboldal telefonon`,
   },
   en: {
     eyebrow: 'Case study',
@@ -42,6 +43,7 @@ const TEXT = {
 @Component({
   selector: 'app-case-studies',
   imports: [NgOptimizedImage, RevealDirective],
+  providers: [provideWorkImages()],
   template: `
     <section class="bg-soft">
       <div class="mx-auto flex max-w-page flex-col gap-10 px-gutter py-section">
@@ -74,6 +76,8 @@ const TEXT = {
                 @if (w.image) {
                   <img
                     [ngSrc]="w.image"
+                    [ngSrcset]="desktopSrcset"
+                    sizes="(min-width: 1024px) 423px, (min-width: 768px) 34vw, 65vw"
                     [priority]="i === 0"
                     width="1280"
                     height="800"
@@ -90,6 +94,8 @@ const TEXT = {
                 <div class="absolute right-0 bottom-0 w-[24%] rounded-[20px] border-[5px] border-[#0b2a33] bg-[#0b2a33] shadow-[0_20px_40px_-14px_rgba(11,42,51,0.55)]">
                   <img
                     [ngSrc]="w.mobileImage"
+                    [ngSrcset]="phoneSrcset"
+                    sizes="(min-width: 768px) 118px, 22vw"
                     width="780"
                     height="1600"
                     [alt]="tx().altPhone(w.name)"
@@ -145,6 +151,8 @@ const TEXT = {
   `,
 })
 export class CaseStudiesSection {
+  protected readonly desktopSrcset = DESKTOP_SRCSET;
+  protected readonly phoneSrcset = PHONE_SRCSET;
   /** Page language: /en/work passes lang="en". */
   readonly lang = input<'hu' | 'en'>('hu');
   protected readonly works = computed<Work[]>(() => (this.lang() === 'en' ? worksEn : works));

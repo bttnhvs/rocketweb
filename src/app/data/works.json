@@ -5,8 +5,8 @@
     "text": "Kétnyelvű weboldal (Endrődy Wigs) egy szegedi színházi parókakészítő műhelynek: rokokó parókák, Etsy-bolt és workshopok egy helyen.",
     "features": ["Kétnyelvű (HU / EN)", "Galéria", "Workshopok", "Mobilbarát"],
     "url": "https://e-hajmuvek.netlify.app/",
-    "image": "/works/hajmuvek.jpg",
-    "mobileImage": "/works/hajmuvek-mobile.jpg"
+    "image": "/works/hajmuvek",
+    "mobileImage": "/works/hajmuvek-mobile"
   },
   {
     "name": "Pénzügyi tanácsadás",
@@ -14,7 +14,7 @@
     "text": "Bemutatkozó oldal egy szegedi pénzügyi tanácsadónak: szolgáltatások magánszemélyeknek és vállalkozásoknak, adó-visszatérítés kalkulátor, KGFB-emlékeztető és kapcsolatűrlap.",
     "features": ["Kalkulátor", "KGFB-emlékeztető", "Kapcsolatűrlap", "Mobilbarát"],
     "url": "https://d2fquywk7ptpx0.cloudfront.net/",
-    "image": "/works/babarczi.jpg",
-    "mobileImage": "/works/babarczi-mobile.jpg"
+    "image": "/works/penzugyi-tanacsado",
+    "mobileImage": "/works/penzugyi-tanacsado-mobile"
   }
 ]

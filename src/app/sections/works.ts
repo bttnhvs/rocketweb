@@ -1,6 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { RevealDirective } from '../shared/reveal.directive';
+import { DESKTOP_SRCSET, PHONE_SRCSET, provideWorkImages, withArticle } from '../shared/work-image';
 import works from '../data/works.json';
 import worksEn from '../data/works.en.json';
 import { Work } from '../models/content';
@@ -13,8 +14,8 @@ const TEXT = {
     screenshot: 'Képernyőkép',
     visit: 'Megnézem az élő oldalt →',
     newTab: 'új lapon nyílik',
-    altHome: (name: string) => `A ${name} weboldal kezdőlapja`,
-    altPhone: (name: string) => `A ${name} weboldal telefonon`,
+    altHome: (name: string) => `${withArticle(name)} weboldal kezdőlapja`,
+    altPhone: (name: string) => `${withArticle(name)} weboldal telefonon`,
   },
   en: {
     title: 'Work',
@@ -38,6 +39,7 @@ const TEXT = {
 @Component({
   selector: 'app-works',
   imports: [NgOptimizedImage, RevealDirective],
+  providers: [provideWorkImages()],
   template: `
     <section [id]="lang() === 'en' ? 'work' : 'munkaim'" class="space-dots bg-band text-[#eaf4f5] [--dots-size:560px_420px]">
       <div class="mx-auto flex max-w-page flex-col gap-10 px-gutter py-section">
@@ -62,6 +64,8 @@ const TEXT = {
                 @if (w.image) {
                   <img
                     [ngSrc]="w.image"
+                    [ngSrcset]="desktopSrcset"
+                    sizes="(min-width: 768px) 383px, 65vw"
                     width="1280"
                     height="800"
                     [alt]="tx().altHome(w.name)"
@@ -80,6 +84,8 @@ const TEXT = {
                 >
                   <img
                     [ngSrc]="w.mobileImage"
+                    [ngSrcset]="phoneSrcset"
+                    sizes="(min-width: 768px) 125px, 22vw"
                     width="780"
                     height="1600"
                     [alt]="tx().altPhone(w.name)"
@@ -113,6 +119,8 @@ const TEXT = {
   `,
 })
 export class WorksSection {
+  protected readonly desktopSrcset = DESKTOP_SRCSET;
+  protected readonly phoneSrcset = PHONE_SRCSET;
   readonly lang = input<'hu' | 'en'>('hu');
   protected readonly tx = computed(() => TEXT[this.lang()]);
   protected readonly works = computed<Work[]>(() => (this.lang() === 'en' ? worksEn : works));
