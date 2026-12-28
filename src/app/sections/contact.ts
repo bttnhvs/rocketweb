@@ -146,7 +146,7 @@ const TEXT = {
               </li>
             </ul>
             <app-social-links tone="dark" [lang]="lang()" />
-            <a [href]="tx().bookingHref" class="flex items-center gap-2.5 self-start font-semibold text-[#3fd0c4]">
+            <a [href]="tx().bookingHref" class="flex items-center gap-2.5 self-start font-semibold text-white">
               <svg aria-hidden="true" class="shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>
               <span>{{ tx().booking }}</span>
             </a>
