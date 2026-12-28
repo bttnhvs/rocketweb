@@ -17,6 +17,6 @@ export const SITE = {
   linkedin: 'https://www.linkedin.com/in/[PROFIL]',
   /** Bettina's developer portfolio. */
   portfolio: 'https://bettinahevesi.com',
-  /** Default social share image (1200×630) in /public. */
-  ogImage: '/og-image.png',
+  /** Social share images (1200×630) in /public, made by scripts/build-images.mjs. */
+  ogImage: { hu: '/og-image.png', en: '/og-image-en.png' },
 } as const;

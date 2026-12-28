@@ -16,7 +16,14 @@ export interface SeoConfig {
   alternates?: Partial<Record<'hu' | 'en', string>>;
   /** schema.org objects, each rendered as its own JSON-LD <script>. */
   jsonLd?: object[];
+  /** For pages that must not be in the search results (404): robots noindex, no canonical. */
+  noindex?: boolean;
 }
+
+const OG_IMAGE_ALT = {
+  hu: 'RocketWeb – Weboldal, ami ügyfelet hoz.',
+  en: 'RocketWeb – Websites that bring in clients.',
+};
 
 /**
  * Per-page SEO: title, description, canonical, Open Graph, hreflang, JSON-LD.
@@ -44,11 +51,18 @@ export class SeoService {
     this.meta.updateTag({ property: 'og:title', content: config.title });
     this.meta.updateTag({ property: 'og:description', content: config.description });
     this.meta.updateTag({ property: 'og:url', content: url });
-    this.meta.updateTag({ property: 'og:image', content: SITE.url + SITE.ogImage });
+    this.meta.updateTag({ property: 'og:image', content: SITE.url + SITE.ogImage[lang] });
+    this.meta.updateTag({ property: 'og:image:width', content: '1200' });
+    this.meta.updateTag({ property: 'og:image:height', content: '630' });
+    this.meta.updateTag({ property: 'og:image:alt', content: OG_IMAGE_ALT[lang] });
     this.meta.updateTag({ property: 'og:locale', content: lang === 'hu' ? 'hu_HU' : 'en_GB' });
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
 
     this.removeManaged();
+    if (config.noindex) {
+      this.addToHead('meta', { name: 'robots', content: 'noindex' });
+      return;
+    }
     this.addLink({ rel: 'canonical', href: url });
     const alternates = config.alternates ?? alternatesFor(config.path) ?? {};
     for (const [hreflang, path] of Object.entries(alternates)) {
@@ -67,10 +81,14 @@ export class SeoService {
   }
 
   private addLink(attrs: Record<string, string>): void {
-    const link = this.document.createElement('link');
-    for (const [key, value] of Object.entries(attrs)) link.setAttribute(key, value);
-    link.setAttribute('data-seo', '');
-    this.document.head.appendChild(link);
+    this.addToHead('link', attrs);
+  }
+
+  private addToHead(tag: 'link' | 'meta', attrs: Record<string, string>): void {
+    const el = this.document.createElement(tag);
+    for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+    el.setAttribute('data-seo', '');
+    this.document.head.appendChild(el);
   }
 
   private removeManaged(): void {
@@ -85,7 +103,7 @@ export function professionalServiceSchema(): object {
     '@type': 'ProfessionalService',
     name: SITE.name,
     url: SITE.url,
-    image: SITE.url + SITE.ogImage,
+    image: SITE.url + SITE.ogImage.hu,
     email: SITE.email,
     telephone: SITE.phone,
     founder: { '@type': 'Person', name: SITE.owner },

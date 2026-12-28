@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- Share image, 1200×630. Rendered to public/og-image*.png by scripts/build-images.mjs; "#en" shows the English text. -->
+<html lang="hu">
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Inter; src: url(../../public/fonts/inter-latin.woff2); font-weight: 400 700; unicode-range: U+0020-00FF, U+2010-2122; }
+  @font-face { font-family: Inter; src: url(../../public/fonts/inter-hu.woff2); font-weight: 400 700; unicode-range: U+0150-0151, U+0170-0171; }
+  @font-face { font-family: Space; src: url(../../public/fonts/space-grotesk-latin.woff2); font-weight: 500 700; unicode-range: U+0020-00FF, U+2010-2122; }
+  @font-face { font-family: Space; src: url(../../public/fonts/space-grotesk-hu.woff2); font-weight: 500 700; unicode-range: U+0150-0151, U+0170-0171; }
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative; color: #eaf4f5; font-family: Inter;
+    background:
+      radial-gradient(ellipse 60% 60% at 88% 8%, rgb(63 208 196 / .2), transparent 70%),
+      radial-gradient(ellipse 55% 55% at 5% 100%, rgb(157 23 77 / .4), transparent 70%), #0a1822;
+  }
+  svg.scene { position: absolute; inset: 0; }
+  main { position: absolute; left: 80px; top: 72px; bottom: 72px; width: 760px; display: flex; flex-direction: column; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 18px; font: 700 40px Space; letter-spacing: -.02em; }
+  .logo b { color: #7fb3bd; }
+  h1 { font: 700 96px/.98 Space; letter-spacing: -.03em; }
+  h1 span { display: block; color: #f4b6cc; }
+  p { font-size: 30px; line-height: 1.4; color: #c5dadf; }
+</style>
+<svg class="scene" viewBox="0 0 1200 630">
+  <path d="M640 660 C 800 610 900 500 965 340" fill="none" stroke="#3fd0c4" stroke-width="4" stroke-dasharray="1 16" stroke-linecap="round" opacity=".7" />
+  <circle cx="1130" cy="600" r="130" fill="#0e4a5a" />
+  <ellipse cx="1130" cy="590" rx="190" ry="30" fill="none" stroke="#f4b6cc" stroke-width="4" opacity=".8" transform="rotate(-10 1130 590)" />
+  <g fill="#fff"><circle cx="700" cy="70" r="4" /><circle cx="900" cy="560" r="3" /><circle cx="1150" cy="330" r="4" /></g>
+  <g fill="#facc15"><circle cx="830" cy="130" r="4" /><circle cx="1090" cy="430" r="3" /></g>
+  <g fill="#7fd6df"><circle cx="610" cy="40" r="3" /><circle cx="860" cy="330" r="4" /></g>
+  <!-- the hero's rocket -->
+  <g transform="translate(925 55) scale(1.55) rotate(38 60 105)">
+    <path d="M44 150 Q60 212 76 150 Z" fill="#f4b6cc" /><path d="M51 150 Q60 188 69 150 Z" fill="#fff" />
+    <path d="M38 108 L12 162 L40 150 Z M82 108 L108 162 L80 150 Z" fill="#9d174d" />
+    <rect x="43" y="140" width="34" height="12" rx="3" fill="#9fb6bc" />
+    <path d="M60 8 C88 40 95 92 85 142 L35 142 C25 92 32 40 60 8 Z" fill="#fff" />
+    <circle cx="60" cy="72" r="15" stroke="#9d174d" stroke-width="7" fill="#0a1822" />
+    <path d="M38 120 H82" stroke-width="3" stroke="#d6e6e9" />
+  </g>
+</svg>
+<main>
+  <div class="logo"><img src="../../public/favicon.svg" width="68" height="68" alt=""><div>Rocket<b>Web</b></div></div>
+  <h1 id="title">Weboldal, ami <span>ügyfelet hoz.</span></h1>
+  <p id="text">Gyors, mobilbarát oldalak kisvállalkozásoknak.<br>Fix ár, két hét alatt élesben.</p>
+</main>
+<script>
+  if (location.hash === '#en') {
+    document.getElementById('title').innerHTML = 'Websites that <span>bring in clients.</span>';
+    document.getElementById('text').innerHTML = 'Fast, mobile-friendly sites for small businesses.<br>Fixed price, live in two weeks.';
+  }
+</script>
+</html>

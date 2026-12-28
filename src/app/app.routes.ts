@@ -44,5 +44,7 @@ export const routes: Routes = [
   })),
   { path: 'en/imprint', loadComponent: () => import('./pages/en/en-imprint').then((m) => m.EnImprint) },
   { path: 'en/privacy', loadComponent: () => import('./pages/en/en-privacy').then((m) => m.EnPrivacy) },
-  { path: '**', redirectTo: '' },
+  // Prerendered as /404, which CloudFront sends for unknown addresses; "**" is the same page in the browser.
+  { path: '404', loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound) },
+  { path: '**', loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound) },
 ];

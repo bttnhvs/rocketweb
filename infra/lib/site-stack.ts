@@ -197,10 +197,11 @@ function handler(event) {
           responseHeadersPolicy: headers,
         },
       },
-      // A missing file comes back from S3 as 403 (private bucket): show the home page instead.
+      // A missing file comes back from S3 as 403 (private bucket): show the "not found" page
+      // (src/app/pages/not-found).
       // That is why the API never answers 403 (server/contact.ts).
       errorResponses: [
-        { httpStatus: 403, responseHttpStatus: 404, responsePagePath: '/index.html', ttl: cdk.Duration.minutes(5) },
+        { httpStatus: 403, responseHttpStatus: 404, responsePagePath: '/404/index.html', ttl: cdk.Duration.minutes(5) },
       ],
     });
 
