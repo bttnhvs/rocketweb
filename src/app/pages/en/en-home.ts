@@ -15,19 +15,21 @@ import faqEn from '../../data/faq.en.json';
  * Chosen over Angular i18n: the audience is mainly Hungarian, an English
  * overview is enough for international clients and recruiters, and it keeps
  * one build. Prices stay in HUF (the business is Hungarian).
+ *
+ * Below the hero the code of a section loads when it gets close to the screen, see pages/home/home.ts.
  */
 @Component({
   selector: 'app-en-home',
   imports: [Hero, AudienceSection, PackagesSection, WorksSection, ProcessSection, AboutSection, FaqSection, ContactSection],
   template: `
     <app-hero lang="en" />
-    <app-audience lang="en" />
-    <app-packages lang="en" detailsLink />
-    <app-works lang="en" />
-    <app-process lang="en" />
-    <app-about lang="en" />
-    <app-faq lang="en" />
-    <app-contact lang="en" />
+    @defer (on immediate; hydrate on viewport({ rootMargin: '600px' })) { <app-audience lang="en" /> }
+    @defer (on immediate; hydrate on viewport({ rootMargin: '600px' })) { <app-packages lang="en" detailsLink /> }
+    @defer (on immediate; hydrate on viewport({ rootMargin: '600px' })) { <app-works lang="en" /> }
+    @defer (on immediate; hydrate on viewport({ rootMargin: '600px' })) { <app-process lang="en" /> }
+    @defer (on immediate; hydrate on viewport({ rootMargin: '600px' })) { <app-about lang="en" /> }
+    @defer (on immediate; hydrate on viewport({ rootMargin: '600px' })) { <app-faq lang="en" /> }
+    @defer (on immediate; hydrate on viewport({ rootMargin: '600px' })) { <app-contact lang="en" /> }
   `,
 })
 export class EnHome {
