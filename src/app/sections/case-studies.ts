@@ -17,7 +17,7 @@ const TEXT = {
   hu: {
     eyebrow: 'Esettanulmány',
     features: 'Funkciók',
-    read: 'Elolvasom az esettanulmányt →',
+    read: 'Esettanulmány →',
     visit: 'Megnézem az oldalt ↗',
     newTab: 'új lapon nyílik',
     altDesktop: (name: string) => `${withArticle(name)} weboldal kezdőlapja`,
@@ -50,7 +50,8 @@ const TEXT = {
         @for (w of works(); track w.name; let i = $index) {
           <article
             [appReveal]="i % 2 ? 'right' : 'left'"
-            class="relative grid items-center gap-10 overflow-hidden rounded-card border border-line bg-surface p-6 sm:p-10 md:grid-cols-[1.15fr_1fr] md:gap-14 lg:p-12"
+            class="relative grid items-center gap-10 overflow-hidden rounded-card border border-line bg-surface p-6 sm:p-10 md:gap-14 lg:p-12"
+            [class]="i % 2 ? 'md:grid-cols-[1fr_1.15fr]' : 'md:grid-cols-[1.15fr_1fr]'"
           >
             <!-- Decorations (purely visual) -->
             <span aria-hidden="true" class="absolute -bottom-24 size-64 rounded-full bg-soft" [class]="i % 2 ? '-right-20' : '-left-20'"></span>
