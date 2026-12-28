@@ -11,8 +11,8 @@
   {
     "name": "Pénzügyi tanácsadás",
     "tag": "Szeged",
-    "text": "Bemutatkozó oldal egy szegedi pénzügyi tanácsadónak: szolgáltatások magánszemélyeknek és vállalkozásoknak, online KGFB-ajánlatkérő és kapcsolatűrlap.",
-    "features": ["KGFB-ajánlatkérő", "Kapcsolatűrlap", "Mobilbarát"],
+    "text": "Bemutatkozó oldal egy szegedi pénzügyi tanácsadónak: szolgáltatások magánszemélyeknek és vállalkozásoknak, adó-visszatérítés kalkulátor, KGFB-emlékeztető és kapcsolatűrlap.",
+    "features": ["Kalkulátor", "KGFB-emlékeztető", "Kapcsolatűrlap", "Mobilbarát"],
     "url": "https://d2fquywk7ptpx0.cloudfront.net/",
     "image": "/works/babarczi.jpg",
     "mobileImage": "/works/babarczi-mobile.jpg"

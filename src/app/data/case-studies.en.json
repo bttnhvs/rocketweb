@@ -1,0 +1,64 @@
+[
+  {
+    "slug": "endrody-wigs",
+    "huSlug": "endrody-hajmuvek",
+    "work": 0,
+    "title": "Endrődy Wigs: a bilingual website for a wig workshop",
+    "seoTitle": "Case study: a wig maker's website",
+    "description": "How the bilingual website of a theatrical wig maker in Szeged was made: three audiences, a photo gallery and forms without a server.",
+    "intro": "One workshop in Szeged, three very different audiences and two languages – on one site where everybody quickly finds the part meant for them.",
+    "facts": [
+      { "label": "Trade", "value": "Wig making for theatre and film" },
+      { "label": "My part", "value": "Design, development, deployment" },
+      { "label": "Technology", "value": "Angular, Netlify" },
+      { "label": "Status", "value": "Being finalised, already online" }
+    ],
+    "task": [
+      "The workshop makes wigs for theatres, films and everyday wear, and also remodels existing ones.",
+      "A costume designer looks for something very different from a person with thinning hair. One general text would not really speak to either of them. The site also had to work in both Hungarian and English."
+    ],
+    "solution": [
+      { "title": "Three audiences, three pages", "text": "The theatre, everyday and styling pages each speak to their own visitors. Every one of them is a single click away from the home page." },
+      { "title": "A clear process", "text": "Five steps show how a wig is made, from the first conversation to the handover, and how long each step takes." },
+      { "title": "The work speaks for itself", "text": "The gallery shows the workshop's own photos, from rococo wigs to hand-knotted beards, next to the theatres the workshop has worked with." },
+      { "title": "Sign-up for workshops", "text": "The workshops are still being prepared, but anyone interested can already ask to be told when they start." }
+    ],
+    "design": "The colours come from the workshop's logo: leaf green and pink on a light, friendly background. The arched picture frame also echoes the wreath in the logo, which ties the whole site together.",
+    "tech": [
+      "The first version had its own server and an admin page. I removed them, because Netlify's ready-made solution is enough for two forms: fewer things can break, and there is less to maintain.",
+      "The two languages work without an external package, and every page has its own address in both.",
+      "The fonts load from the site's own hosting, not from Google."
+    ]
+  },
+  {
+    "slug": "financial-advisor",
+    "huSlug": "penzugyi-tanacsado",
+    "work": 1,
+    "title": "A financial advisor's website: from life events to solutions",
+    "seoTitle": "Case study: a financial advisor's website",
+    "description": "How many financial services became one clear website for an advisor in Szeged: life events, a calculator, a reminder and a simple form.",
+    "intro": "Insurance, savings, pensions, loans and business finances. Many topics that needed a site where visitors don't get lost.",
+    "facts": [
+      { "label": "Trade", "value": "Financial advice" },
+      { "label": "My part", "value": "Design, development, deployment" },
+      { "label": "Technology", "value": "Angular, AWS" },
+      { "label": "Status", "value": "Being finalised, already online" }
+    ],
+    "task": [
+      "The advisor works with individuals, companies and apartment buildings, and offers more than ten services.",
+      "Visitors rarely know which product they need. They do know that they are buying a home, expecting a baby or starting a business. The site had to lead them from there to a free conversation."
+    ],
+    "solution": [
+      { "title": "Life events instead of product names", "text": "“We are buying our first home”, “I bought a car”, “We are expecting a baby”: visitors choose their own situation and get to the services that fit it." },
+      { "title": "A page for every service", "text": "Someone looking for one thing, such as insurance for an apartment building, can land right on the page about it, also from Google." },
+      { "title": "Useful tools", "text": "A calculator shows how much tax refund a pension or health fund payment brings. A reminder is there so that visitors don't miss the date for switching their car insurance." },
+      { "title": "An open answer about money", "text": "A separate section explains what the advice costs and how the advisor earns a living. In finance this is one of the first questions, so it is not hidden in the small print." }
+    ],
+    "design": "Navy and burgundy with plenty of light space: serious, but not cold. On phones, calling and WhatsApp are always within reach.",
+    "tech": [
+      "The pages are static files prepared in advance and hosted on AWS, so they load quickly.",
+      "I built the callback form so that it stores no data and only sends an email. The newsletter needs a confirmation, and unsubscribing deletes the address.",
+      "The calculator and the deadline logic are covered by automated tests, because a wrong number could be expensive here."
+    ]
+  }
+]

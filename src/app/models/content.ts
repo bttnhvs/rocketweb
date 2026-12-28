@@ -55,6 +55,25 @@ export interface Work {
   mobileImage?: string;
 }
 
+/** /munkaim/{slug}: how a reference was made. Only checkable facts, no invented results. */
+export interface CaseStudy {
+  slug: string;
+  /** Only in case-studies.en.json: the slug of the Hungarian pair page. */
+  huSlug?: string;
+  /** Index in works.json: screenshots and live link come from there. */
+  work: number;
+  title: string;
+  /** <title> without the brand, at most 48 characters. */
+  seoTitle: string;
+  description: string;
+  intro: string;
+  facts: { label: string; value: string }[];
+  task: string[];
+  solution: { title: string; text: string }[];
+  design: string;
+  tech: string[];
+}
+
 export interface Step {
   title: string;
   text: string;

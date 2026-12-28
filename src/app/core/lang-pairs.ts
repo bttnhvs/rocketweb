@@ -17,6 +17,7 @@ export const LANG_PAIRS: readonly [string, string][] = [
   ['/blog', '/en/blog'],
   ['/impresszum', '/en/imprint'],
   ['/adatkezeles', '/en/privacy'],
+  ...slugs.caseStudiesEn.map((c): [string, string] => ['/munkaim/' + c.huSlug, '/en/work/' + c.slug]),
   ...slugs.blogEn.map((p): [string, string] => ['/blog/' + p.huSlug, '/en/blog/' + p.slug]),
   ...slugs.audienceEn.map((a): [string, string] => ['/' + a.huSlug, '/en/' + a.slug]),
 ];

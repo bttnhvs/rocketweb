@@ -11,6 +11,11 @@ export const routes: Routes = [
   { path: '', loadComponent: () => import('./pages/home/home').then((m) => m.Home) },
   { path: 'arak', loadComponent: () => import('./pages/pricing/pricing').then((m) => m.Pricing) },
   { path: 'munkaim', loadComponent: () => import('./pages/works/works-page').then((m) => m.WorksPage) },
+  ...slugs.caseStudies.map((slug) => ({
+    path: 'munkaim/' + slug,
+    data: { slug },
+    loadComponent: () => import('./pages/case-study/case-study').then((m) => m.CaseStudyPage),
+  })),
   { path: 'rolam', loadComponent: () => import('./pages/about/about-page').then((m) => m.AboutPage) },
   { path: 'kapcsolat', loadComponent: () => import('./pages/contact/contact-page').then((m) => m.ContactPage) },
   { path: 'blog', loadComponent: () => import('./pages/blog/blog-list').then((m) => m.BlogList) },
@@ -29,6 +34,11 @@ export const routes: Routes = [
   { path: 'en', loadComponent: () => import('./pages/en/en-home').then((m) => m.EnHome) },
   { path: 'en/pricing', loadComponent: () => import('./pages/en/en-pricing').then((m) => m.EnPricing) },
   { path: 'en/work', loadComponent: () => import('./pages/en/en-work').then((m) => m.EnWork) },
+  ...slugs.caseStudiesEn.map((c) => ({
+    path: 'en/work/' + c.slug,
+    data: { slug: c.slug, lang: 'en' },
+    loadComponent: () => import('./pages/case-study/case-study').then((m) => m.CaseStudyPage),
+  })),
   { path: 'en/about', loadComponent: () => import('./pages/en/en-about').then((m) => m.EnAbout) },
   { path: 'en/contact', loadComponent: () => import('./pages/en/en-contact-page').then((m) => m.EnContactPage) },
   { path: 'en/blog', data: { lang: 'en' }, loadComponent: () => import('./pages/blog/blog-list').then((m) => m.BlogList) },

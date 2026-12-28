@@ -96,5 +96,19 @@
       "slug": "domain-hosting-ssl-explained",
       "huSlug": "domain-tarhely-ssl-erthetoen"
     }
+  ],
+  "caseStudies": [
+    "endrody-hajmuvek",
+    "penzugyi-tanacsado"
+  ],
+  "caseStudiesEn": [
+    {
+      "slug": "endrody-wigs",
+      "huSlug": "endrody-hajmuvek"
+    },
+    {
+      "slug": "financial-advisor",
+      "huSlug": "penzugyi-tanacsado"
+    }
   ]
 }

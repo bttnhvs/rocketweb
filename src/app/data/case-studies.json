@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "endrody-hajmuvek",
+    "work": 0,
+    "title": "Endrődy Hajművek: egy parókakészítő műhely kétnyelvű weboldala",
+    "seoTitle": "Esettanulmány: parókakészítő weboldala",
+    "description": "Hogyan készült egy szegedi színházi parókakészítő kétnyelvű weboldala: három vevőkör, saját képgaléria és űrlap saját szerver nélkül.",
+    "intro": "Egy szegedi műhely, három nagyon különböző vevőkör és két nyelv – egy oldalon, ahol mindenki gyorsan megtalálja a neki szóló részt.",
+    "facts": [
+      { "label": "Szakma", "value": "Színházi és filmes parókakészítés" },
+      { "label": "Az én részem", "value": "Tervezés, fejlesztés, kitelepítés" },
+      { "label": "Technológia", "value": "Angular, Netlify" },
+      { "label": "Állapot", "value": "Véglegesítés alatt, már megnézhető" }
+    ],
+    "task": [
+      "A műhely színházaknak, filmeknek és a mindennapokra is készít parókát, és meglévő darabokat is átalakít.",
+      "Egy jelmeztervező egészen mást keres, mint az, akinek ritkul a haja. Egyetlen általános szöveg egyiküket sem szólítaná meg igazán. Az oldalnak ráadásul magyarul és angolul is működnie kellett."
+    ],
+    "solution": [
+      { "title": "Három vevőkör, három oldal", "text": "A színházi, a mindennapi és a styling oldal külön szöveggel szól a saját látogatójához. A főoldalról egy kattintással el lehet jutni mindegyikre." },
+      { "title": "Átlátható folyamat", "text": "Öt lépésben látszik, hogyan készül egy paróka az első beszélgetéstől az átadásig, és melyik lépés mennyi időt vesz igénybe." },
+      { "title": "A munkák beszélnek", "text": "A galéria a műhely saját fotóit mutatja, a rokokó parókától a kézzel csomózott szakállig. Mellettük ott vannak a színházak, amelyekkel a műhely dolgozott." },
+      { "title": "Feliratkozás a workshopokra", "text": "A workshopok még csak készülnek, de az érdeklődők már most kérhetnek értesítést az indulásról." }
+    ],
+    "design": "A színek a műhely logójából jönnek: levélzöld és rózsaszín, világos, barátságos háttérrel. Az íves képkeret is a logó koszorújára utal, így az egész oldal egy kézből valónak hat.",
+    "tech": [
+      "Az első változatnak még saját szervere és admin felülete volt. Kivettem, mert két űrlaphoz a Netlify kész megoldása is elég: így kevesebb dolog romolhat el, és kevesebbet kell karbantartani.",
+      "A két nyelv külső csomag nélkül működik, minden oldalnak saját címe van mindkét nyelven.",
+      "A betűtípusok az oldal saját tárhelyéről töltődnek be, nem a Google-től."
+    ]
+  },
+  {
+    "slug": "penzugyi-tanacsado",
+    "work": 1,
+    "title": "Pénzügyi tanácsadó weboldala: élethelyzetből a megoldásig",
+    "seoTitle": "Esettanulmány: pénzügyi tanácsadó oldala",
+    "description": "Hogyan lett sok pénzügyi szolgáltatásból érthető weboldal egy szegedi tanácsadónak: élethelyzetek, kalkulátor, emlékeztető és egyszerű űrlap.",
+    "intro": "Biztosítás, megtakarítás, nyugdíj, hitel és céges pénzügyek. Sok téma, amiből olyan oldal kellett, ahol a látogató nem vész el.",
+    "facts": [
+      { "label": "Szakma", "value": "Pénzügyi tanácsadás" },
+      { "label": "Az én részem", "value": "Tervezés, fejlesztés, kitelepítés" },
+      { "label": "Technológia", "value": "Angular, AWS" },
+      { "label": "Állapot", "value": "Véglegesítés alatt, már megnézhető" }
+    ],
+    "task": [
+      "A tanácsadó magánszemélyekkel, cégekkel és társasházakkal is dolgozik, több mint tíz szolgáltatással.",
+      "A látogató viszont ritkán tudja, melyik termékre van szüksége. Azt tudja, hogy lakást vesz, gyereket vár, vagy vállalkozást indít. Az oldalnak innen kellett eljuttatnia őt egy ingyenes beszélgetésig."
+    ],
+    "solution": [
+      { "title": "Élethelyzetek a terméknevek helyett", "text": "„Első lakást veszünk”, „Autót vettem”, „Babát várunk”: a látogató a saját helyzetét választja ki, és onnan jut el a hozzá illő szolgáltatásokhoz." },
+      { "title": "Minden szolgáltatásnak saját oldal", "text": "Aki egy konkrét dolgot keres, például társasház-biztosítást, rögtön a neki szóló oldalra érkezhet, a Google-ből is." },
+      { "title": "Hasznos eszközök", "text": "Egy kalkulátor megmutatja, mennyi adó-visszatérítés jár a pénztári befizetés után. Egy emlékeztető pedig arra való, hogy a látogató ne maradjon le a kötelező biztosítás váltásáról." },
+      { "title": "Nyílt válasz a pénzről", "text": "Külön rész mondja el, mennyibe kerül a tanácsadás, és miből él a tanácsadó. Pénzügyeknél ez az egyik első kérdés, ezért nem az apró betűben van." }
+    ],
+    "design": "Sötétkék és bordó, sok világos felülettel: komoly, de nem rideg. Telefonon a hívás és a WhatsApp végig kéznél van.",
+    "tech": [
+      "Az oldalak előre elkészített, statikus fájlok az AWS-en, ezért gyorsan töltődnek be.",
+      "A visszahívást kérő űrlapot úgy építettem meg, hogy ne tároljon adatot, csak levelet küldjön. A hírlevélhez megerősítés kell, és leiratkozáskor törlődik a cím.",
+      "A kalkulátor és a határidő-számítás mögött automatikus tesztek vannak, mert itt egy hibás szám sokba kerülhet."
+    ]
+  }
+]

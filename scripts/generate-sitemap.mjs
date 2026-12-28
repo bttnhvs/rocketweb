@@ -14,12 +14,16 @@ const audienceEn = JSON.parse(await readFile(new URL('src/app/data/audience.en.j
 const blogEn = JSON.parse(await readFile(new URL('src/app/data/blog.en.json', root), 'utf8'));
 const audienceHu = JSON.parse(await readFile(new URL('src/app/data/audience.json', root), 'utf8'));
 const blogHu = JSON.parse(await readFile(new URL('src/app/data/blog.json', root), 'utf8'));
+const casesHu = JSON.parse(await readFile(new URL('src/app/data/case-studies.json', root), 'utf8'));
+const casesEn = JSON.parse(await readFile(new URL('src/app/data/case-studies.en.json', root), 'utf8'));
 
 const slugs = {
   audience: audienceHu.map((a) => a.slug),
   blog: blogHu.map((p) => p.slug),
   audienceEn: audienceEn.map((a) => ({ slug: a.slug, huSlug: a.huSlug })),
   blogEn: blogEn.map((p) => ({ slug: p.slug, huSlug: p.huSlug })),
+  caseStudies: casesHu.map((c) => c.slug),
+  caseStudiesEn: casesEn.map((c) => ({ slug: c.slug, huSlug: c.huSlug })),
 };
 await writeFile(new URL('src/app/data/slugs.json', root), JSON.stringify(slugs, null, 2) + '\n');
 
@@ -34,6 +38,7 @@ const pairs = [
   ['/rolam', '/en/about', '0.7'],
   ['/kapcsolat', '/en/contact', '0.8'],
   ['/blog', '/en/blog', '0.7'],
+  ...casesEn.map((c) => [`/munkaim/${c.huSlug}`, `/en/work/${c.slug}`, '0.7']),
   ...blogEn.map((p) => [`/blog/${p.huSlug}`, `/en/blog/${p.slug}`, '0.6', p.date]),
   ...audienceEn.map((a) => [`/${a.huSlug}`, `/en/${a.slug}`, '0.8']),
   ['/adatkezeles', '/en/privacy', '0.2'],

@@ -85,6 +85,34 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rocketweb.hu/blog" />
   </url>
   <url>
+    <loc>https://rocketweb.hu/munkaim/endrody-hajmuvek</loc>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/munkaim/endrody-hajmuvek" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/work/endrody-wigs" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rocketweb.hu/munkaim/endrody-hajmuvek" />
+  </url>
+  <url>
+    <loc>https://rocketweb.hu/en/work/endrody-wigs</loc>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/munkaim/endrody-hajmuvek" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/work/endrody-wigs" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rocketweb.hu/munkaim/endrody-hajmuvek" />
+  </url>
+  <url>
+    <loc>https://rocketweb.hu/munkaim/penzugyi-tanacsado</loc>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/munkaim/penzugyi-tanacsado" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/work/financial-advisor" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rocketweb.hu/munkaim/penzugyi-tanacsado" />
+  </url>
+  <url>
+    <loc>https://rocketweb.hu/en/work/financial-advisor</loc>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://rocketweb.hu/munkaim/penzugyi-tanacsado" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://rocketweb.hu/en/work/financial-advisor" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rocketweb.hu/munkaim/penzugyi-tanacsado" />
+  </url>
+  <url>
     <loc>https://rocketweb.hu/blog/mennyibe-kerul-egy-weboldal</loc>
     <lastmod>2026-11-12</lastmod>
     <priority>0.6</priority>

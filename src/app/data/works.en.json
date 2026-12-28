@@ -11,8 +11,8 @@
   {
     "name": "Financial Advisory",
     "tag": "Szeged",
-    "text": "A website for a financial advisor in Szeged: services for individuals and businesses, an online car insurance quote request and a contact form.",
-    "features": ["Insurance quote request", "Contact form", "Mobile-friendly"],
+    "text": "A website for a financial advisor in Szeged: services for individuals and businesses, a tax refund calculator, a car insurance reminder and a contact form.",
+    "features": ["Calculator", "Insurance reminder", "Contact form", "Mobile-friendly"],
     "url": "https://d2fquywk7ptpx0.cloudfront.net/",
     "image": "/works/babarczi.jpg",
     "mobileImage": "/works/babarczi-mobile.jpg"
