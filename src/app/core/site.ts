@@ -12,7 +12,7 @@ export const SITE = {
   email: 'info@rocketweb.com',
   /** E.164 format for tel: links, and the human-readable version. */
   phone: '+36000000000',
-  phoneDisplay: '[TELEFONSZÁM]',
+  phoneDisplay: '+3630 xxx xxxx',
   /** LinkedIn profile URL. WhatsApp uses `phone` (wa.me link), no separate number needed. */
   linkedin: 'https://www.linkedin.com/in/[PROFIL]',
   /** Bettina's developer portfolio. */
