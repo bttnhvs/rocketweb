@@ -141,6 +141,16 @@ describe('googleCalendar', () => {
     expect(await calendar.book(event)).toBe(false);
   });
 
+  it('reports it as taken when Google writes the same start with an offset', async () => {
+    const { calendar } = google(res(409), res(200, { status: 'confirmed', start: { dateTime: '2027-01-11T10:00:00+01:00' } }));
+    expect(await calendar.book(event)).toBe(false);
+  });
+
+  it('can book the old slot after the owner moved the event', async () => {
+    const { calendar } = google(res(409), res(200, { status: 'confirmed', start: { dateTime: '2027-01-11T15:00:00+01:00' } }), res(200));
+    expect(await calendar.book(event)).toBe(true);
+  });
+
   it('can book a slot again after a cancellation', async () => {
     const { http, calendar } = google(res(409), res(200, { status: 'cancelled' }), res(200));
     expect(await calendar.book(event)).toBe(true);

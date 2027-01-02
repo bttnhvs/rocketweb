@@ -86,7 +86,8 @@ export function googleCalendar(credentials: () => Promise<GoogleCredentials>, ht
     async book(event) {
       // The event ID comes from the start time. Google refuses a second event with the same ID
       // (409), so two people clicking at the same moment can't both get the slot – no database needed.
-      // A cancelled event keeps its ID, so after a cancellation the next number is used.
+      // An event keeps its ID when it is cancelled or moved to another time, so the next number is
+      // used then. (Whether something else is in the slot now was already checked with freeBusy.)
       const base = `rocket${Math.floor(Date.parse(event.start) / 1000).toString(32)}`;
       for (let n = 0; n < 10; n++) {
         const id = `${base}${n}`;
@@ -107,7 +108,10 @@ export function googleCalendar(credentials: () => Promise<GoogleCredentials>, ht
 
         const existing = await call(`${EVENTS}/${id}`);
         if (!existing.ok) throw new GoogleError('get', existing.status);
-        if (((await existing.json()) as { status?: string }).status !== 'cancelled') return false;
+        const { status, start } = (await existing.json()) as { status?: string; start?: { dateTime?: string; date?: string } };
+        const startsAt = start?.dateTime ?? start?.date;
+        const moved = !!startsAt && Date.parse(startsAt) !== Date.parse(event.start);
+        if (status !== 'cancelled' && !moved) return false;
       }
       return false;
     },
