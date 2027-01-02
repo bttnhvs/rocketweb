@@ -28,10 +28,10 @@ describe('allSlots', () => {
   // Budapest time is UTC+1 in winter. [day, slots, first start, last start]
   it.each([
     ['2027-01-11', 24, '07:00', '18:30'], // Monday 8–20
-    ['2027-01-12', 10, '14:00', '18:30'], // Tuesday 15–20
-    ['2027-01-13', 10, '14:00', '18:30'], // Wednesday 15–20
+    ['2027-01-12', 14, '07:00', '18:30'], // Tuesday 8–10, 15–20
+    ['2027-01-13', 14, '07:00', '18:30'], // Wednesday 8–10, 15–20
     ['2027-01-14', 16, '11:00', '18:30'], // Thursday 12–20
-    ['2027-01-15', 10, '14:00', '18:30'], // Friday 15–20
+    ['2027-01-15', 14, '07:00', '18:30'], // Friday 8–10, 15–20
     ['2027-01-16', 6, '08:00', '10:30'], // Saturday 9–12
     ['2027-01-17', 0, undefined, undefined], // Sunday closed
   ])('keeps the opening hours of %s', (day, count, first, last) => {
@@ -39,6 +39,11 @@ describe('allSlots', () => {
     expect(got).toHaveLength(count);
     expect(got[0]?.slice(11, 16)).toBe(first);
     expect(got.at(-1)?.slice(11, 16)).toBe(last);
+  });
+
+  it('leaves the gap between two periods closed', () => {
+    const tuesday = allSlots(new Date('2027-01-08T12:00:00Z')).filter((s) => s.startsWith('2027-01-12'));
+    expect(tuesday.slice(3, 5)).toEqual(['2027-01-12T08:30:00.000Z', '2027-01-12T14:00:00.000Z']); // 9:30, then 15:00
   });
 
   it('follows daylight saving time', () => {

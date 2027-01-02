@@ -81,7 +81,7 @@ describe('POST /api/booking', () => {
       { name: ' ' },
       { start: undefined },
       { start: '2027-01-11T09:10:00.000Z' }, // odd minute
-      { start: '2027-01-12T09:00:00.000Z' }, // Tuesday morning
+      { start: '2027-01-12T09:00:00.000Z' }, // Tuesday 10:00, between the two periods
       { start: '2027-01-16T11:00:00.000Z' }, // Saturday noon
       { start: '2027-01-17T09:00:00.000Z' }, // Sunday
       { start: '2027-01-11T20:00:00.000Z' }, // evening
