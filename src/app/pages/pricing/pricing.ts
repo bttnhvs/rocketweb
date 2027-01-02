@@ -83,7 +83,7 @@ export class Pricing {
 
   constructor() {
     inject(SeoService).set({
-      title: 'Weboldal készítés árak 2026 – RocketWeb',
+      title: 'Weboldal készítés árak 2027 – RocketWeb',
       description:
         'Weboldal készítés fix áron: Start 6 900 Ft/hó, Üzleti 11 900 Ft/hó, Pro 18 900 Ft/hó, 0 Ft induló díjjal – vagy egyszeri díjjal. Részletes összehasonlítás.',
       path: '/arak',
