@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { makeBookingHandlers } from './booking';
+import { type BookingDeps, makeBookingHandlers } from './booking';
 import type { ApiEvent, ContactMail } from './contact';
 import { type NewEvent, googleCalendar } from './google-calendar';
 import type { Busy } from './slots';
@@ -7,7 +7,7 @@ import type { Busy } from './slots';
 const START = '2027-01-11T09:00:00.000Z';
 const valid = { start: START, name: 'Kiss Anna', email: 'anna@example.com', note: 'Fodrászat', lang: 'hu', consent: true, botField: '' };
 
-function setup(options: { busy?: Busy[]; taken?: boolean; originSecret?: string } = {}) {
+function setup(options: { busy?: Busy[]; taken?: boolean; originSecret?: string; guestMail?: BookingDeps['guestMail'] } = {}) {
   const calendar = {
     busy: vi.fn(async () => options.busy ?? []),
     book: vi.fn(async (_: NewEvent) => !options.taken),
@@ -16,6 +16,7 @@ function setup(options: { busy?: Busy[]; taken?: boolean; originSecret?: string 
   const handlers = makeBookingHandlers({
     calendar,
     notify,
+    guestMail: options.guestMail,
     contactEmail: 'owner@example.com',
     originSecret: options.originSecret ?? '',
     now: () => new Date('2027-01-08T12:00:00Z'),
@@ -105,6 +106,23 @@ describe('POST /api/booking', () => {
     const { post, notify } = setup();
     notify.mockRejectedValue(new Error('ses'));
     expect((await post(valid)).status).toBe(200);
+  });
+
+  it('sends our own confirmation only when it is switched on, without the note', async () => {
+    const send = vi.fn(async (_: ContactMail) => {});
+    const { post } = setup({ guestMail: { siteUrl: 'https://example.com', send } });
+    expect((await post({ ...valid, note: 'https://evil.com' })).status).toBe(200);
+    const mail = send.mock.calls[0][0];
+    expect(mail.to).toBe('anna@example.com');
+    expect(mail.replyTo).toBe('owner@example.com');
+    expect(mail.subject).toContain('10:00'); // Budapest time
+    expect(mail.html).toContain('Szia Kiss Anna!');
+    expect(mail.text + mail.html).not.toContain('evil');
+    await post({ ...valid, name: '<b>evil.com</b>' });
+    expect(send.mock.calls[1][0].html).toContain('Szia!');
+    expect(send.mock.calls[1][0].html).not.toContain('evil');
+    send.mockRejectedValue(new Error('ses'));
+    expect((await post(valid)).status).toBe(200); // the booking itself is done
   });
 
   it('drops bots silently', async () => {

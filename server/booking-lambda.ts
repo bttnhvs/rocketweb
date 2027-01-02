@@ -21,6 +21,10 @@ const { slots, book } = makeBookingHandlers({
   contactEmail,
   originSecret: process.env['ORIGIN_SECRET'] ?? '',
   notify: sesSender(contactEmail),
+  // SES mails strangers only from a verified domain with production access, so this is off for now.
+  ...(process.env['GUEST_MAIL'] === 'on'
+    ? { guestMail: { siteUrl: process.env['SITE_URL'] ?? '', send: sesSender(contactEmail, 'Bettina – RocketWeb') } }
+    : {}),
 });
 
 export const handler = (event: ApiEvent & { routeKey?: string }) =>

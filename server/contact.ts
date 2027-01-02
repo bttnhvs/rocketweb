@@ -26,6 +26,8 @@ export interface ContactMail {
   replyTo: string;
   subject: string;
   text: string;
+  /** Optional formatted version; `text` stays for programs that don't show HTML. */
+  html?: string;
 }
 
 export interface ContactDeps {

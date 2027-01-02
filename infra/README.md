@@ -66,6 +66,12 @@ Visszavonás: https://myaccount.google.com/permissions. A `cdk destroy` a param�
 - **Helyben:** `npm run dev:booking` (kitalált naptár a memóriában, nem ír a Google-be) és mellette `npm start`.
 - **Tesztek:** `npm run test:server`.
 
+## Saját kinézetű visszaigazoló levél (a domain után)
+
+A vendég most a Google meghívóját kapja, a szövege a `server/booking-mail.ts`-ben van. Ugyanott kész a RocketWeb-kinézetű
+levél is. Bekapcsolás: a domain hitelesítése az SES-ben + SES „production access”, majd a `BookingFn` környezetébe
+`GUEST_MAIL: 'on'` és `SITE_URL: 'https://rocketweb.hu'`, a feladó pedig a domain egyik címe legyen.
+
 ## Saját domain később
 
 1. Domain vásárlása .hu regisztrátornál (pl. `rocketweb.hu`).

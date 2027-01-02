@@ -6,6 +6,7 @@
  * Pure logic like server/contact.ts: the calendar and the mailer are passed in, so the tests run
  * without Google and AWS. The Lambda entry point is server/booking-lambda.ts.
  */
+import { PLAIN_NAME, confirmationMail, invitationText } from './booking-mail';
 import { type ApiEvent, type ApiResult, type ContactMail, EMAIL, cleanText, fail, fromCloudFront, json, logError, ok, parseBody } from './contact';
 import type { Calendar } from './google-calendar';
 import { TIME_ZONE, allSlots, freeSlots, slotEnd } from './slots';
@@ -16,26 +17,12 @@ export interface BookingDeps {
   originSecret: string;
   /** Tells the owner about the booking (with the visitor's note). */
   notify: (mail: ContactMail) => Promise<void>;
+  /** Our own confirmation e-mail to the guest, next to Google's invitation. Left out = not sent. */
+  guestMail?: { siteUrl: string; send: (mail: ContactMail) => Promise<void> };
   now?: () => Date;
 }
 
-const EVENT_TEXT = {
-  hu: {
-    title: 'Ingyenes konzultáció – RocketWeb',
-    description:
-      '30 perces online beszélgetés a leendő weboldaladról. A Google Meet linkje ebben a meghívóban van.\n\n' +
-      'Ha mégsem jó az időpont, utasítsd el a meghívót, vagy válaszolj erre a levélre.',
-  },
-  en: {
-    title: 'Free consultation – RocketWeb',
-    description:
-      'A 30-minute online call about your future website. The Google Meet link is in this invitation.\n\n' +
-      'If the time no longer suits you, decline the invitation or reply to this email.',
-  },
-};
-
-/** Only letters, spaces and - ' . (dot only before a space): a web address can't get into the invitation. */
-const PLAIN_NAME = /^(?:[\p{L}\p{M}' -]|\.(?= |$)){1,60}$/u;
+const EVENT_TITLE = { hu: 'Ingyenes konzultáció – RocketWeb', en: 'Free consultation – RocketWeb' };
 
 export function makeBookingHandlers(deps: BookingDeps) {
   const now = deps.now ?? (() => new Date());
@@ -75,17 +62,17 @@ export function makeBookingHandlers(deps: BookingDeps) {
     if (typeof start !== 'string' || !allSlots(now()).includes(start)) return fail('invalid');
 
     const end = slotEnd(start);
-    const text = EVENT_TEXT[lang];
+    const title = EVENT_TITLE[lang];
     try {
       // The page may have been open for an hour, so ask Google again right before booking.
       if (freeSlots([start], await deps.calendar.busy(start, end)).length === 0) return fail('taken');
       const booked = await deps.calendar.book({
         start,
         end,
-        summary: PLAIN_NAME.test(name) ? `${text.title} – ${name}` : text.title,
+        summary: PLAIN_NAME.test(name) ? `${title} – ${name}` : title,
         // Google mails this to whatever address was typed in, so the visitor's note must NOT be
         // here – otherwise the form could be used to send spam to strangers.
-        description: text.description,
+        description: invitationText(lang),
         guestEmail: email,
       });
       if (!booked) return fail('taken');
@@ -112,6 +99,15 @@ export function makeBookingHandlers(deps: BookingDeps) {
     } catch (error) {
       // The booking itself is done, so the visitor must not see an error (and book twice).
       logError('booking-notify', error);
+    }
+
+    if (deps.guestMail) {
+      try {
+        const { siteUrl, send } = deps.guestMail;
+        await send(confirmationMail({ to: email, replyTo: deps.contactEmail, name, start, lang, siteUrl }));
+      } catch (error) {
+        logError('booking-guest-mail', error); // the guest still has Google's invitation
+      }
     }
     return ok();
   }
