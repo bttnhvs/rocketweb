@@ -71,7 +71,7 @@ export function makeBookingHandlers(deps: BookingDeps) {
     const start = body['start'];
     const lang = body['lang'] === 'en' ? 'en' : 'hu';
     if (!name || !email || !EMAIL.test(email) || note === null || body['consent'] !== true) return fail('invalid');
-    // Must be one of our own slots: no weekends, holidays, nights or odd minutes.
+    // Must be one of our own slots: inside the opening hours, no holidays or odd minutes.
     if (typeof start !== 'string' || !allSlots(now()).includes(start)) return fail('invalid');
 
     const end = slotEnd(start);

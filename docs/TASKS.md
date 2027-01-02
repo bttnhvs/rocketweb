@@ -24,7 +24,7 @@ Ha elakadsz: először a fájlban lévő `TODO` tippjeit nézd meg.
 - [x] Vélemények: csak valódi, engedélyezett vélemény – addig rejtve
 - [x] GYIK: válaszok megírva (vázlat – nézd át!)
 - [x] Kapcsolat: Netlify Forms űrlap + hozzájárulás checkbox, saját időpontfoglaló
-- [ ] Google Naptár összekötése: `npm run google:connect` (lépések: `infra/README.md`)
+- [x] Google Naptár összekötése: `npm run google:connect` (lépések: `infra/README.md`)
 
 ## 3. SEO
 - [x] `SeoService`: title, meta description, canonical, Open Graph – oldalanként

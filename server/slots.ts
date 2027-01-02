@@ -6,12 +6,22 @@
  */
 export const TIME_ZONE = 'Europe/Budapest';
 
+/** Opening hours of one day: the first slot starts at `from`, the last one ends at `to`. */
+export interface OpeningHours {
+  from: number;
+  to: number;
+}
+
 export const BOOKING_RULES = {
-  /** 1 = Monday … 5 = Friday (0 = Sunday, like Date#getUTCDay). */
-  weekdays: [1, 2, 3, 4, 5],
-  /** First slot starts at startHour, the last one ends at endHour. */
-  startHour: 9,
-  endHour: 17,
+  /** Weekly opening hours. Keys: 0 = Sunday … 6 = Saturday (like Date#getUTCDay); a missing day is closed. */
+  hours: {
+    1: { from: 8, to: 20 }, // Monday
+    2: { from: 15, to: 20 }, // Tuesday
+    3: { from: 15, to: 20 }, // Wednesday
+    4: { from: 12, to: 20 }, // Thursday
+    5: { from: 15, to: 20 }, // Friday
+    6: { from: 9, to: 12 }, // Saturday
+  } as Partial<Record<number, OpeningHours>>,
   slotMinutes: 30,
   /** Nobody can book sooner than this… */
   minNoticeHours: 24,
@@ -92,10 +102,11 @@ export function allSlots(now: Date, rules: BookingRules = BOOKING_RULES): string
   for (let i = 0; i <= rules.maxDaysAhead; i++) {
     const day = today + i * DAY;
     const date = isoDate(day);
-    if (!rules.weekdays.includes(new Date(day).getUTCDay())) continue;
+    const hours = rules.hours[new Date(day).getUTCDay()];
+    if (!hours) continue;
     if (rules.closedDates.includes(date) || hungarianHolidays(new Date(day).getUTCFullYear()).has(date)) continue;
 
-    for (let m = rules.startHour * 60; m + rules.slotMinutes <= rules.endHour * 60; m += rules.slotMinutes) {
+    for (let m = hours.from * 60; m + rules.slotMinutes <= hours.to * 60; m += rules.slotMinutes) {
       const start = toInstant(day + m * MINUTE);
       if (start >= earliest) slots.push(new Date(start).toISOString());
     }

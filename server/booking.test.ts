@@ -4,7 +4,7 @@ import type { ApiEvent, ContactMail } from './contact';
 import { type NewEvent, googleCalendar } from './google-calendar';
 import type { Busy } from './slots';
 
-const START = '2027-01-12T09:00:00.000Z';
+const START = '2027-01-11T09:00:00.000Z';
 const valid = { start: START, name: 'Kiss Anna', email: 'anna@example.com', note: 'Fodrászat', lang: 'hu', consent: true, botField: '' };
 
 function setup(options: { busy?: Busy[]; taken?: boolean; originSecret?: string } = {}) {
@@ -18,7 +18,7 @@ function setup(options: { busy?: Busy[]; taken?: boolean; originSecret?: string 
     notify,
     contactEmail: 'owner@example.com',
     originSecret: options.originSecret ?? '',
-    now: () => new Date('2027-01-10T12:00:00Z'),
+    now: () => new Date('2027-01-08T12:00:00Z'),
   });
   const post = async (body: unknown) => {
     const r = await handlers.book({ body: JSON.stringify(body) } as ApiEvent);
@@ -32,11 +32,11 @@ afterEach(() => vi.restoreAllMocks());
 
 describe('GET /api/slots', () => {
   it('lists the slots without the busy ones', async () => {
-    const { handlers } = setup({ busy: [{ start: START, end: '2027-01-12T09:30:00Z' }] });
+    const { handlers } = setup({ busy: [{ start: START, end: '2027-01-11T09:30:00Z' }] });
     const body = JSON.parse((await handlers.slots({})).body);
     expect(body.ok).toBe(true);
     expect(body.slots).not.toContain(START);
-    expect(body.slots).toContain('2027-01-12T09:30:00.000Z');
+    expect(body.slots).toContain('2027-01-11T09:30:00.000Z');
   });
 
   it('answers with an error (not with "all free") when Google fails', async () => {
@@ -58,7 +58,7 @@ describe('POST /api/booking', () => {
     const { post, calendar, notify } = setup();
     expect(await post(valid)).toEqual({ status: 200, ok: true });
     const event = calendar.book.mock.calls[0][0];
-    expect(event).toMatchObject({ start: START, end: '2027-01-12T09:30:00.000Z', guestEmail: 'anna@example.com' });
+    expect(event).toMatchObject({ start: START, end: '2027-01-11T09:30:00.000Z', guestEmail: 'anna@example.com' });
     expect(event.summary).toContain('Kiss Anna');
     const mail = notify.mock.calls[0][0];
     expect(mail.replyTo).toBe('anna@example.com');
@@ -80,9 +80,11 @@ describe('POST /api/booking', () => {
       { email: 'nem-email' },
       { name: ' ' },
       { start: undefined },
-      { start: '2027-01-12T09:10:00.000Z' }, // odd minute
-      { start: '2027-01-16T09:00:00.000Z' }, // Saturday
-      { start: '2027-01-12T20:00:00.000Z' }, // evening
+      { start: '2027-01-11T09:10:00.000Z' }, // odd minute
+      { start: '2027-01-12T09:00:00.000Z' }, // Tuesday morning
+      { start: '2027-01-16T11:00:00.000Z' }, // Saturday noon
+      { start: '2027-01-17T09:00:00.000Z' }, // Sunday
+      { start: '2027-01-11T20:00:00.000Z' }, // evening
       { start: '2026-12-24T09:00:00.000Z' }, // past
     ]) {
       expect((await post({ ...valid, ...change })).status, JSON.stringify(change)).toBe(400);
@@ -91,7 +93,7 @@ describe('POST /api/booking', () => {
   });
 
   it('answers 409 when the slot is gone (before or during booking)', async () => {
-    const before = setup({ busy: [{ start: START, end: '2027-01-12T09:30:00Z' }] });
+    const before = setup({ busy: [{ start: START, end: '2027-01-11T09:30:00Z' }] });
     expect(await before.post(valid)).toEqual({ status: 409, ok: false, error: 'taken' });
     expect(before.calendar.book).not.toHaveBeenCalled();
     const during = setup({ taken: true });
@@ -113,7 +115,7 @@ describe('POST /api/booking', () => {
 });
 
 describe('googleCalendar', () => {
-  const event: NewEvent = { start: START, end: '2027-01-12T09:30:00.000Z', summary: 's', description: 'd', guestEmail: 'a@example.com' };
+  const event: NewEvent = { start: START, end: '2027-01-11T09:30:00.000Z', summary: 's', description: 'd', guestEmail: 'a@example.com' };
   const res = (status: number, body: unknown = {}) => new Response(JSON.stringify(body), { status });
 
   function google(...answers: Response[]) {

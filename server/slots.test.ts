@@ -16,29 +16,40 @@ describe('hungarianHolidays', () => {
 });
 
 describe('allSlots', () => {
-  it('skips weekends, Christmas and New Year', () => {
+  it('skips Sundays, Christmas and New Year', () => {
     const got = days(allSlots(new Date('2026-12-22T12:00:00Z')));
-    for (const d of ['2026-12-24', '2026-12-25', '2026-12-26', '2026-12-27', '2027-01-01', '2027-01-02']) {
+    for (const d of ['2026-12-24', '2026-12-25', '2026-12-26', '2026-12-27', '2027-01-01', '2027-01-03']) {
       expect(got, d).not.toContain(d);
     }
     expect(got).toContain('2026-12-28');
-    expect(got).toContain('2027-01-04');
+    expect(got).toContain('2027-01-02'); // Saturday
   });
 
-  it('offers 16 half-hour slots a day, 9:00–17:00 Budapest time, in winter and in summer', () => {
-    const winter = allSlots(new Date('2027-01-10T12:00:00Z')).filter((s) => s.startsWith('2027-01-12'));
-    expect(winter).toHaveLength(16);
-    expect(winter[0]).toBe('2027-01-12T08:00:00.000Z');
-    expect(winter[15]).toBe('2027-01-12T15:30:00.000Z');
-    const summer = allSlots(new Date('2027-07-04T12:00:00Z')).filter((s) => s.startsWith('2027-07-06'));
-    expect(summer[0]).toBe('2027-07-06T07:00:00.000Z');
+  // Budapest time is UTC+1 in winter. [day, slots, first start, last start]
+  it.each([
+    ['2027-01-11', 24, '07:00', '18:30'], // Monday 8–20
+    ['2027-01-12', 10, '14:00', '18:30'], // Tuesday 15–20
+    ['2027-01-13', 10, '14:00', '18:30'], // Wednesday 15–20
+    ['2027-01-14', 16, '11:00', '18:30'], // Thursday 12–20
+    ['2027-01-15', 10, '14:00', '18:30'], // Friday 15–20
+    ['2027-01-16', 6, '08:00', '10:30'], // Saturday 9–12
+    ['2027-01-17', 0, undefined, undefined], // Sunday closed
+  ])('keeps the opening hours of %s', (day, count, first, last) => {
+    const got = allSlots(new Date('2027-01-08T12:00:00Z')).filter((s) => s.startsWith(day));
+    expect(got).toHaveLength(count);
+    expect(got[0]?.slice(11, 16)).toBe(first);
+    expect(got.at(-1)?.slice(11, 16)).toBe(last);
+  });
+
+  it('follows daylight saving time', () => {
+    const summer = allSlots(new Date('2027-07-01T12:00:00Z')).filter((s) => s.startsWith('2027-07-05'));
+    expect(summer[0]).toBe('2027-07-05T06:00:00.000Z'); // Monday 8:00 in Budapest
   });
 
   it('keeps 24 hours notice and the 30-day limit', () => {
-    const now = new Date('2027-01-11T10:10:00Z'); // Monday 11:10 in Budapest
-    const slots = allSlots(now);
-    expect(slots[0]).toBe('2027-01-12T10:30:00.000Z');
-    expect(days(slots).at(-1)).toBe('2027-02-10');
+    const slots = allSlots(new Date('2027-01-10T10:10:00Z')); // Sunday 11:10 in Budapest
+    expect(slots[0]).toBe('2027-01-11T10:30:00.000Z');
+    expect(days(slots).at(-1)).toBe('2027-02-09');
   });
 });
 
